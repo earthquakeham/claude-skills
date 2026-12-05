@@ -61,7 +61,7 @@ for (const f of m.files) {
     // 디자인 장면의 단색 바탕은 테두리가 아니다(완성본 63개 전수에서 31개 오탐, 2026-11-17). 장면마다 검은·흰 띠(색 뒤집어 같은 방법)가 2% 넘으면 실패
     // 검은·흰 띠는 cropdetect, 그 밖의 색 띠는 frame_checks.colorBorder(양쪽 같은 두께·같은 색이 장면 내내)로 잰다(2026-11-17 규칙 실행)
     try {
-      const mv = (m.timeline ?? []).filter((t) => /^(clip|video)$/.test(t.type) && t.dur >= 0.8);
+      const mv = (m.timeline ?? []).filter((t) => /^(clip|video)$/.test(t.type) && !t.design && t.dur >= 0.8)   // design — 코드로 그린 자산 영상(원리 그래픽)은 실사가 아니다(2026-12-05 사용자 선택카드);
       const det = (t, pre) => execFileSync('sh', ['-c', `ffmpeg -hide_banner -nostats -ss ${t.start + 0.2} -t ${Math.max(0.4, t.dur - 0.4)} -i "$0" -vf "fps=2,${pre}cropdetect=limit=24:round=2:reset=0" -an -f null - 2>&1 | grep -o "crop=[0-9:]*" | tail -1 || true`, f]).toString().trim();
       // 진짜 띠는 위·아래(또는 왼·오른쪽) 양쪽에 비슷한 두께로 생긴다 — 한쪽만 어두운 장면(어두운 옷·그늘)은 띠가 아니다(ExampleB 4편 오탐, 2026-11-17)
       const lost = (c) => { const [cw, ch, x, y] = (c.match(/crop=(\d+):(\d+):(\d+):(\d+)/) ?? []).slice(1).map(Number); if (!cw) return null;

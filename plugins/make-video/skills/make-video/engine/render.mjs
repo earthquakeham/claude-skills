@@ -313,7 +313,7 @@ const aiUsed = scenes.some((s) => s.aiGenerated) || B.narration || !!p.music?.au
 const manifest = {
   name, project: projectFile, rendered: new Date().toISOString(), code: Object.values(B.pick).join('-'), output, width: W, height: H, fps,
   total: output === 'video' ? cfg.total : null, files,
-  timeline: scenes.map((s) => ({ type: s.type, id: s.id, start: +s.start.toFixed(2), dur: +s.dur.toFixed(2), text: textOf(s), ...(s.orig ? { orig: s.orig } : {}) })),   // text — verify ⑨ 「자막 양」이 장면마다 잰다
+  timeline: scenes.map((s) => ({ type: s.type, id: s.id, start: +s.start.toFixed(2), dur: +s.dur.toFixed(2), text: textOf(s), ...(s.orig ? { orig: s.orig } : {}), ...(s.design ? { design: true } : {}) })),   // text — verify ⑨ 「자막 양」이 장면마다 잰다
   notices: info.notices, requiredNotices: (p.notices ?? []).map((n) => n.text),
   text: allText(p), music: cfg.music ?? null, sfx: cfg.sfx ?? [], warnings: B.warnings,
   plan: p.plan ?? null, target: p.target ?? null, lang: p.lang ?? 'Kor', languages: p.languages ?? null, rules: p.rules ?? null, narrationOn: !!B.narration,

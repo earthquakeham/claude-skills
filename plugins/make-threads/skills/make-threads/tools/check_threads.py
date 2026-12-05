@@ -8,7 +8,8 @@
 보는 것
   - 글 하나 500자(Meta: 이모지는 UTF-8 바이트 수만큼 센다) · 빈 글 금지 · 타래 80개까지(Metricool)
   - 링크 5개까지(2025-12-22 부터 넘으면 실패) · 주제 태그 글당 1개 · 태그 1~50자, '.' '&' 금지
-  - 참여 유도 문장(«댓글로 알려줘» 류) — 브랜드 금지어(Earthquakeham: «참여 유도 문장»)
+  - 막연한 참여 부탁(«댓글로 알려줘»·«피드백 줘» 류) — 브랜드 금지 · 마지막 글의 질문은 하나까지
+    (Earthquakeham 2026-12-05: 글 내용에 대한 구체적인 고르는 질문 하나는 허용)
   - --forbid 로 받은 브랜드 금지 낱말
 근거: developers.facebook.com/documentation/threads/posts · help.metricool.com «Schedule and post on Threads» (2026-12-05 읽음)
 """
@@ -21,7 +22,8 @@ import unicodedata
 LIMIT, MAX_POSTS, MAX_LINKS = 500, 80, 5
 URL = re.compile(r"https?://\S+|\b[\w-]+\.(?:com|net|org|io|kr|co|app|dev|me|ai)(?:/\S*)?", re.I)
 TAG = re.compile(r"(?<![\w&#])#([^\s.&@!?,;:#]+)")
-CTA = re.compile(r"댓글(로|에)\s*(알려|남겨|달아|적어)|좋아요\s*(눌러|부탁)|팔로우\s*(해|부탁|하면)|공유\s*(해\s*줘|부탁)|저장\s*(해\s*둬|해\s*줘)|여러분(은|의)\s*생각은")
+CTA = re.compile(r"댓글(로|에)\s*(알려|남겨|달아|적어)|좋아요\s*(눌러|부탁)|팔로우\s*(해|부탁|하면)|공유\s*(해\s*줘|부탁)|저장\s*(해\s*둬|해\s*줘)|여러분(은|의)\s*생각은|(의견|피드백)\s*(좀\s*)?(줘|부탁|주세요)|어떻게\s*생각해")
+QUESTION = re.compile(r"[^.!?\n]*\?")  # 마지막 글의 질문 문장 — 구체 질문 하나만 허용(브랜드 규칙 2026-12-05)
 
 
 def is_emoji(ch: str) -> bool:
@@ -63,6 +65,9 @@ def check(doc: str, forbid: list[str]) -> list[str]:
         for w in forbid:
             if w and w in p:
                 bad.append(f"{i}번 글 금지 낱말: «{w}»")
+    last_q = QUESTION.findall(posts[-1]) if posts else []
+    if len(last_q) > 1:
+        bad.append(f"마지막 글 질문 {len(last_q)}개 — 구체적인 고르는 질문 하나만")
     return bad
 
 
@@ -77,6 +82,10 @@ def selftest() -> int:
     assert any("링크" in b for b in check(" ".join(f"https://a{i}.com" for i in range(6)), []))
     assert any("참여 유도" in b for b in check("어땠어? 댓글로 알려줘", []))
     assert check("오늘 막힌 곳은 여기였어.", []) == []
+    assert check("캡처한 화면, 남겨 둬, 바로 지워?", []) == []
+    assert any("질문 2개" in b for b in check("이거 어때? 저건 어때?", []))
+    assert any("참여 유도" in b for b in check("써 보고 피드백 줘", []))
+    assert check("첫 글이 궁금하지?\n---\n너라면 A야, B야?", []) == []
     assert any("금지 낱말" in b for b in check("월 천만 원 벌었어", ["천만 원"]))
     assert len(split_posts("첫 글\n---\n둘째 글")) == 2
     assert any("비었다" in b for b in check("첫 글\n---\n", []))
