@@ -1,0 +1,8 @@
+{
+  "name": "cap-mob",
+  "description": "붙어 있는 안드로이드 폰 화면을 찍어 Claude 가 바로 봅니다.",
+  "author": {
+    "name": "earthquakeham"
+  },
+  "license": "MIT"
+}

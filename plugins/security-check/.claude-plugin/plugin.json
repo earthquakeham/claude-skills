@@ -1,0 +1,8 @@
+{
+  "name": "security-check",
+  "description": "다 만든 웹·앱의 보안을 항목별로 점검합니다.",
+  "author": {
+    "name": "earthquakeham"
+  },
+  "license": "MIT"
+}

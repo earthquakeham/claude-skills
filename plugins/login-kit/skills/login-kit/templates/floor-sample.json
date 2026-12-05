@@ -1,0 +1,335 @@
+{
+ "_note": "T(ExampleB) 의 하한선 ↔ 계약 대응. 새 프로젝트는 이 파일을 저장소 루트에 복사해 tests·cmd 를 그 프로젝트 계약으로 바꾼다. 계약이 없는 줄은 tests 를 비우고 why 를 적는다(모름).",
+ "root": ".",
+ "sets": {
+  "login": [
+   {
+    "id": "L1",
+    "text": "가입 카드는 수단만 · 소셜과 이메일이 같은 길",
+    "tests": [
+     "tests/contract/signup-flow.test.mjs"
+    ]
+   },
+   {
+    "id": "L2",
+    "text": "로그인은 계정을 만들지 않는다(까닭 왕복 · 방금 생긴 신원만 되돌림)",
+    "tests": [
+     "tests/contract/web-login-not-signup.test.mjs",
+     "tests/contract/naver-login.test.mjs"
+    ]
+   },
+   {
+    "id": "L3",
+    "text": "같은 이메일·다른 방식 정책이 계정 생성 앞에서",
+    "tests": [
+     "tests/contract/naver-login.test.mjs",
+     "tests/contract/srv-signup-provider.test.mjs"
+    ]
+   },
+   {
+    "id": "L4",
+    "text": "비밀번호 두 번 · 보낸 주소를 말함 · 미인증은 다시 받기 화면",
+    "tests": [
+     "tests/contract/auth-error-ko.test.mjs"
+    ]
+   },
+   {
+    "id": "L5",
+    "text": "찾기 별도 화면 · 실제 발송 · 새 비밀번호 화면으로 복귀",
+    "tests": [
+     "tests/contract/password-reset.test.mjs"
+    ]
+   },
+   {
+    "id": "L6",
+    "text": "소셜 전용 계정 재설정 거절 · 없는 계정과 같은 답",
+    "tests": [
+     "tests/contract/password-reset.test.mjs"
+    ]
+   },
+   {
+    "id": "L7",
+    "text": "오류는 원인별 번역 키(코드·원문)",
+    "tests": [
+     "tests/contract/auth-error-ko.test.mjs"
+    ]
+   },
+   {
+    "id": "L8",
+    "text": "진행 중 버튼 전부 잠김 · iOS 남은 인증 창 정리",
+    "tests": [
+     "tests/contract/app-oauth-reentry.test.mjs"
+    ]
+   },
+   {
+    "id": "L9",
+    "text": "앱 소셜은 SDK 먼저 · 못 쓰면 웹 창",
+    "tests": [
+     "tests/contract/app-google-native.test.mjs",
+     "tests/contract/app-kakao-sdk.test.mjs",
+     "tests/contract/app-kakao-open-url.test.mjs",
+     "tests/contract/google-ios-nonce.test.mjs"
+    ]
+   },
+   {
+    "id": "L10",
+    "text": "iOS 는 Apple 이 같은 크기·같은 줄",
+    "tests": [
+     "tests/contract/app-apple-sign-in.test.mjs"
+    ]
+   },
+   {
+    "id": "L11",
+    "text": "서버 키 없는 방식은 버튼 없음",
+    "tests": [
+     "tests/contract/naver-login.test.mjs"
+    ]
+   },
+   {
+    "id": "L12",
+    "text": "세션 부착 규칙 한 곳 · 두 길로 와도 한 번",
+    "tests": [
+     "tests/contract/app-oauth-callback.test.mjs",
+     "tests/contract/naver-login.test.mjs"
+    ]
+   },
+   {
+    "id": "L13",
+    "text": "토큰 API 는 공용 호출 · 동의 기록 실패를 삼키지 않음",
+    "tests": [
+     "tests/contract/app-api-auth.test.mjs",
+     "tests/contract/e2e-auth-discipline.test.mjs"
+    ]
+   },
+   {
+    "id": "L14",
+    "text": "만료로 못 보낸 것을 재로그인 때 다시",
+    "tests": [
+     "tests/contract/app-uplink-relogin.test.mjs"
+    ]
+   },
+   {
+    "id": "L15",
+    "text": "메일 템플릿 정본 · 그림 막혀도 읽힘",
+    "tests": [
+     "tests/contract/auth-email.test.mjs"
+    ]
+   },
+   {
+    "id": "L16",
+    "text": "미확인 가입 정리 · 기록 있으면 그대로",
+    "tests": [
+     "tests/contract/signup-expiry-purge.test.mjs"
+    ]
+   },
+   {
+    "id": "L17",
+    "text": "하드웨어 뒤로가기에 갇히지 않음",
+    "tests": [
+     "tests/contract/no-dead-end.test.mjs"
+    ]
+   },
+   {
+    "id": "L18",
+    "text": "토큰·기존 부품으로(날값 0)",
+    "tests": [
+     "tests/contract/design-guard-wired.test.mjs"
+    ],
+    "cmd": "pnpm run guard:design"
+   }
+  ],
+  "onboarding": [
+   {
+    "id": "O1",
+    "text": "유형 → 정보 → 설정 → 동의 · 단계 막대",
+    "tests": [
+     "tests/contract/prep-one-at-a-time.test.mjs",
+     "tests/contract/onboarding-lean.test.mjs"
+    ]
+   },
+   {
+    "id": "O2",
+    "text": "이전·다음 반반 · 첫 화면 이전 = 로그아웃 · 막힌 까닭",
+    "tests": [
+     "tests/contract/contest-no-tap.test.mjs"
+    ]
+   },
+   {
+    "id": "O3",
+    "text": "아래 버튼이 시스템 바·키보드에 안 가림",
+    "tests": [
+     "tests/contract/keyboard-safe.test.mjs"
+    ]
+   },
+   {
+    "id": "O4",
+    "text": "하드웨어 뒤로가기에 안 갇힘",
+    "tests": [
+     "tests/contract/no-dead-end.test.mjs"
+    ]
+   },
+   {
+    "id": "O5",
+    "text": "시작 로고 이음매 · 권한 창은 그 뒤",
+    "tests": [
+     "tests/contract/onboarding-device-setup.test.mjs"
+    ]
+   },
+   {
+    "id": "O6",
+    "text": "권한은 한 곳 · 유형별 · 알림 → 위치 → 배터리",
+    "tests": [
+     "tests/contract/onboarding-device-setup.test.mjs",
+     "tests/contract/app-push-register.test.mjs"
+    ]
+   },
+   {
+    "id": "O7",
+    "text": "설명 화면 → OS 창 · 그래도 나중에",
+    "tests": [
+     "tests/contract/onboarding-device-setup.test.mjs"
+    ]
+   },
+   {
+    "id": "O8",
+    "text": "칸 정의 공용 · (필수)/(선택)",
+    "tests": [
+     "tests/contract/form-ux.test.mjs",
+     "tests/contract/app-web-parity.test.mjs",
+     "tests/contract/profile-schema.test.mjs"
+    ]
+   },
+   {
+    "id": "O9",
+    "text": "번호 중복을 정보 단계에서",
+    "tests": [
+     "tests/contract/signup-phone-taken.test.mjs",
+     "tests/contract/form-ux.test.mjs"
+    ]
+   },
+   {
+    "id": "O10",
+    "text": "운영자 서비스 하나 — 서버 입구 전부",
+    "tests": [
+     "tests/contract/segment-user-label.test.mjs"
+    ]
+   },
+   {
+    "id": "O11",
+    "text": "유형 미리 안 고름 · 유형 이름 공용",
+    "tests": [
+     "tests/contract/signup-operator-path.test.mjs"
+    ]
+   },
+   {
+    "id": "O12",
+    "text": "약관 한 목록 · 전체 동의 = 선택 포함",
+    "tests": [
+     "tests/contract/consent-one-list.test.mjs"
+    ]
+   },
+   {
+    "id": "O13",
+    "text": "드롭다운 표시 부품 한 벌",
+    "tests": [
+     "tests/contract/app-dropdown-mark.test.mjs"
+    ]
+   },
+   {
+    "id": "O14",
+    "text": "허용 시만 토큰 · 채널 분리 · 시험 단추는 설정",
+    "tests": [
+     "tests/contract/app-push-register.test.mjs",
+     "tests/contract/contest-quiet-push.test.mjs",
+     "tests/contract/alert-quiet.test.mjs"
+    ]
+   },
+   {
+    "id": "O15",
+    "text": "모든 문구 번역 키",
+    "tests": [
+     "tests/contract/i18n-coverage.test.mjs",
+     "tests/contract/i18n-foundation.test.mjs"
+    ]
+   },
+   {
+    "id": "O16",
+    "text": "줄마다 계약 · 역검증",
+    "tests": [],
+    "why": "이 도구가 «계약이 있는가»까지만 본다 — 역검증은 사람이 깨 보고 기록"
+   },
+   {
+    "id": "O17",
+    "text": "토큰·기존 부품으로(날값 0)",
+    "tests": [
+     "tests/contract/design-guard-wired.test.mjs"
+    ],
+    "cmd": "pnpm run guard:design"
+   }
+  ],
+  "alarm": [
+   {
+    "id": "A1",
+    "text": "경보/안내 채널 분리 · 경보만 방해금지",
+    "tests": [
+     "tests/contract/alert-quiet.test.mjs",
+     "tests/contract/notify-gaps.test.mjs",
+     "tests/contract/app-alert-cue-wired.test.mjs"
+    ]
+   },
+   {
+    "id": "A2",
+    "text": "채널 바꾸면 ID 번호 · 서버 channelId 같은 커밋",
+    "tests": [
+     "tests/contract/safety-watch-wiring.test.mjs",
+     "tests/contract/push-delivery-reconcile.test.mjs"
+    ]
+   },
+   {
+    "id": "A3",
+    "text": "알림 소리 + 앱 사이렌·음성",
+    "tests": [
+     "tests/contract/alert-event-handling.test.mjs"
+    ]
+   },
+   {
+    "id": "A4",
+    "text": "푸시가 잠긴 폰·뒤의 앱을 깨움",
+    "tests": [
+     "tests/contract/app-background-modes.test.mjs"
+    ]
+   },
+   {
+    "id": "A5",
+    "text": "준비 항목 한 목록 · 온보딩은 손댈 것만",
+    "tests": [
+     "tests/contract/onboarding-device-setup.test.mjs",
+     "tests/contract/prep-one-at-a-time.test.mjs",
+     "tests/contract/alarm-ready-surface.test.mjs"
+    ]
+   },
+   {
+    "id": "A6",
+    "text": "못 읽는 것은 모름 · 사람 확인 저장",
+    "tests": [
+     "tests/contract/alarm-ready-ask.test.mjs",
+     "tests/contract/setting-guide.test.mjs"
+    ]
+   },
+   {
+    "id": "A7",
+    "text": "경보창 최상위 · 한 번만 처리",
+    "tests": [
+     "tests/contract/safety-watch-wiring.test.mjs",
+     "tests/contract/alert-event-handling.test.mjs"
+    ]
+   },
+   {
+    "id": "A8",
+    "text": "웹은 사용자 동작 뒤에만 소리",
+    "tests": [],
+    "why": "T 는 웹 경보를 울리지 않기로 해 계약이 없다"
+   }
+  ]
+ }
+}

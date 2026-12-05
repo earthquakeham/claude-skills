@@ -1,0 +1,8 @@
+{
+  "name": "pjt-check",
+  "description": "설계 문서·DB·코드·테스트가 서로 어긋났는지 양방향으로 찾습니다.",
+  "author": {
+    "name": "earthquakeham"
+  },
+  "license": "MIT"
+}

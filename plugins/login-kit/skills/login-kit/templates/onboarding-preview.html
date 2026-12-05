@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>__TITLE__</title>
+<style>
+  :root { --canvas:#f3f3f3; --panel:#fff; --ink:#111; --mute:#666; --line:#ddd; --accent:#2563eb; --on:#fff;
+          --ok:#15803d; --bad:#b91c1c; --unk:#a16207; }
+  body { margin:0; background:var(--canvas); color:var(--ink); font:15px/1.5 -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+  .wrap { max-width:1200px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { font-size:22px; margin:0 0 4px; } .lede { color:var(--mute); margin:0 0 16px; }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; }
+  .bar button { border:1px solid var(--line); background:var(--panel); color:var(--ink); border-radius:999px; padding:6px 14px; font:inherit; cursor:pointer; }
+  .bar button[aria-pressed=true] { background:var(--accent); color:var(--on); border-color:var(--accent); }
+  .row { display:flex; gap:16px; overflow-x:auto; padding:4px 2px 16px; scroll-snap-type:x mandatory; }
+  .phone { flex:0 0 300px; height:620px; border:8px solid #222; border-radius:36px; background:var(--canvas); display:flex; flex-direction:column; overflow:hidden; scroll-snap-align:start; position:relative; }
+  .webcard { flex:0 0 520px; min-height:440px; border:1px solid var(--line); border-radius:12px; background:var(--canvas); display:flex; flex-direction:column; overflow:hidden; scroll-snap-align:start; }
+  .webcard .chrome { height:28px; background:var(--line); display:flex; align-items:center; gap:6px; padding:0 10px; }
+  .webcard .chrome i { width:9px; height:9px; border-radius:50%; background:var(--panel); display:block; }
+  .top { padding:14px 16px 6px; } .seg { display:flex; gap:3px; margin-bottom:10px; } .seg i { flex:1; height:4px; border-radius:2px; background:var(--line); } .seg i.on { background:var(--accent); }
+  .stitle { font-size:14px; color:var(--mute); } .stitle b { color:var(--ink); font-size:16px; }
+  .body { flex:1; overflow:auto; padding:6px 16px; }
+  .foot { display:flex; gap:8px; padding:10px 16px 22px; border-top:1px solid var(--line); background:var(--canvas); }
+  .foot span { flex:1; text-align:center; border-radius:12px; padding:9px 0; font-weight:700; font-size:14px; }
+  .prev { border:1px solid var(--line); } .next { background:var(--accent); color:var(--on); }
+  .hint { color:var(--bad); font-size:12px; text-align:center; padding:2px 16px 0; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:12px; margin:0 0 10px; }
+  .card.on { border:2px solid var(--accent); }
+  .art { background:color-mix(in srgb, var(--accent) 18%, var(--panel)); border-radius:10px; aspect-ratio:16/9; display:flex; align-items:center; justify-content:center; color:var(--mute); font-size:12px; margin-bottom:8px; overflow:hidden; }
+  .art img { width:100%; height:100%; object-fit:cover; }
+  .lab { font-size:12px; color:var(--mute); margin:8px 0 3px; font-weight:600; }
+  .inp { border:1px solid var(--line); background:var(--panel); border-radius:10px; padding:9px 10px; font-size:14px; color:var(--mute); display:flex; justify-content:space-between; align-items:center; }
+  .inp .mark { border-left:1px solid var(--line); padding-left:8px; }
+  .pair { display:flex; gap:8px; } .pair > div { flex:1; }
+  .t { font-weight:700; } .d { color:var(--mute); font-size:13px; }
+  .btn { display:block; text-align:center; border-radius:12px; padding:9px; font-weight:700; margin-top:8px; font-size:14px; }
+  .btn.p { background:var(--accent); color:var(--on); } .btn.g { border:1px solid var(--line); }
+  .note { font-size:12px; color:var(--mute); border-top:1px dashed var(--line); margin-top:8px; padding-top:6px; }
+  .ck { display:flex; justify-content:space-between; gap:8px; padding:8px 0; border-bottom:1px solid var(--line); font-size:14px; }
+  .ck a { color:var(--accent); font-size:12px; white-space:nowrap; }
+  .splash { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; color:var(--mute); font-size:12px; }
+  .splash img { width:96px; height:96px; object-fit:contain; } .splash .ph { width:96px; height:96px; border-radius:24px; background:var(--accent); }
+  .absent { flex:0 0 260px; border:1px dashed var(--line); border-radius:12px; padding:14px; color:var(--mute); font-size:13px; align-self:flex-start; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border-radius:12px; overflow:hidden; font-size:14px; }
+  td, th { border-bottom:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  .pass { color:var(--ok); font-weight:700; } .fail { color:var(--bad); font-weight:700; } .unknown { color:var(--unk); font-weight:700; }
+  h2 { font-size:17px; margin:28px 0 8px; }
+  @media (max-width:640px) { .webcard { flex-basis:300px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="h"></h1><p class="lede" id="lede"></p>
+  <div class="bar" id="types"></div>
+  <div class="bar" id="plats"></div>
+  <div class="bar" id="themes"></div>
+  <div class="row" id="flow"></div>
+  <h2>하한선 (onboarding.md §4) — 설정으로 잰 것</h2>
+  <table id="floor"><thead><tr><th>줄</th><th>내용</th><th>판정</th><th>까닭</th></tr></thead><tbody></tbody></table>
+</div>
+<script>
+const CFG = /*__CONFIG__*/null;
+const S = { type: CFG.types[0].id, plat: CFG.stack === 'web-only' ? 'web' : 'app', theme: 'light' };
+const esc = (x) => String(x ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const req = (r) => (r ? '(필수)' : '(선택)');
+function paint() {
+  const p = S.theme === 'dark' ? { ...CFG.palette, ...CFG.palette.dark } : CFG.palette;
+  const r = document.documentElement.style;
+  r.setProperty('--canvas', p.canvas); r.setProperty('--panel', p.panel); r.setProperty('--ink', p.ink);
+  r.setProperty('--mute', p.mute); r.setProperty('--line', p.line); r.setProperty('--accent', p.accent); r.setProperty('--on', p.onAccent || '#fff');
+}
+function field(f) {
+  const box = `<div class="inp"><span>${esc(f.placeholder || '')}</span>${f.select ? '<span class="mark">⌄</span>' : ''}</div>`;
+  return `<div><div class="lab">${esc(f.label)} ${req(f.required)}</div>${box}</div>`;
+}
+function fields(list) {
+  let out = '', i = 0;
+  while (i < list.length) {
+    if (list[i].pair && list[i + 1]) { out += `<div class="pair">${field(list[i])}${field(list[i + 1])}</div>`; i += 2; }
+    else { out += field(list[i]); i += 1; }
+  }
+  return out;
+}
+function body(s, t) {
+  switch (s.kind) {
+    case 'type': return CFG.types.map((x) => `<div class="card ${x.id === t.id ? 'on' : ''}"><div class="art">${x.image ? `<img src="${esc(x.image)}">` : '그림'}</div><div class="t">${esc(x.label)}</div><div class="d">${esc(x.caption)}</div></div>`).join('');
+    case 'info': case 'org': return `<div class="card">${fields(s.fields || [])}</div>`;
+    case 'service': return (s.options || []).map((o, i) => `<div class="card ${i === 0 ? 'on' : ''}"><span class="t">${esc(o.label)}</span> <span class="d">${esc(o.desc || '')}</span></div>`).join('') + `<div class="d">${s.pick === 'one' ? '하나만 고른다 (서버도 거절)' : '여럿 고를 수 있다'}</div>`;
+    case 'permission': return `<div class="card"><div class="art">${s.image ? `<img src="${esc(s.image)}">` : esc(s.perm) + ' 그림'}</div><div class="t">${esc(s.title)}</div><div class="d">${esc(s.why)}</div><span class="btn p">허용하기</span><span class="btn g">나중에</span><div class="note">«나중에» → 팝업: ${esc(s.without)} → «그래도 나중에»로 확정${s.guide ? ' · 다음 창 캡처 미리보기' : ''}</div></div>`;
+    case 'consent': return `<div class="card"><div class="ck"><b>전체 동의</b><span class="d">선택 포함</span></div>${(s.items || []).map((c) => `<div class="ck"><span>${req(c.required)} ${esc(c.label)}</span><a>내용 보기</a></div>`).join('')}</div>`;
+    default: return '';
+  }
+}
+function render() {
+  paint();
+  const t = CFG.types.find((x) => x.id === S.type);
+  const steps = (t.flow[S.plat] || []);
+  const counted = steps.filter((s) => s.kind !== 'splash');
+  const row = document.getElementById('flow'); row.innerHTML = '';
+  if (!steps.length) row.innerHTML = `<div class="absent">이 유형은 ${S.plat === 'app' ? '앱' : '웹'}에 온보딩이 없다.</div>`;
+  let n = 0;
+  for (const s of steps) {
+    const box = document.createElement('div');
+    box.className = S.plat === 'app' ? 'phone' : 'webcard';
+    const chrome = S.plat === 'web' ? '<div class="chrome"><i></i><i></i><i></i></div>' : '';
+    if (s.kind === 'splash') {
+      box.innerHTML = chrome + `<div class="splash">${CFG.logo ? `<img src="${CFG.logo}">` : '<div class="ph"></div>'}<div>${esc(CFG.app)}</div><div>시작 로고 · ${esc(s.note || '약 2초 · 같은 배경색으로 이음')}</div></div>`;
+    } else {
+      n += 1;
+      const segs = counted.map((_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('');
+      box.innerHTML = chrome + `<div class="top"><div class="seg">${segs}</div><div class="stitle">${n}/${counted.length} <b>${esc(s.title)}</b></div></div><div class="body">${body(s, t)}</div>${s.blockHint ? `<div class="hint">⛔ ${esc(s.blockHint)}</div>` : ''}<div class="foot"><span class="prev">← 이전${n === 1 ? ' (로그아웃)' : ''}</span><span class="next">${n === counted.length ? '가입 완료' : '다음 →'}</span></div>`;
+    }
+    row.appendChild(box);
+  }
+  if (S.plat === 'web' && t.webAbsent) row.insertAdjacentHTML('beforeend', `<div class="absent"><b>웹에는 없다</b><br>${esc(t.webAbsent)}</div>`);
+  for (const [id, key, opts] of [['types', 'type', CFG.types.map((x) => [x.id, x.label])], ['plats', 'plat', CFG.stack === 'web-only' ? [['web', '웹']] : [['app', '앱'], ['web', '웹']]], ['themes', 'theme', [['light', '밝게'], ['dark', '어둡게']]]]) {
+    const bar = document.getElementById(id); bar.innerHTML = '';
+    for (const [v, label] of opts) {
+      const b = document.createElement('button'); b.textContent = label; b.setAttribute('aria-pressed', String(S[key] === v));
+      b.onclick = () => { S[key] = v; render(); }; bar.appendChild(b);
+    }
+  }
+}
+document.getElementById('h').textContent = CFG.title;
+document.getElementById('lede').textContent = `${CFG.lede || ''} · 앱 방식: ${CFG.stack}`;
+document.querySelector('#floor tbody').innerHTML = CFG._floor.map((f) => `<tr><td>${f.n}</td><td>${esc(f.text)}</td><td class="${f.state}">${{ pass: '통과', fail: '실패', unknown: '모름' }[f.state]}</td><td>${esc(f.why || '')}</td></tr>`).join('');
+render();
+</script>
+</body>
+</html>

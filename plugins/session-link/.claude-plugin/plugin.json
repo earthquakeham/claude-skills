@@ -1,0 +1,8 @@
+{
+  "name": "session-link",
+  "description": "이 프로젝트의 지난 세션을 목록으로 보고 골라서 이어받습니다.",
+  "author": {
+    "name": "earthquakeham"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,8 @@
+{
+  "name": "session-summary",
+  "description": "흩어진 비슷한 세션 노트를 주제별로 한 노트에 모읍니다.",
+  "author": {
+    "name": "earthquakeham"
+  },
+  "license": "MIT"
+}

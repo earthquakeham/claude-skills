@@ -1,0 +1,8 @@
+{
+  "name": "make-threads",
+  "description": "대화로 쓰레드 글을 다듬고, 승인 뒤 예약합니다.",
+  "author": {
+    "name": "earthquakeham"
+  },
+  "license": "MIT"
+}

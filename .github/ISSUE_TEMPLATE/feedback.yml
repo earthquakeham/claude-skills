@@ -1,0 +1,27 @@
+name: 써 본 의견
+description: 쓸모 있었는지, 어디서 막혔는지 알려 주세요
+labels: [feedback]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: 어떤 스킬인가요?
+      placeholder: 예) cap-mob
+    validations:
+      required: true
+  - type: dropdown
+    id: useful
+    attributes:
+      label: 쓸모가 있었나요?
+      options: [매일 쓸 것 같다, 가끔 쓸 것 같다, 나한테는 필요 없다, 아직 못 써 봤다]
+    validations:
+      required: true
+  - type: textarea
+    id: stuck
+    attributes:
+      label: 막힌 곳이나 불편한 점
+      description: 무엇을 했고, 무엇을 기대했고, 실제로 어떻게 됐는지
+  - type: textarea
+    id: idea
+    attributes:
+      label: 이렇게 바꾸면 좋겠다

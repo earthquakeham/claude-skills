@@ -1,0 +1,855 @@
+{
+ "meta": {
+  "lang": "both",
+  "currency": "KRW",
+  "fx_krw_per_usd": 1380,
+  "vendor": "MYCOMPANY (mycompany.club)",
+  "client": {
+   "ko": "[고객명] — 미국 거주",
+   "en": "[Client name] — U.S. resident"
+  },
+  "project": {
+   "ko": "골프 스윙 자세 코칭 앱 — 1차 MVP + 한국 현지 테스트",
+   "en": "Golf Swing Posture Coaching App — Phase 1 MVP + Korea Field Testing"
+  },
+  "estimate_date": "2026-10-21",
+  "valid_days": 30,
+  "pricing_model": "Fixed Price",
+  "est_class": 3,
+  "start_date": "2026-11-03",
+  "client_type": "overseas",
+  "contingency": 0.1,
+  "tax": 0.0,
+  "maintenance": 0.18,
+  "hours_calibration": 1.0,
+  "target_price": 20000000,
+  "present": "B"
+ },
+ "phases": [
+  {
+   "id": "P1",
+   "name": {
+    "ko": "P1 분석·설계",
+    "en": "P1 Discovery & Design"
+   }
+  },
+  {
+   "id": "P2",
+   "name": {
+    "ko": "P2 앱 개발",
+    "en": "P2 App Development"
+   }
+  },
+  {
+   "id": "P3",
+   "name": {
+    "ko": "P3 분석 알고리즘·코칭",
+    "en": "P3 Analysis Algorithm & Coaching"
+   }
+  },
+  {
+   "id": "P4",
+   "name": {
+    "ko": "P4 측정 지원·데이터 정리",
+    "en": "P4 Measurement Support & Data Prep"
+   }
+  },
+  {
+   "id": "P5",
+   "name": {
+    "ko": "P5 QA·배포",
+    "en": "P5 QA & Launch"
+   }
+  },
+  {
+   "id": "B",
+   "name": {
+    "ko": "B 한국 현지 테스트·검증",
+    "en": "B Korea Field Testing & Validation"
+   }
+  },
+  {
+   "id": "P6",
+   "name": {
+    "ko": "P6 2차 확장(선택)",
+    "en": "P6 Phase-2 Extension (Optional)"
+   },
+   "optional": true
+  }
+ ],
+ "roles": [
+  {
+   "code": "PM",
+   "name": {
+    "ko": "PM / 분석가",
+    "en": "Project Manager / BA"
+   },
+   "rate": 52000,
+   "bench_lo": 124000,
+   "bench_hi": 220000,
+   "source": "US agency bill rate ×1,380 (Akoode 2026)"
+  },
+  {
+   "code": "UX",
+   "name": {
+    "ko": "UI/UX 디자이너",
+    "en": "UI/UX Designer"
+   },
+   "rate": 44000,
+   "bench_lo": 110000,
+   "bench_hi": 193000,
+   "source": "Akoode 2026"
+  },
+  {
+   "code": "MOB",
+   "name": {
+    "ko": "모바일 개발자 (RN/Expo/Kotlin)",
+    "en": "Mobile Developer (RN/Expo/Kotlin)"
+   },
+   "rate": 39000,
+   "bench_lo": 99000,
+   "bench_hi": 207000,
+   "source": "KORE1 2026 · Adevs 2026"
+  },
+  {
+   "code": "ALG",
+   "name": {
+    "ko": "알고리즘·신호처리 엔지니어",
+    "en": "Algorithm / Signal-Processing Engineer"
+   },
+   "rate": 50000,
+   "bench_lo": 138000,
+   "bench_hi": 207000,
+   "source": "KORE1 2026 senior"
+  },
+  {
+   "code": "QA",
+   "name": {
+    "ko": "QA 엔지니어",
+    "en": "QA Engineer"
+   },
+   "rate": 33000,
+   "bench_lo": 90000,
+   "bench_hi": 138000,
+   "source": "KORE1 2026"
+  },
+  {
+   "code": "DAT",
+   "name": {
+    "ko": "데이터 분석가",
+    "en": "Data Analyst"
+   },
+   "rate": 39000,
+   "bench_lo": 97000,
+   "bench_hi": 166000,
+   "source": "Akoode 2026"
+  },
+  {
+   "code": "OPS",
+   "name": {
+    "ko": "현장 테스트 코디네이터",
+    "en": "Field Test Coordinator"
+   },
+   "rate": 30000,
+   "bench_lo": null,
+   "bench_hi": null,
+   "source": "n/a — non-IT local service"
+  }
+ ],
+ "wbs": [
+  {
+   "phase": "P1",
+   "task": {
+    "ko": "요구사항 워크숍·MVP 범위 확정",
+    "en": "Requirements workshop & MVP scope freeze"
+   },
+   "deliverable": {
+    "ko": "서명된 MVP 명세",
+    "en": "Signed-off MVP spec"
+   },
+   "role": "PM",
+   "hours": 12
+  },
+  {
+   "phase": "P1",
+   "task": {
+    "ko": "센서 프로토콜 조사 (WT901BLECL BLE 5.0)",
+    "en": "Sensor protocol research (WT901BLECL BLE 5.0)"
+   },
+   "deliverable": {
+    "ko": "UUID·패킷·100Hz 설정 확인",
+    "en": "Verified UUIDs, packet format, 100 Hz config"
+   },
+   "role": "ALG",
+   "hours": 8
+  },
+  {
+   "phase": "P1",
+   "task": {
+    "ko": "UX 흐름·와이어프레임 (5화면)",
+    "en": "UX flows & wireframes (5 screens)"
+   },
+   "deliverable": {
+    "ko": "클릭 가능한 와이어프레임",
+    "en": "Clickable wireframes"
+   },
+   "role": "UX",
+   "hours": 12
+  },
+  {
+   "phase": "P1",
+   "task": {
+    "ko": "아키텍처·Firebase 데이터 모델",
+    "en": "Architecture & Firebase data model"
+   },
+   "deliverable": {
+    "ko": "SensorSource 인터페이스·Firestore 스키마",
+    "en": "SensorSource interface, Firestore schema"
+   },
+   "role": "MOB",
+   "hours": 4
+  },
+  {
+   "phase": "P2",
+   "task": {
+    "ko": "프로젝트 세팅: Expo dev client·TS·Jest·ESLint",
+    "en": "Project setup: Expo dev client, TS, Jest, ESLint"
+   },
+   "deliverable": {
+    "ko": "Android 실기기 빌드 통과",
+    "en": "Android device build passes"
+   },
+   "role": "MOB",
+   "hours": 12
+  },
+  {
+   "phase": "P2",
+   "task": {
+    "ko": "폰 rotation-vector 네이티브 모듈 (Kotlin)",
+    "en": "Phone rotation-vector native module (Kotlin)"
+   },
+   "deliverable": {
+    "ko": "~100Hz, 화면에 Hz 표시",
+    "en": "~100 Hz, Hz shown on screen"
+   },
+   "role": "MOB",
+   "hours": 20
+  },
+  {
+   "phase": "P2",
+   "task": {
+    "ko": "WitMotion BLE 스캔/연결/파싱/재연결",
+    "en": "WitMotion BLE scan / connect / parse / reconnect"
+   },
+   "deliverable": {
+    "ko": "실시간 스트림·패킷 손실률·자동 재연결",
+    "en": "Live stream, packet-loss %, auto-reconnect"
+   },
+   "role": "MOB",
+   "hours": 28
+  },
+  {
+   "phase": "P2",
+   "task": {
+    "ko": "세션 녹화·재생(mock) 소스",
+    "en": "Session recording & mock playback source"
+   },
+   "deliverable": {
+    "ko": "재생으로 같은 지표 재현",
+    "en": "Replay reproduces metrics"
+   },
+   "role": "MOB",
+   "hours": 16
+  },
+  {
+   "phase": "P2",
+   "task": {
+    "ko": "시간 동기화·캘리브레이션 안내 UI",
+    "en": "Time-sync & calibration guidance UI"
+   },
+   "deliverable": {
+    "ko": "점프/탭 동기화 + 2초 정지 피드백",
+    "en": "Jump/tap sync + 2-s hold feedback"
+   },
+   "role": "MOB",
+   "hours": 16
+  },
+  {
+   "phase": "P2",
+   "task": {
+    "ko": "리포트·기록 비교 화면 (차트)",
+    "en": "Report & history screens (charts)"
+   },
+   "deliverable": {
+    "ko": "X-팩터 곡선·정점·지표 카드·비교",
+    "en": "X-factor curve, peaks, metric cards, compare"
+   },
+   "role": "MOB",
+   "hours": 32
+  },
+  {
+   "phase": "P2",
+   "task": {
+    "ko": "Firebase 인증·Firestore·Storage·오프라인 큐·보안 규칙",
+    "en": "Firebase auth, Firestore, Storage, offline queue, rules"
+   },
+   "deliverable": {
+    "ko": "로그인·저장·큐 업로드·규칙",
+    "en": "Login, save, queued upload, security rules"
+   },
+   "role": "MOB",
+   "hours": 24
+  },
+  {
+   "phase": "P3",
+   "task": {
+    "ko": "쿼터니언 수학·캘리브레이션·상대 회전",
+    "en": "Quaternion math, calibration, relative rotation"
+   },
+   "deliverable": {
+    "ko": "순수 함수 + 단위 테스트",
+    "en": "Pure functions + unit tests"
+   },
+   "role": "ALG",
+   "hours": 20
+  },
+  {
+   "phase": "P3",
+   "task": {
+    "ko": "두 스트림 시간 동기화·100Hz 재샘플링",
+    "en": "Two-stream time sync & 100 Hz resampling"
+   },
+   "deliverable": {
+    "ko": "오프셋 검출·SLERP 검증",
+    "en": "Offset detected; SLERP verified"
+   },
+   "role": "ALG",
+   "hours": 16
+  },
+  {
+   "phase": "P3",
+   "task": {
+    "ko": "스윙 구간 분할·자동 종료 감지",
+    "en": "Swing segmentation & auto end-detect"
+   },
+   "deliverable": {
+    "ko": "6구간·종료 트리거 1초 내",
+    "en": "6 phases; swing-end trigger < 1 s"
+   },
+   "role": "ALG",
+   "hours": 24
+  },
+  {
+   "phase": "P3",
+   "task": {
+    "ko": "지표: X-팩터·키네마틱 시퀀스·정점 간격·템포",
+    "en": "Metrics: X-factor, kinematic sequence, peak gap, tempo"
+   },
+   "deliverable": {
+    "ko": "metrics.ts + fixture 테스트",
+    "en": "metrics.ts with fixture tests"
+   },
+   "role": "ALG",
+   "hours": 20
+  },
+  {
+   "phase": "P3",
+   "task": {
+    "ko": "규칙 엔진 코칭(JSON) + TTS",
+    "en": "Rule-engine coaching (JSON) + TTS voice"
+   },
+   "deliverable": {
+    "ko": "1~2개 포인트 1초 내 발화·규칙 교체 가능",
+    "en": "1–2 points within 1 s; rules swappable"
+   },
+   "role": "ALG",
+   "hours": 12
+  },
+  {
+   "phase": "P3",
+   "task": {
+    "ko": "VoiceCoach 인터페이스·expo-speech 연동",
+    "en": "VoiceCoach interface & expo-speech integration"
+   },
+   "deliverable": {
+    "ko": "중단-후-발화·원격 규칙 폴백",
+    "en": "Interrupt-and-speak; remote rules fallback"
+   },
+   "role": "MOB",
+   "hours": 8
+  },
+  {
+   "phase": "P3",
+   "task": {
+    "ko": "fixture 세트·회귀 테스트",
+    "en": "Fixture suite & regression tests"
+   },
+   "deliverable": {
+    "ko": "녹화 스윙 fixtures/·CI 통과",
+    "en": "Recorded swings in fixtures/; CI green"
+   },
+   "role": "ALG",
+   "hours": 12
+  },
+  {
+   "phase": "P4",
+   "task": {
+    "ko": "실내 측정 세션·원본 수집",
+    "en": "Indoor measurement sessions & raw capture"
+   },
+   "deliverable": {
+    "ko": "60회 이상 스윙·3명",
+    "en": "≥ 60 recorded swings, 3 testers"
+   },
+   "role": "DAT",
+   "hours": 24
+  },
+  {
+   "phase": "P4",
+   "task": {
+    "ko": "데이터 정리·fixture 선별·재분석",
+    "en": "Data cleaning, fixture curation, re-analysis"
+   },
+   "deliverable": {
+    "ko": "선별 fixture + 이상치 메모",
+    "en": "Curated fixtures + anomaly notes"
+   },
+   "role": "DAT",
+   "hours": 20
+  },
+  {
+   "phase": "P4",
+   "task": {
+    "ko": "코칭 임계값 튜닝 (의뢰자와)",
+    "en": "Coaching threshold tuning with client"
+   },
+   "deliverable": {
+    "ko": "승인된 rules v1",
+    "en": "Client-approved rules v1"
+   },
+   "role": "PM",
+   "hours": 8
+  },
+  {
+   "phase": "P5",
+   "task": {
+    "ko": "안정화: BLE 끊김·배터리·크래시·20회 연속",
+    "en": "Stability: BLE drop, battery, crash, 20-swing soak"
+   },
+   "deliverable": {
+    "ko": "20회 연속 무손실",
+    "en": "20 swings without loss"
+   },
+   "role": "QA",
+   "hours": 16
+  },
+  {
+   "phase": "P5",
+   "task": {
+    "ko": "Play 내부 테스트 배포·인수인계 문서",
+    "en": "Google Play internal-test release & handover docs"
+   },
+   "deliverable": {
+    "ko": "빌드 게시·README·runbook",
+    "en": "Build live; README + runbook"
+   },
+   "role": "MOB",
+   "hours": 8
+  },
+  {
+   "phase": "P5",
+   "task": {
+    "ko": "검수·서명",
+    "en": "Acceptance review & sign-off"
+   },
+   "deliverable": {
+    "ko": "체크리스트 서명",
+    "en": "Checklist signed"
+   },
+   "role": "PM",
+   "hours": 4
+  },
+  {
+   "phase": "B",
+   "task": {
+    "ko": "테스트 계획·목표·일정 협의",
+    "en": "Test plan, goals, schedule with client"
+   },
+   "deliverable": {
+    "ko": "승인된 프로토콜·측정표",
+    "en": "Approved protocol & measurement sheet"
+   },
+   "role": "PM",
+   "hours": 10
+  },
+  {
+   "phase": "B",
+   "task": {
+    "ko": "장소 섭외·참가자 모집",
+    "en": "Venue booking & participant recruiting"
+   },
+   "deliverable": {
+    "ko": "2곳·6~8명",
+    "en": "2 venues; 6–8 participants"
+   },
+   "role": "OPS",
+   "hours": 30
+  },
+  {
+   "phase": "B",
+   "task": {
+    "ko": "현장 운영(2회)·동행",
+    "en": "On-site test operations (2 rounds) & accompaniment"
+   },
+   "deliverable": {
+    "ko": "세션 운영·로그 수집",
+    "en": "Sessions run; logs captured"
+   },
+   "role": "OPS",
+   "hours": 40
+  },
+  {
+   "phase": "B",
+   "task": {
+    "ko": "원격 참여 지원 (화상·실시간 데이터)",
+    "en": "Remote participation support (video + live data)"
+   },
+   "deliverable": {
+    "ko": "미국에서 원격 참여",
+    "en": "Client joins remotely"
+   },
+   "role": "OPS",
+   "hours": 10
+  },
+  {
+   "phase": "B",
+   "task": {
+    "ko": "데이터 정리·결과 보고서",
+    "en": "Data compilation & findings report"
+   },
+   "deliverable": {
+    "ko": "결과 보고서",
+    "en": "Findings report"
+   },
+   "role": "DAT",
+   "hours": 24
+  },
+  {
+   "phase": "P6",
+   "task": {
+    "ko": "3D 아바타 스윙 재현",
+    "en": "3D avatar swing replay"
+   },
+   "deliverable": {
+    "ko": "기준 스윙 오버레이",
+    "en": "Avatar + reference overlay"
+   },
+   "role": "MOB",
+   "hours": 80,
+   "in_scope": false
+  },
+  {
+   "phase": "P6",
+   "task": {
+    "ko": "iOS 빌드·BLE 모듈·TestFlight",
+    "en": "iOS build, BLE module & TestFlight"
+   },
+   "deliverable": {
+    "ko": "iOS 동등 기능",
+    "en": "iOS parity; TestFlight live"
+   },
+   "role": "MOB",
+   "hours": 60,
+   "in_scope": false
+  },
+  {
+   "phase": "P6",
+   "task": {
+    "ko": "코치용 화면",
+    "en": "Coach dashboard"
+   },
+   "deliverable": {
+    "ko": "coachId 모델 + 화면",
+    "en": "coachId model + views"
+   },
+   "role": "MOB",
+   "hours": 50,
+   "in_scope": false
+  },
+  {
+   "phase": "P6",
+   "task": {
+    "ko": "맞춤 코치 목소리(ElevenLabs)·영어 UI",
+    "en": "Custom coach voice (ElevenLabs) & English UI"
+   },
+   "deliverable": {
+    "ko": "VoiceCoach 교체 + en/ko",
+    "en": "VoiceCoach swap + en/ko"
+   },
+   "role": "MOB",
+   "hours": 30,
+   "in_scope": false
+  },
+  {
+   "phase": "P6",
+   "task": {
+    "ko": "영상-센서 비교 검증",
+    "en": "Video-vs-sensor validation study"
+   },
+   "deliverable": {
+    "ko": "비교 보고서",
+    "en": "Comparison report"
+   },
+   "role": "ALG",
+   "hours": 40,
+   "in_scope": false
+  },
+  {
+   "phase": "P6",
+   "task": {
+    "ko": "2차 PM·QA·출시",
+    "en": "Phase-2 PM, QA & release"
+   },
+   "deliverable": {
+    "ko": "스토어 출시·회귀 테스트",
+    "en": "Store releases; regression suite"
+   },
+   "role": "PM",
+   "hours": 30,
+   "in_scope": false
+  }
+ ],
+ "direct": [
+  {
+   "phase": "P2",
+   "item": {
+    "ko": "WitMotion WT901BLECL 센서 (예비 포함)",
+    "en": "WitMotion WT901BLECL sensors (incl. spare)"
+   },
+   "qty": 2,
+   "unit": 117000,
+   "note": {
+    "ko": "BLE 5.0 버전만",
+    "en": "BLE 5.0 version only"
+   }
+  },
+  {
+   "phase": "P2",
+   "item": {
+    "ko": "가슴·허리 밴드·케이스",
+    "en": "Chest / waist bands & cases"
+   },
+   "qty": 2,
+   "unit": 20000
+  },
+  {
+   "phase": "P2",
+   "item": {
+    "ko": "개발 중 클라우드·도구 (Firebase·CI·기기)",
+    "en": "Cloud & dev tooling during build"
+   },
+   "qty": 3,
+   "unit": 138000,
+   "note": {
+    "ko": "월×3 · 운영 Firebase 는 고객 부담",
+    "en": "Monthly × 3; production Firebase is client-paid"
+   }
+  },
+  {
+   "phase": "P4",
+   "item": {
+    "ko": "실내 연습장 대관 (측정 세션)",
+    "en": "Indoor practice-bay rental"
+   },
+   "qty": 5,
+   "unit": 35000
+  },
+  {
+   "phase": "B",
+   "item": {
+    "ko": "장소 대관 (연습장·스크린골프) 2회",
+    "en": "Venue rental, 2 rounds"
+   },
+   "qty": 2,
+   "unit": 310000,
+   "note": {
+    "ko": "실비 정산·영수증 공유",
+    "en": "Adjusted to actual; receipts shared"
+   }
+  },
+  {
+   "phase": "B",
+   "item": {
+    "ko": "참가자 사례비 (골퍼·코치)",
+    "en": "Participant honoraria"
+   },
+   "qty": 7,
+   "unit": 70000,
+   "note": {
+    "ko": "실제 인원 기준",
+    "en": "Adjusted to actual headcount"
+   }
+  },
+  {
+   "phase": "P6",
+   "item": {
+    "ko": "Apple Developer Program (연)",
+    "en": "Apple Developer Program (annual)"
+   },
+   "qty": 1,
+   "unit": 137000,
+   "in_scope": false
+  },
+  {
+   "phase": "P6",
+   "item": {
+    "ko": "ElevenLabs 요금제 (개발 기간)",
+    "en": "ElevenLabs plan (during build)"
+   },
+   "qty": 3,
+   "unit": 30000,
+   "in_scope": false
+  }
+ ],
+ "payments": [
+  {
+   "name": {
+    "ko": "착수금",
+    "en": "Kick-off deposit"
+   },
+   "trigger": {
+    "ko": "계약 서명",
+    "en": "Contract signature"
+   },
+   "pct": 0.3,
+   "week": 0
+  },
+  {
+   "name": {
+    "ko": "중도금",
+    "en": "Mid-project milestone"
+   },
+   "trigger": {
+    "ko": "2개월 차 시연 + 1차 현장 테스트 완료",
+    "en": "Month-2 working demo + 1st Korea field test completed"
+   },
+   "pct": 0.4,
+   "week": 8
+  },
+  {
+   "name": {
+    "ko": "잔금",
+    "en": "Final delivery"
+   },
+   "trigger": {
+    "ko": "Play 내부 테스트 배포 + 결과 보고서 검수",
+    "en": "Play internal-test release + field test report accepted"
+   },
+   "pct": 0.3,
+   "week": 13
+  }
+ ],
+ "terms": {
+  "assumptions": [
+   {
+    "ko": "범위는 WBS 의 1차 MVP: Android 전용, 오른손잡이, WitMotion WT901BLECL 1개 + 폰.",
+    "en": "Scope is the Phase-1 MVP in the WBS: Android only, right-handed golfers, one WitMotion WT901BLECL sensor + phone."
+   },
+   {
+    "ko": "투입 시간은 1인 개발 · React Native/Expo 및 AI 보조 도구 · 같은 스택 경험을 전제로 추정했습니다.",
+    "en": "Hours assume a single developer with React Native/Expo, AI-assisted tooling and prior experience on the same stack."
+   },
+   {
+    "ko": "고객은 영업일 2일 내 결정하고, 코칭 기준을 설정값(JSON)으로 제공합니다.",
+    "en": "Client provides decisions within 2 business days and the coaching criteria as configurable JSON values."
+   },
+   {
+    "ko": "Google Play 개발자 계정·운영 Firebase 요금·Apple 계정은 고객 소유·부담.",
+    "en": "Client owns and pays for the Google Play developer account, production Firebase usage and any Apple developer account."
+   },
+   {
+    "ko": "현지 테스트는 공급자가 한국에서 운영합니다. 고객 방한 비용(항공·숙박)은 고객 부담.",
+    "en": "Field testing is run in Korea by the vendor; client travel is at client's cost."
+   },
+   {
+    "ko": "확인할 수 없는 센서 사양은 설정값으로 분리해 P4 에서 조정합니다.",
+    "en": "Unverifiable sensor specs are isolated as configuration values and tuned during P4."
+   }
+  ],
+  "exclusions": [
+   {
+    "ko": "3D 아바타·iOS·코치 화면·맞춤 목소리·영상 비교·영어 UI (선택 P6).",
+    "en": "3D avatar, iOS build, coach dashboard, custom voice, video-comparison study, English UI (optional P6)."
+   },
+   {
+    "ko": "클럽 궤도·공 결과 분석, 왼손잡이 완전 지원.",
+    "en": "Club-path or ball-flight analysis; full left-handed support."
+   },
+   {
+    "ko": "스토어 심사 지연, 마케팅 자산, 법률·개인정보 자문.",
+    "en": "Store review delays, marketing assets, legal / privacy counsel."
+   }
+  ],
+  "change": [
+   {
+    "ko": "작업목록 밖 요청은 서면 견적(시간 × 단가표)을 받아 승인하면 진행하고, 일정을 조정합니다.",
+    "en": "Out-of-WBS requests are estimated in writing (hours × rate card) and proceed only after approval."
+   },
+   {
+    "ko": "예비비는 범위 안 위험에만 쓰고 시연마다 보고하며, 미사용분은 잔금에서 공제합니다.",
+    "en": "Contingency is used only for in-scope risk, reported at each demo; unused reserve is credited back at final invoice."
+   }
+  ],
+  "acceptance": [
+   {
+    "ko": "연속 20회 스윙을 끊김 없이 측정·감지합니다.",
+    "en": "20 consecutive swings measured and detected without loss."
+   },
+   {
+    "ko": "스윙 종료 1초 내 음성 코칭.",
+    "en": "Voice coaching spoken within 1 second of each swing end."
+   },
+   {
+    "ko": "리포트에 X-팩터 곡선·회전 순서·정점 간격·템포 표시, 기록 비교 동작.",
+    "en": "Report shows X-factor curve, kinematic sequence, peak gap and tempo; history comparison works."
+   },
+   {
+    "ko": "모든 원본이 Storage 에 저장되고 재생으로 같은 지표 재현.",
+    "en": "All raw sessions stored in Cloud Storage and replay to identical metrics."
+   },
+   {
+    "ko": "규칙 JSON 만 바꿔도 코칭이 바뀝니다.",
+    "en": "Changing only the rules JSON changes the coaching."
+   }
+  ],
+  "warranty": [
+   {
+    "ko": "납품 후 30일 무상 하자보수. 연간 유지보수는 선택.",
+    "en": "30-day defect warranty after delivery; optional annual maintenance available."
+   },
+   {
+    "ko": "잔금 지급 시 소스·데이터 소유권은 고객에게. 고객의 레슨 노하우는 비밀 유지.",
+    "en": "Client owns delivered source and data upon final payment; client's lesson know-how stays confidential."
+   },
+   {
+    "ko": "금액은 부가세 별도(표시된 경우 제외). 해외 송금 수수료는 고객 부담.",
+    "en": "Prices exclude taxes unless shown; wire-transfer fees are borne by the client."
+   }
+  ],
+  "payment": [
+   {
+    "ko": "청구서 수령 후 15일 내 지급(Net 15).",
+    "en": "Invoices are due Net 15 from the invoice date."
+   },
+   {
+    "ko": "중도금·잔금은 지급 조건의 서면(이메일) 검수 후 청구합니다.",
+    "en": "Milestones 2 and 3 are invoiced upon written (e-mail) acceptance of the stated trigger."
+   },
+   {
+    "ko": "견적 초과 실비는 사전 승인 후 영수증과 함께 원가 청구.",
+    "en": "Direct costs above the estimate are pre-approved and billed at cost with receipts."
+   }
+  ]
+ },
+ "actuals": null
+}

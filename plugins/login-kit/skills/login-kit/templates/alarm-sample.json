@@ -1,0 +1,42 @@
+{
+  "title": "ExampleB 경보 시안",
+  "lede": "예시 설정(T · 2026-11-15 실제 값). 새 프로젝트는 이 파일을 복사해 alarm.md §6 의 답으로 단계·채널·준비 항목을 바꾼다.",
+  "app": "ExampleB",
+  "stack": "expo",
+  "platforms": ["ios", "android", "web"],
+  "palette": {
+    "canvas": "#ffffff", "panel": "#f4f8fc", "ink": "#0e1a24", "mute": "#5a6b78", "line": "#dce6f0",
+    "accent": "#0369ea", "onAccent": "#ffffff", "danger": "#d92d20",
+    "dark": { "canvas": "#181818", "panel": "#212121", "ink": "#e6e6e6", "mute": "#9a9a9a", "line": "#383838", "accent": "#3b9bff", "onAccent": "#ffffff", "danger": "#ff6b5e" }
+  },
+  "levels": [
+    { "id": "L0", "label": "기록", "example": "참고 표시", "sound": "off", "vibrate": "off", "screen": "list" },
+    { "id": "L1", "label": "주의", "example": "구역 가장자리", "sound": "off", "vibrate": "off", "screen": "list" },
+    { "id": "L2", "label": "경고", "example": "구역 이탈·시간 위반(대회는 여기서 멈춤)", "sound": "off", "vibrate": "off", "screen": "banner" },
+    { "id": "L3", "label": "위험", "example": "무응답·실족 의심", "sound": "on", "vibrate": "long", "screen": "full" },
+    { "id": "L4", "label": "긴급", "example": "물에 빠짐·SOS → 자동 신고", "sound": "on", "vibrate": "long", "screen": "full" }
+  ],
+  "channels": [
+    { "id": "exampleb-safety-v3", "name": "안전 경보", "kind": "alarm", "importance": "max", "sound": "siren_alarm.wav", "vibration": [0, 500, 250, 500], "bypassDnd": true, "lockscreen": "public" },
+    { "id": "exampleb-quiet-v1", "name": "조용한 안내", "kind": "quiet", "importance": "default", "sound": null, "vibration": [0, 200], "bypassDnd": false, "lockscreen": "public" }
+  ],
+  "serverChannelIds": ["exampleb-safety-v3"],
+  "companion": { "siren": true, "voice": true },
+  "wake": { "ios": true, "android": true },
+  "overlay": true,
+  "dedupe": true,
+  "dismiss": { "primary": "폰을 세 번 치기", "fallback": "화면 아래 작은 단추" },
+  "ios": { "criticalAlert": false, "silentNotice": true },
+  "web": { "alarm": "show", "userGesture": false },
+  "prep": [
+    { "key": "device_notify", "label": "경보 알림", "readable": "yes", "userAction": true, "onboarding": true, "settings": true, "departure": "block" },
+    { "key": "device_location", "label": "위치 — 항상 허용", "readable": "yes", "userAction": true, "onboarding": true, "settings": true, "departure": "block" },
+    { "key": "device_battery_opt", "label": "백그라운드 항상 실행 허용", "platforms": ["android"], "readable": "yes", "userAction": true, "onboarding": true, "settings": true, "departure": "block" },
+    { "key": "alarm_channel", "label": "서버 경보 수신 등록", "readable": "yes", "userAction": false, "onboarding": false, "settings": true, "departure": "block" },
+    { "key": "device_background", "label": "백그라운드 실행(관찰)", "readable": "yes", "userAction": false, "onboarding": false, "settings": true, "departure": "no" },
+    { "key": "lockscreen", "label": "잠금화면에 경보 내용 보이기", "readable": "android", "userAction": true, "onboarding": false, "settings": true, "departure": "no" },
+    { "key": "dnd", "label": "방해금지 중에도 울리기", "readable": "android", "userAction": true, "onboarding": false, "settings": true, "departure": "once", "humanConfirmSaved": true },
+    { "key": "alarm_sound_test", "label": "알람 소리 듣기", "readable": "no", "userAction": true, "test": true, "onboarding": false, "settings": true, "departure": "no", "humanConfirmSaved": true },
+    { "key": "tap_test", "label": "폰 세 번 치기", "readable": "no", "userAction": true, "test": true, "onboarding": false, "settings": true, "departure": "once", "humanConfirmSaved": true }
+  ]
+}

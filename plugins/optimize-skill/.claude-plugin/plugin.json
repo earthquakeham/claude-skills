@@ -1,0 +1,8 @@
+{
+  "name": "optimize-skill",
+  "description": "흩어진 스킬을 점검하고, 외부 스킬을 들일지 판단합니다.",
+  "author": {
+    "name": "earthquakeham"
+  },
+  "license": "MIT"
+}

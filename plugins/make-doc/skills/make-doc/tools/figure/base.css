@@ -1,0 +1,146 @@
+/* ============================================================
+   ⚠ 글자 배치 규칙 — 겹침·잘림의 근본 예방
+   1. 글자 위치를 좌표로 정하지 않는다. flex·grid 가 자리를 잡게 둔다.
+      좌표로 찍은 글자는 다른 글자와 같은 자리를 차지해도 아무도 막지 않는다.
+   2. SVG 안에는 짧은 라벨만(한 줄·15자 이내). 문장은 반드시 HTML 로 뺀다.
+   3. 회전 텍스트 금지. 박스 계산이 어긋나 경계 밖으로 나간다.
+   4. position:absolute 금지. 고정 높이 금지 — 내용이 늘면 상자도 늘어야 한다.
+   ※ shot.mjs 가 매 렌더마다 넘침·겹침·SVG밖·두부 글자를 검사한다.
+   ============================================================
+
+   백플레인 도해 시스템 — 절제판
+   골격은 전부 무채색. 색은 MyCompany 보라 하나뿐이고,
+   "지금 이 그림이 말하려는 것"에만 쓴다. 나머지는 명도로 가른다.
+   ============================================================ */
+:root{
+  --ink:#16191E;      /* 본문·골격 */
+  --ink-2:#474F59;    /* 보조 설명 */
+  --ink-3:#78818C;    /* 라벨·캡션 */
+  --ink-4:#A4ACB6;    /* 가장 약한 것 */
+  --rule:#CDD4DB;     /* 실선 */
+  --rule-2:#E5E9ED;   /* 격자 */
+  --fill:#F5F7F9;     /* 면 1 */
+  --fill-2:#EBEEF2;   /* 면 2 */
+  --fill-3:#DDE2E8;   /* 면 3 */
+  --accent:#3D2566;   /* 프로젝트 브랜드색으로 바꾼다 */
+  --accent-2:#6B4BA8; /* 그 밝은 변형 */
+  --accent-w:#EFEBF5;
+  --paper:#FFFFFF;
+
+  /* 의미색 : restrained 에서는 색을 쓰지 않고 명도로만 가른다 */
+  --heat:var(--ink);
+  --cool:var(--ink-2);
+  --heat-w:var(--fill-2);
+  --cool-w:var(--fill-2);
+
+  /* 치수 */
+  --pad:44px 56px 38px;
+  --h1:26px;
+  --rule-w:1px;
+  --line-w:1.8px;
+}
+
+/* balanced — 물리량의 성격을 색으로 가를 때 */
+:root[data-style="balanced"]{
+  --heat:#B4531C;   --heat-w:#F7EDE5;
+  --cool:#26607E;   --cool-w:#E7F0F5;
+}
+
+/* bold — 입문자용·마케팅. 대비를 키우고 도해를 크게 */
+:root[data-style="bold"]{
+  --heat:#A8410E;   --heat-w:#FBE7DA;
+  --cool:#175A7C;   --cool-w:#DDEDF6;
+  --fill:#EFF2F6;   --fill-2:#E2E8EF;
+  --rule:#B8C2CC;
+  --pad:52px 56px 46px;
+  --h1:32px;
+  --rule-w:1.5px;
+  --line-w:2.6px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:var(--paper);}
+body{
+  font-family:'Noto Sans KR','Apple SD Gothic Neo',-apple-system,sans-serif;
+  color:var(--ink);-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1;
+}
+.fig{width:1200px;padding:var(--pad);display:flex;flex-direction:column;}
+
+/* 머리 — 얇은 규칙선 하나 */
+.hd{border-bottom:var(--rule-w) solid var(--ink);padding-bottom:13px;margin-bottom:32px;
+    display:flex;align-items:baseline;justify-content:space-between;gap:24px;}
+.hd h1{font-size:var(--h1);font-weight:700;letter-spacing:-.026em;line-height:1.25;}
+.hd .sub{font-family:'Inter Tight',Inter,sans-serif;font-size:11px;font-weight:500;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--ink-4);white-space:nowrap;padding-bottom:3px;}
+
+/* 꼬리 */
+.ft{margin-top:30px;padding-top:13px;border-top:1px solid var(--rule-2);
+    font-size:13.5px;color:var(--ink-2);line-height:1.65;word-break:keep-all;}
+.ft b{font-weight:600;color:var(--ink);}
+
+/* 근거 — 도해가 기댄 공개 출처를 그림 안에 남긴다.
+   이 표기가 있어야 「어디서 온 값인가」를 그림만 보고도 확인할 수 있다. */
+.src{margin-top:14px;padding-top:10px;border-top:1px solid var(--rule-2);
+     font-family:'Inter Tight',Inter,sans-serif;font-size:11px;line-height:1.6;
+     color:var(--ink-3);word-break:keep-all;}
+.src b{font-weight:600;color:var(--ink-2);letter-spacing:.1em;text-transform:uppercase;
+       font-size:10px;margin-right:8px;}
+.src i{font-style:normal;color:var(--ink-2);}
+
+.lbl{font-family:'Inter Tight',Inter,sans-serif;font-size:10px;font-weight:600;
+     letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);}
+.mono{font-family:'Inter Tight',Inter,sans-serif;font-variant-numeric:tabular-nums;}
+
+/* 카드 — 면이 아니라 구분선으로 나눈다 */
+.cards{display:grid;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule-2);}
+.cards.c3{grid-template-columns:repeat(3,1fr);}
+.cards.c4{grid-template-columns:repeat(4,1fr);}
+.card{padding:22px 26px 24px;border-right:1px solid var(--rule-2);display:flex;flex-direction:column;}
+.card:first-child{padding-left:0;} .card:last-child{padding-right:0;border-right:none;}
+.card .role{font-family:'Inter Tight',Inter,sans-serif;font-size:10px;font-weight:600;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px;}
+.card .k{font-size:17px;font-weight:700;letter-spacing:-.02em;margin-bottom:6px;}
+.card .d{font-size:12.5px;color:var(--ink-2);line-height:1.6;margin-bottom:18px;word-break:keep-all;}
+.card ul{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:auto;}
+.card li{font-size:12.5px;line-height:1.55;padding-left:12px;position:relative;color:var(--ink-2);word-break:keep-all;}
+.card li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:1px;background:var(--ink-4);}
+.stage{height:112px;background:var(--fill);display:flex;align-items:center;justify-content:center;margin-bottom:18px;}
+
+/* ── 흐름(순서) ─────────────────────────────── */
+.flow{display:grid;gap:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule-2);}
+.flow.f3{grid-template-columns:repeat(3,1fr);} .flow.f4{grid-template-columns:repeat(4,1fr);}
+.flow.f5{grid-template-columns:repeat(5,1fr);} .flow.f6{grid-template-columns:repeat(6,1fr);}
+.step{padding:20px 22px 22px;border-right:1px solid var(--rule-2);position:relative;}
+.step:first-child{padding-left:0;} .step:last-child{padding-right:0;border-right:none;}
+.step .no{font-family:'Inter Tight',Inter,sans-serif;font-size:11px;font-weight:700;
+  color:var(--ink-4);letter-spacing:.04em;margin-bottom:7px;}
+.step .t{font-size:14.5px;font-weight:700;letter-spacing:-.018em;margin-bottom:5px;}
+.step .b{font-size:12px;color:var(--ink-2);line-height:1.6;word-break:keep-all;}
+.step.on .no{color:var(--accent);}
+
+/* ── 표 ─────────────────────────────────────── */
+table{border-collapse:collapse;width:100%;font-size:12.5px;}
+th,td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--rule-2);vertical-align:top;
+  line-height:1.55;word-break:keep-all;}
+thead th{font-family:'Inter Tight',Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-3);border-bottom:1px solid var(--ink);padding-bottom:8px;}
+tbody th{font-weight:600;color:var(--ink);font-size:12.5px;white-space:nowrap;}
+td.n,th.n{text-align:right;font-family:'Inter Tight',Inter,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;}
+tr:last-child td,tr:last-child th{border-bottom:none;}
+td.em{color:var(--accent);font-weight:600;}
+.tw{border-top:1px solid var(--ink);}
+th:first-child,td:first-child{padding-left:0;} th:last-child,td:last-child{padding-right:0;}
+
+/* ── 값 배지 ────────────────────────────────── */
+.v{font-family:'Inter Tight',Inter,sans-serif;font-variant-numeric:tabular-nums;font-weight:700;}
+.kv{display:flex;flex-direction:column;gap:3px;}
+.kv .k{font-family:'Inter Tight',Inter,sans-serif;font-size:10px;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);}
+.kv .n{font-family:'Inter Tight',Inter,sans-serif;font-size:20px;font-weight:700;
+  font-variant-numeric:tabular-nums;letter-spacing:-.02em;}
+.kv .n.on{color:var(--accent);}
+.kv .s{font-size:12px;color:var(--ink-2);line-height:1.5;}
+
+/* ── 2단 본문 ───────────────────────────────── */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--ink);}
+.two > div{padding:20px 26px 22px;border-right:1px solid var(--rule-2);}
+.two > div:first-child{padding-left:0;} .two > div:last-child{padding-right:0;border-right:none;}

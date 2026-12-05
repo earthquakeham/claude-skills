@@ -1,0 +1,2556 @@
+{
+  "_": "시각 선택 열두 항목(A~L)의 단일 출처 — 기획서 HTML·요약 코드 풀이·렌더러가 모두 이 파일만 읽는다. 항목을 더하면 여기에 더하고 core.css/core.js 에 실제 구현을 붙인다(보여 주기만 하는 선택지 금지). ★ 2026-10-19 — 항목마다 help{where·how·check·multi}(기획서 ⓘ 팝업). 빠지면 picker 가 기획서를 만들지 않는다. ★ 2026-10-19 사용자 ⓑ — 항목마다 20개 이상(240개)으로 늘렸다. 근거·출처는 scratchpad gen_options.py 머리와 SKILL.md 「모양 선택지 근거」. _groups 가 2단계 화면의 묶음이다. ★ 2026-10-19 사용자 지시 「묶음 순서대로 알파벳」: 글자를 다시 매겼다(옛→새 A→A J→B B→C C→D D→E L→F G→G E→H I→I F→J K→K H→L). 옛 코드는 codeVersion 2 표식이 없으면 lib.migrateCode 가 번역한다.",
+  "_codeVersion": 2,
+  "A": {
+    "name": "형식",
+    "why": "무엇으로 내보내나 — 영상인지 그림인지가 이후 전부를 가른다",
+    "options": {
+      "A1": {
+        "label": "모션 그래픽 영상",
+        "desc": "글·로고·사진이 움직이는 짧은 영상",
+        "output": "video",
+        "needs": [
+          "핵심 문구 3~6줄",
+          "로고(있으면)",
+          "사진 0~6장"
+        ],
+        "scenes": [
+          "title",
+          "kinetic",
+          "list",
+          "stat",
+          "image",
+          "outro"
+        ]
+      },
+      "A2": {
+        "label": "실사 클립 편집",
+        "desc": "찍어 둔 영상을 잘라 붙이고 자막·끝화면을 얹는다",
+        "output": "video",
+        "needs": [
+          "촬영 클립 3개 이상(가로·세로 무관)",
+          "자막 문구"
+        ],
+        "scenes": [
+          "clip",
+          "clip",
+          "clip",
+          "outro"
+        ]
+      },
+      "A3": {
+        "label": "사진 슬라이드쇼",
+        "desc": "사진이 천천히 다가가며 넘어간다",
+        "output": "video",
+        "needs": [
+          "사진 5장 이상",
+          "사진마다 한 줄(선택)"
+        ],
+        "scenes": [
+          "title",
+          "image",
+          "image",
+          "compare",
+          "grid",
+          "outro"
+        ]
+      },
+      "A4": {
+        "label": "사진 1장",
+        "desc": "영상 없이 한 장으로 끝나는 홍보 이미지",
+        "output": "still",
+        "needs": [
+          "대표 사진 1장 또는 글만",
+          "핵심 문구 1~2줄"
+        ],
+        "scenes": [
+          "title"
+        ]
+      },
+      "A5": {
+        "label": "카드뉴스(여러 장)",
+        "desc": "넘겨 보는 이미지 여러 장 — 장면 하나가 한 장",
+        "output": "stills",
+        "needs": [
+          "장면별 글 4~8장 분량",
+          "사진(선택)"
+        ],
+        "scenes": [
+          "title",
+          "list",
+          "image",
+          "stat",
+          "outro"
+        ]
+      },
+      "A6": {
+        "label": "캐릭터 애니메이션",
+        "desc": "캐릭터가 자세를 바꾸며 말풍선으로 말한다",
+        "output": "video",
+        "needs": [
+          "캐릭터 그림 2장 이상(없으면 AI 로 만든다 — 과금)",
+          "말풍선 문구"
+        ],
+        "scenes": [
+          "character",
+          "list",
+          "character",
+          "outro"
+        ],
+        "paid": "캐릭터 그림이 없을 때만 — 장당 약 50원"
+      },
+      "A7": {
+        "label": "AI 장면 영상",
+        "desc": "찍을 수 없는 장면을 AI 로 만든 짧은 클립",
+        "output": "video",
+        "needs": [
+          "장면 설명(글)",
+          "첫 장면 그림(선택)"
+        ],
+        "scenes": [
+          "clip",
+          "clip",
+          "title",
+          "outro"
+        ],
+        "paid": "클립 6초당 약 420원(Veo Lite)부터"
+      },
+      "A8": {
+        "label": "문제 → 해법 설명",
+        "desc": "숫자로 문제를 던지고, 큰 글자로 묻고, 해법을 목록으로",
+        "output": "video",
+        "needs": [
+          "핵심 숫자 1개(출처)",
+          "해법 3줄",
+          "사진 1장(선택)"
+        ],
+        "scenes": [
+          "stat",
+          "kinetic",
+          "list",
+          "image",
+          "outro"
+        ]
+      },
+      "A9": {
+        "label": "단계 안내",
+        "desc": "순서대로 한 칸씩 켜지는 단계 + 앱 화면",
+        "output": "video",
+        "needs": [
+          "단계 3~5개",
+          "화면 캡처(선택)"
+        ],
+        "scenes": [
+          "title",
+          "timeline",
+          "screen",
+          "outro"
+        ]
+      },
+      "A10": {
+        "label": "후기 모음",
+        "desc": "한마디 후기를 둘, 사진 모음으로 닫는다",
+        "output": "video",
+        "needs": [
+          "후기 2~3줄",
+          "사진 4장"
+        ],
+        "scenes": [
+          "title",
+          "quote",
+          "quote",
+          "grid",
+          "outro"
+        ]
+      },
+      "A11": {
+        "label": "숫자로 말하기",
+        "desc": "큰 숫자 → 막대 차트 → 요점 목록",
+        "output": "video",
+        "needs": [
+          "출처 있는 숫자 2~4개"
+        ],
+        "scenes": [
+          "stat",
+          "chart",
+          "list",
+          "outro"
+        ]
+      },
+      "A12": {
+        "label": "전·후 비교",
+        "desc": "닦아 보이기 + 나란히 두 장 + 요점",
+        "output": "video",
+        "needs": [
+          "전·후 사진 한 쌍",
+          "나란히 둘 사진"
+        ],
+        "scenes": [
+          "compare",
+          "split",
+          "list",
+          "outro"
+        ]
+      },
+      "A13": {
+        "label": "앱·웹 소개",
+        "desc": "기기 틀 안에서 화면이 움직인다",
+        "output": "video",
+        "needs": [
+          "화면 캡처 2장 이상(긴 캡처면 스크롤)"
+        ],
+        "scenes": [
+          "title",
+          "screen",
+          "screen",
+          "list",
+          "outro"
+        ]
+      },
+      "A14": {
+        "label": "사진 콜라주",
+        "desc": "기울어진 사진이 쌓이고, 한 장씩 다가간다",
+        "output": "video",
+        "needs": [
+          "사진 5장 이상"
+        ],
+        "scenes": [
+          "collage",
+          "image",
+          "grid",
+          "outro"
+        ]
+      },
+      "A15": {
+        "label": "인터뷰·현장(실사 + 한마디)",
+        "desc": "찍은 영상 사이에 인용 한 줄",
+        "output": "video",
+        "needs": [
+          "촬영 클립 2개 이상",
+          "인용 한 줄"
+        ],
+        "scenes": [
+          "clip",
+          "quote",
+          "clip",
+          "outro"
+        ]
+      },
+      "A16": {
+        "label": "가로 소개(유튜브·매장 화면)",
+        "desc": "16:9 에 맞춘 긴 호흡 — 제목·사진·요점·숫자",
+        "output": "video",
+        "needs": [
+          "사진 1장",
+          "요점 3줄",
+          "숫자 1개(선택)"
+        ],
+        "scenes": [
+          "title",
+          "image",
+          "list",
+          "stat",
+          "outro"
+        ]
+      },
+      "A17": {
+        "label": "카드뉴스 사진형",
+        "desc": "넘겨 보는 사진 카드 — 장면 하나가 한 장",
+        "output": "stills",
+        "needs": [
+          "사진 4장 이상",
+          "장마다 한 줄"
+        ],
+        "scenes": [
+          "image",
+          "image",
+          "image",
+          "image",
+          "outro"
+        ]
+      },
+      "A18": {
+        "label": "카드뉴스 글형",
+        "desc": "제목 → 목록 → 인용 → 숫자, 글만으로",
+        "output": "stills",
+        "needs": [
+          "장별 글 4~6줄"
+        ],
+        "scenes": [
+          "title",
+          "list",
+          "quote",
+          "stat",
+          "outro"
+        ]
+      },
+      "A19": {
+        "label": "포스터 — 숫자 한 장",
+        "desc": "근거 있는 숫자 하나로 끝나는 한 장",
+        "output": "still",
+        "needs": [
+          "출처 있는 숫자 1개"
+        ],
+        "scenes": [
+          "stat"
+        ]
+      },
+      "A20": {
+        "label": "포스터 — 사진 한 장",
+        "desc": "대표 사진 한 장 + 한 줄",
+        "output": "still",
+        "needs": [
+          "대표 사진 1장",
+          "한 줄"
+        ],
+        "scenes": [
+          "image"
+        ]
+      },
+      "A21": {
+        "label": "짧은 티저(10초 안팎)",
+        "desc": "큰 글자 질문 → 제목 → 끝화면, 셋뿐",
+        "output": "video",
+        "needs": [
+          "질문 한 줄",
+          "로고(있으면)"
+        ],
+        "scenes": [
+          "kinetic",
+          "title",
+          "outro"
+        ]
+      }
+    },
+    "help": {
+      "where": "내보내는 것 — 영상(mp4) · 그림 한 장 · 카드뉴스(png 여러 장)",
+      "how": "장면 종류의 출발점이 된다(모션 그래픽 = 글·로고·사진이 움직임 · 실사 = 찍은 클립 · 슬라이드쇼 = 사진이 다가감 …). 카드에 «필요:»로 적힌 자료가 있어야 한다.",
+      "check": "verify 「해상도·길이·소리 트랙」 — 형식에 맞는 파일인지",
+      "multi": "한 편에 하나 · 시리즈물은 모든 편이 같은 것 · 다른 형식이면 편마다 탭에서 따로"
+    }
+  },
+  "B": {
+    "name": "첫 장면(훅)",
+    "why": "첫 1~2초가 끝까지 볼지를 정한다 — 검사가 실제 첫 장면과 대조한다",
+    "options": {
+      "B1": {
+        "label": "결과 먼저",
+        "desc": "전·후 비교로 시작",
+        "scene": "compare"
+      },
+      "B2": {
+        "label": "질문 던지기",
+        "desc": "큰 글자로 고민을 묻는다",
+        "scene": "kinetic"
+      },
+      "B3": {
+        "label": "큰 숫자",
+        "desc": "근거 있는 숫자 하나",
+        "scene": "stat"
+      },
+      "B4": {
+        "label": "로고·제목",
+        "desc": "브랜드부터 차분히",
+        "scene": "title"
+      },
+      "B5": {
+        "label": "사진 한 장",
+        "desc": "대표 사진으로 천천히 다가가며",
+        "scene": "image"
+      },
+      "B6": {
+        "label": "실사 장면",
+        "desc": "찍은 영상으로 바로",
+        "scene": "clip"
+      },
+      "B7": {
+        "label": "목록 먼저",
+        "desc": "요점 셋이 하나씩",
+        "scene": "list"
+      },
+      "B8": {
+        "label": "한마디 인용",
+        "desc": "후기·한 문장으로",
+        "scene": "quote"
+      },
+      "B9": {
+        "label": "앱 화면",
+        "desc": "기기 틀 안 화면으로",
+        "scene": "screen"
+      },
+      "B10": {
+        "label": "막대 차트",
+        "desc": "숫자 둘을 견주며",
+        "scene": "chart"
+      },
+      "B11": {
+        "label": "순서·단계",
+        "desc": "첫 단계부터 켜진다",
+        "scene": "timeline"
+      },
+      "B12": {
+        "label": "사진 모음",
+        "desc": "네 장이 톡톡",
+        "scene": "grid"
+      },
+      "B13": {
+        "label": "콜라주",
+        "desc": "기울어진 사진이 쌓이며",
+        "scene": "collage"
+      },
+      "B14": {
+        "label": "나란히 둘",
+        "desc": "두 장을 나란히",
+        "scene": "split"
+      },
+      "B15": {
+        "label": "캐릭터 인사",
+        "desc": "캐릭터가 말풍선으로",
+        "scene": "character"
+      },
+      "B16": {
+        "label": "로고 없이 큰 제목",
+        "desc": "제목만 크게 — 로고는 끝에",
+        "scene": "title",
+        "hint": "logo:false · big:true"
+      },
+      "B17": {
+        "label": "낱말 하나 쾅",
+        "desc": "한 낱말이 화면을 채운다",
+        "scene": "kinetic",
+        "hint": "낱말 1개 · hl"
+      },
+      "B18": {
+        "label": "사진 꽉 채움 + 한 줄",
+        "desc": "사진 전체 위에 자막 한 줄",
+        "scene": "image",
+        "hint": "틀 F2(크게) · 머리글 없이 caption 만"
+      },
+      "B19": {
+        "label": "숫자 둘 견주기",
+        "desc": "막대 둘로 전·후",
+        "scene": "chart",
+        "hint": "막대 2개"
+      },
+      "B20": {
+        "label": "질문 + 사진",
+        "desc": "사진 위에 큰 질문",
+        "scene": "image",
+        "hint": "kicker 를 물음표 문장으로"
+      },
+      "B21": {
+        "label": "날짜·장소 먼저",
+        "desc": "언제·어디를 먼저 박는다",
+        "scene": "title",
+        "hint": "kicker 에 날짜·장소"
+      }
+    },
+    "help": {
+      "where": "첫 장면(첫 2~3초)",
+      "how": "결과 먼저 = 전·후 비교 · 질문 = 큰 글자 질문 · 큰 숫자 = 근거 있는 숫자 하나 · 로고 = 브랜드부터 · 사진 = 대표 사진 · 실사 = 찍은 영상.",
+      "check": "verify ⑨ 「첫 장면」 — 첫 장면 종류가 고른 것과 다르면 실패",
+      "multi": "한 편에 하나 · 시리즈물은 모든 편이 같은 것 · 다른 형식이면 편마다 탭에서 따로"
+    }
+  },
+  "C": {
+    "name": "분위기",
+    "why": "고르면 아래 C~G 의 기본값이 함께 정해진다 — 따로 바꾸고 싶은 것만 다시 고른다",
+    "options": {
+      "C1": {
+        "label": "러블리",
+        "desc": "반짝이·하트 테두리·통통 튀는 등장",
+        "look": "lovely",
+        "defaults": {
+          "D": "D1",
+          "E": "E1",
+          "H": "H5",
+          "J": "J1",
+          "G": "G2",
+          "L": "L1",
+          "I": "I1",
+          "B": "B1",
+          "K": "K2",
+          "F": "F3"
+        }
+      },
+      "C2": {
+        "label": "우아함",
+        "desc": "가는 금선·명조·느린 등장",
+        "look": "elegant",
+        "defaults": {
+          "D": "D2",
+          "E": "E2",
+          "H": "H5",
+          "J": "J1",
+          "G": "G3",
+          "L": "L2",
+          "I": "I1",
+          "B": "B4",
+          "K": "K1",
+          "F": "F4"
+        }
+      },
+      "C3": {
+        "label": "깔끔",
+        "desc": "흰 바탕·고딕·여백",
+        "look": "clean",
+        "defaults": {
+          "D": "D3",
+          "E": "E3",
+          "H": "H5",
+          "J": "J2",
+          "G": "G1",
+          "L": "L1",
+          "I": "I1",
+          "B": "B1",
+          "K": "K2",
+          "F": "F1"
+        }
+      },
+      "C4": {
+        "label": "강렬",
+        "desc": "큰 글자·빠른 컷·필름 결",
+        "look": "bold",
+        "defaults": {
+          "D": "D5",
+          "E": "E3",
+          "H": "H5",
+          "J": "J3",
+          "G": "G4",
+          "L": "L3",
+          "I": "I1",
+          "B": "B2",
+          "K": "K3",
+          "F": "F2"
+        }
+      },
+      "C5": {
+        "label": "미니멀 흑백",
+        "desc": "흰 바탕·검은 글·여백만",
+        "look": "mono",
+        "defaults": {
+          "D": "D3",
+          "E": "E10",
+          "H": "H6",
+          "J": "J14",
+          "G": "G1",
+          "L": "L17",
+          "I": "I11",
+          "B": "B16",
+          "K": "K2",
+          "F": "F10"
+        }
+      },
+      "C6": {
+        "label": "네온 밤",
+        "desc": "어두운 바탕에 빛나는 글씨",
+        "look": "neon",
+        "defaults": {
+          "D": "D20",
+          "E": "E3",
+          "H": "H9",
+          "J": "J17",
+          "G": "G15",
+          "L": "L3",
+          "I": "I1",
+          "B": "B2",
+          "K": "K3",
+          "F": "F20"
+        }
+      },
+      "C7": {
+        "label": "레트로 필름",
+        "desc": "따뜻한 색·필름 결·비네팅",
+        "look": "retro",
+        "defaults": {
+          "D": "D17",
+          "E": "E7",
+          "H": "H3",
+          "J": "J16",
+          "G": "G4",
+          "L": "L2",
+          "I": "I4",
+          "B": "B5",
+          "K": "K1",
+          "F": "F9"
+        }
+      },
+      "C8": {
+        "label": "종이·콜라주",
+        "desc": "종이 결·테이프·손맛",
+        "look": "paper",
+        "defaults": {
+          "D": "D16",
+          "E": "E21",
+          "H": "H18",
+          "J": "J2",
+          "G": "G12",
+          "L": "L1",
+          "I": "I22",
+          "B": "B13",
+          "K": "K2",
+          "F": "F7"
+        }
+      },
+      "C9": {
+        "label": "유리(글래스)",
+        "desc": "뒤가 비치는 흐린 유리 상자",
+        "look": "glass",
+        "defaults": {
+          "D": "D23",
+          "E": "E11",
+          "H": "H15",
+          "J": "J6",
+          "G": "G21",
+          "L": "L5",
+          "I": "I12",
+          "B": "B4",
+          "K": "K2",
+          "F": "F1"
+        }
+      },
+      "C10": {
+        "label": "그라데이션 팝",
+        "desc": "흐르는 그라데이션·큰 글자",
+        "look": "gradient",
+        "defaults": {
+          "D": "D19",
+          "E": "E10",
+          "H": "H14",
+          "J": "J3",
+          "G": "G1",
+          "L": "L3",
+          "I": "I11",
+          "B": "B17",
+          "K": "K3",
+          "F": "F2"
+        }
+      },
+      "C11": {
+        "label": "자연·어시",
+        "desc": "흙·모래 색·명조",
+        "look": "earthy",
+        "defaults": {
+          "D": "D17",
+          "E": "E12",
+          "H": "H1",
+          "J": "J1",
+          "G": "G13",
+          "L": "L1",
+          "I": "I13",
+          "B": "B5",
+          "K": "K1",
+          "F": "F8"
+        }
+      },
+      "C12": {
+        "label": "테크·데이터",
+        "desc": "어두운 격자·숫자 중심",
+        "look": "tech",
+        "defaults": {
+          "D": "D12",
+          "E": "E11",
+          "H": "H11",
+          "J": "J17",
+          "G": "G7",
+          "L": "L5",
+          "I": "I12",
+          "B": "B3",
+          "K": "K2",
+          "F": "F10"
+        }
+      },
+      "C13": {
+        "label": "신문·잡지",
+        "desc": "굵은 명조·괘선",
+        "look": "editorial",
+        "defaults": {
+          "D": "D16",
+          "E": "E12",
+          "H": "H10",
+          "J": "J14",
+          "G": "G1",
+          "L": "L17",
+          "I": "I13",
+          "B": "B21",
+          "K": "K2",
+          "F": "F10"
+        }
+      },
+      "C14": {
+        "label": "키즈·팝",
+        "desc": "밝은 색·둥근 글씨·두꺼운 테두리",
+        "look": "kids",
+        "defaults": {
+          "D": "D23",
+          "E": "E18",
+          "H": "H8",
+          "J": "J21",
+          "G": "G8",
+          "L": "L14",
+          "I": "I19",
+          "B": "B12",
+          "K": "K3",
+          "F": "F8"
+        }
+      },
+      "C15": {
+        "label": "럭셔리 다크",
+        "desc": "검정에 금선·명조",
+        "look": "luxe",
+        "defaults": {
+          "D": "D18",
+          "E": "E12",
+          "H": "H3",
+          "J": "J6",
+          "G": "G3",
+          "L": "L2",
+          "I": "I13",
+          "B": "B4",
+          "K": "K1",
+          "F": "F14"
+        }
+      },
+      "C16": {
+        "label": "파스텔 소프트",
+        "desc": "부드러운 파스텔·둥근 모서리",
+        "look": "pastel",
+        "defaults": {
+          "D": "D12",
+          "E": "E1",
+          "H": "H1",
+          "J": "J1",
+          "G": "G5",
+          "L": "L1",
+          "I": "I2",
+          "B": "B5",
+          "K": "K2",
+          "F": "F1"
+        }
+      },
+      "C17": {
+        "label": "스케치·손그림",
+        "desc": "종이에 손글씨·점선 틀",
+        "look": "sketch",
+        "defaults": {
+          "D": "D16",
+          "E": "E20",
+          "H": "H17",
+          "J": "J2",
+          "G": "G13",
+          "L": "L19",
+          "I": "I21",
+          "B": "B7",
+          "K": "K2",
+          "F": "F16"
+        }
+      },
+      "C18": {
+        "label": "브루탈리스트",
+        "desc": "납작한 색·두꺼운 검은 선·대문자",
+        "look": "brutal",
+        "defaults": {
+          "D": "D22",
+          "E": "E10",
+          "H": "H11",
+          "J": "J14",
+          "G": "G1",
+          "L": "L20",
+          "I": "I11",
+          "B": "B17",
+          "K": "K3",
+          "F": "F10"
+        }
+      },
+      "C19": {
+        "label": "수채·물감",
+        "desc": "번진 색 얼룩·가벼운 명조",
+        "look": "water",
+        "defaults": {
+          "D": "D21",
+          "E": "E13",
+          "H": "H3",
+          "J": "J6",
+          "G": "G21",
+          "L": "L2",
+          "I": "I14",
+          "B": "B5",
+          "K": "K1",
+          "F": "F19"
+        }
+      },
+      "C20": {
+        "label": "영화·시네마",
+        "desc": "어둡고 넓게·레터박스",
+        "look": "cinema",
+        "defaults": {
+          "D": "D14",
+          "E": "E12",
+          "H": "H3",
+          "J": "J16",
+          "G": "G24",
+          "L": "L2",
+          "I": "I1",
+          "B": "B6",
+          "K": "K1",
+          "F": "F2"
+        }
+      },
+      "C21": {
+        "label": "한지·먹",
+        "desc": "한지 결에 붓글씨",
+        "look": "hanji",
+        "defaults": {
+          "D": "D16",
+          "E": "E23",
+          "H": "H20",
+          "J": "J1",
+          "G": "G13",
+          "L": "L17",
+          "I": "I24",
+          "B": "B4",
+          "K": "K1",
+          "F": "F8"
+        }
+      }
+    },
+    "help": {
+      "where": "전체 느낌 — 아래 색·글꼴·자막·전환·장식의 기본값",
+      "how": "고르면 {{D}}~{{G}} 가 그 분위기의 기본값으로 함께 바뀐다. 따로 고른 것은 바뀌지 않는다.",
+      "check": "검사 없음 — 장면마다 정지 그림을 찍어 사람이 본다(굽기 전 --still)",
+      "multi": "한 편에 하나 · 시리즈물은 모든 편이 같은 것 · 다른 형식이면 편마다 탭에서 따로"
+    }
+  },
+  "D": {
+    "name": "색",
+    "why": "브랜드와 맞아야 한다 — 로고 색이 있으면 D6",
+    "options": {
+      "D1": {
+        "label": "블러쉬 핑크·골드",
+        "tokens": {
+          "bg-1": "#ffe3ec",
+          "bg-2": "#fff6f9",
+          "bg-3": "#f3dcff",
+          "accent": "#e0457b",
+          "accent-2": "#ff6f9c",
+          "accent-soft": "#ffc2d6",
+          "line-1": "#f6e2b3",
+          "line-2": "#d4a55a",
+          "ink": "#6b3b4c",
+          "ink-soft": "#9a6b7b",
+          "card": "rgba(255,255,255,.92)",
+          "on-accent": "#ffffff"
+        }
+      },
+      "D2": {
+        "label": "아이보리·골드",
+        "tokens": {
+          "bg-1": "#efe6d8",
+          "bg-2": "#faf6ef",
+          "bg-3": "#efe6d8",
+          "accent": "#8a6a3b",
+          "accent-2": "#b8935a",
+          "accent-soft": "#e9dcc3",
+          "line-1": "#e6d3a8",
+          "line-2": "#b8935a",
+          "ink": "#3a3128",
+          "ink-soft": "#7a6b5a",
+          "card": "rgba(255,252,246,.9)",
+          "on-accent": "#ffffff"
+        }
+      },
+      "D3": {
+        "label": "흰·검정",
+        "tokens": {
+          "bg-1": "#ececea",
+          "bg-2": "#fafaf8",
+          "bg-3": "#ececea",
+          "accent": "#111111",
+          "accent-2": "#444444",
+          "accent-soft": "#dddddd",
+          "line-1": "#bbbbbb",
+          "line-2": "#111111",
+          "ink": "#111111",
+          "ink-soft": "#555555",
+          "card": "#ffffff",
+          "on-accent": "#ffffff"
+        }
+      },
+      "D4": {
+        "label": "밤 네이비·민트",
+        "tokens": {
+          "bg-1": "#0f1b33",
+          "bg-2": "#14264a",
+          "bg-3": "#0b1426",
+          "accent": "#3ee6c1",
+          "accent-2": "#7af0d8",
+          "accent-soft": "#1f3a66",
+          "line-1": "#3ee6c1",
+          "line-2": "#3ee6c1",
+          "ink": "#ffffff",
+          "ink-soft": "#b9c6e0",
+          "card": "rgba(255,255,255,.08)",
+          "on-accent": "#0b1426"
+        }
+      },
+      "D5": {
+        "label": "비비드 노랑·검정",
+        "tokens": {
+          "bg-1": "#ffe14d",
+          "bg-2": "#fff3a8",
+          "bg-3": "#ffd21f",
+          "accent": "#111111",
+          "accent-2": "#ff4d6d",
+          "accent-soft": "#ffffff",
+          "line-1": "#111111",
+          "line-2": "#111111",
+          "ink": "#111111",
+          "ink-soft": "#333333",
+          "card": "#ffffff",
+          "on-accent": "#ffe14d"
+        }
+      },
+      "D6": {
+        "label": "브랜드 색(직접)",
+        "desc": "project.json 의 palette 에 적은 색 — 로고에서 뽑거나 사용자가 준다",
+        "tokens": {}
+      },
+      "D7": {
+        "label": "민트·화이트",
+        "tokens": {
+          "bg-1": "#e6f6f1",
+          "bg-2": "#f8fdfb",
+          "bg-3": "#e6f6f1",
+          "accent": "#138a6e",
+          "accent-2": "#3bb594",
+          "accent-soft": "#c9efe3",
+          "line-1": "#c9efe3",
+          "line-2": "#3bb594",
+          "ink": "#173b33",
+          "ink-soft": "#4f7268",
+          "card": "#ffffff",
+          "on-accent": "#ffffff"
+        }
+      },
+      "D8": {
+        "label": "코랄·크림",
+        "tokens": {
+          "bg-1": "#fff1e8",
+          "bg-2": "#fffaf5",
+          "bg-3": "#ffe6d9",
+          "accent": "#e5603f",
+          "accent-2": "#ff8a65",
+          "accent-soft": "#ffd9cb",
+          "line-1": "#ffd9cb",
+          "line-2": "#e5603f",
+          "ink": "#4a2a20",
+          "ink-soft": "#8a5d4f",
+          "card": "#ffffff",
+          "on-accent": "#ffffff"
+        }
+      },
+      "D9": {
+        "label": "라벤더·실버",
+        "tokens": {
+          "bg-1": "#efeaf8",
+          "bg-2": "#faf8fd",
+          "bg-3": "#e6e0f2",
+          "accent": "#6c55b8",
+          "accent-2": "#9a85e0",
+          "accent-soft": "#ddd4f5",
+          "line-1": "#d9d6e2",
+          "line-2": "#9a95ab",
+          "ink": "#2c2540",
+          "ink-soft": "#6b6480",
+          "card": "#ffffff",
+          "on-accent": "#ffffff"
+        }
+      },
+      "D10": {
+        "label": "차콜·골드(어두운 고급)",
+        "tokens": {
+          "bg-1": "#1d1c1a",
+          "bg-2": "#2a2825",
+          "bg-3": "#141312",
+          "accent": "#d9b26a",
+          "accent-2": "#efd29a",
+          "accent-soft": "#3a342a",
+          "line-1": "#8c7448",
+          "line-2": "#d9b26a",
+          "ink": "#f4efe6",
+          "ink-soft": "#bfb6a6",
+          "card": "rgba(255,255,255,.06)",
+          "on-accent": "#1d1c1a"
+        }
+      },
+      "D11": {
+        "label": "퍼시먼·크림",
+        "desc": "Pinterest 2026 — 붉은 주황",
+        "tokens": {
+          "bg-1": "#ffe9df",
+          "bg-2": "#fff7f2",
+          "bg-3": "#ffd9c8",
+          "accent": "#ff5a36",
+          "accent-2": "#ff8a5c",
+          "accent-soft": "#ffd1c2",
+          "line-1": "#ffc1a8",
+          "line-2": "#ff5a36",
+          "ink": "#3a2a24",
+          "ink-soft": "#7a5a4e",
+          "card": "rgba(255,255,255,.94)",
+          "on-accent": "#ffffff"
+        }
+      },
+      "D12": {
+        "label": "쿨 블루·화이트",
+        "desc": "Pinterest 2026 — 옅은 파랑",
+        "tokens": {
+          "bg-1": "#dfeefb",
+          "bg-2": "#f4f9fe",
+          "bg-3": "#cfe4f7",
+          "accent": "#2b6cb0",
+          "accent-2": "#5b9bd5",
+          "accent-soft": "#cfe4f7",
+          "line-1": "#b5d3ee",
+          "line-2": "#2b6cb0",
+          "ink": "#15304a",
+          "ink-soft": "#4f6b85",
+          "card": "rgba(255,255,255,.94)",
+          "on-accent": "#ffffff"
+        }
+      },
+      "D13": {
+        "label": "제이드·모스",
+        "desc": "Pinterest 2026 — 민트와 이끼 사이",
+        "tokens": {
+          "bg-1": "#dfeee6",
+          "bg-2": "#f2f8f4",
+          "bg-3": "#cfe5d8",
+          "accent": "#2e7d5e",
+          "accent-2": "#5fa98a",
+          "accent-soft": "#cfe5d8",
+          "line-1": "#b5d8c6",
+          "line-2": "#2e7d5e",
+          "ink": "#143327",
+          "ink-soft": "#4a6b5c",
+          "card": "rgba(255,255,255,.94)",
+          "on-accent": "#ffffff"
+        }
+      },
+      "D14": {
+        "label": "플럼 누아·로즈",
+        "desc": "Pinterest 2026 — 깊은 자두색",
+        "tokens": {
+          "bg-1": "#2a1430",
+          "bg-2": "#3b1f3a",
+          "bg-3": "#1b0d20",
+          "accent": "#e07a9b",
+          "accent-2": "#c56c86",
+          "accent-soft": "#5a2e58",
+          "line-1": "#8a4a7a",
+          "line-2": "#e07a9b",
+          "ink": "#f7e9f1",
+          "ink-soft": "#d9b8cc",
+          "card": "rgba(60,28,60,.9)",
+          "on-accent": "#ffffff"
+        }
+      },
+      "D15": {
+        "label": "와사비·차콜",
+        "desc": "Pinterest 2026 — 전기 같은 연두",
+        "tokens": {
+          "bg-1": "#2a2a2a",
+          "bg-2": "#333333",
+          "bg-3": "#1f1f1f",
+          "accent": "#c6d93b",
+          "accent-2": "#e3f066",
+          "accent-soft": "#4a5220",
+          "line-1": "#5c6a2a",
+          "line-2": "#c6d93b",
+          "ink": "#f4f6e8",
+          "ink-soft": "#c7cdb0",
+          "card": "rgba(50,50,50,.92)",
+          "on-accent": "#1f1f1f"
+        }
+      },
+      "D16": {
+        "label": "클라우드 화이트·그레이",
+        "desc": "Pantone 2026 Cloud Dancer — 아주 옅은 흰색",
+        "tokens": {
+          "bg-1": "#eeede8",
+          "bg-2": "#f7f6f2",
+          "bg-3": "#e6e5df",
+          "accent": "#55555a",
+          "accent-2": "#8a8a90",
+          "accent-soft": "#dcdbd5",
+          "line-1": "#cfcec8",
+          "line-2": "#55555a",
+          "ink": "#26262a",
+          "ink-soft": "#6b6b70",
+          "card": "#ffffff",
+          "on-accent": "#ffffff"
+        }
+      },
+      "D17": {
+        "label": "테라코타·샌드",
+        "desc": "Adobe — 흙·자연의 색",
+        "tokens": {
+          "bg-1": "#f0dcc8",
+          "bg-2": "#f8efe4",
+          "bg-3": "#e9d2b8",
+          "accent": "#c2653b",
+          "accent-2": "#d98a5e",
+          "accent-soft": "#edc9b0",
+          "line-1": "#dcb48f",
+          "line-2": "#c2653b",
+          "ink": "#3d2a1f",
+          "ink-soft": "#7a5f4e",
+          "card": "rgba(255,250,244,.94)",
+          "on-accent": "#ffffff"
+        }
+      },
+      "D18": {
+        "label": "딥 그린·골드",
+        "desc": "어둡고 격식 있는 초록",
+        "tokens": {
+          "bg-1": "#0f3d2e",
+          "bg-2": "#16503c",
+          "bg-3": "#0a2b20",
+          "accent": "#c9a24a",
+          "accent-2": "#e0c070",
+          "accent-soft": "#3c6a52",
+          "line-1": "#8a7a3a",
+          "line-2": "#c9a24a",
+          "ink": "#f2efe3",
+          "ink-soft": "#c2cdb8",
+          "card": "rgba(20,60,45,.9)",
+          "on-accent": "#0a2b20"
+        }
+      },
+      "D19": {
+        "label": "코발트·레몬",
+        "desc": "진한 파랑에 노랑 한 점",
+        "tokens": {
+          "bg-1": "#1e3fbf",
+          "bg-2": "#2b52d6",
+          "bg-3": "#152e8f",
+          "accent": "#ffe14d",
+          "accent-2": "#fff08a",
+          "accent-soft": "#4a66d8",
+          "line-1": "#7f95e8",
+          "line-2": "#ffe14d",
+          "ink": "#ffffff",
+          "ink-soft": "#cdd6f5",
+          "card": "rgba(30,63,191,.85)",
+          "on-accent": "#152e8f"
+        }
+      },
+      "D20": {
+        "label": "미드나이트·네온 핑크",
+        "desc": "밤하늘에 네온",
+        "tokens": {
+          "bg-1": "#0d0b1e",
+          "bg-2": "#171433",
+          "bg-3": "#070613",
+          "accent": "#ff3fa4",
+          "accent-2": "#ff7bc2",
+          "accent-soft": "#3d1a4a",
+          "line-1": "#5a2a6a",
+          "line-2": "#ff3fa4",
+          "ink": "#f6f0ff",
+          "ink-soft": "#b9b0d8",
+          "card": "rgba(23,20,51,.9)",
+          "on-accent": "#ffffff"
+        }
+      },
+      "D21": {
+        "label": "세이지·크림",
+        "desc": "차분한 회녹색",
+        "tokens": {
+          "bg-1": "#e4e8dc",
+          "bg-2": "#f5f1e6",
+          "bg-3": "#d9dfcf",
+          "accent": "#6f7f63",
+          "accent-2": "#9aa88f",
+          "accent-soft": "#d9dfcf",
+          "line-1": "#c3ccb7",
+          "line-2": "#6f7f63",
+          "ink": "#2f3629",
+          "ink-soft": "#66705c",
+          "card": "rgba(255,253,247,.94)",
+          "on-accent": "#ffffff"
+        }
+      },
+      "D22": {
+        "label": "오렌지·검정(브루탈)",
+        "desc": "거침없는 주황과 검정",
+        "tokens": {
+          "bg-1": "#ff6b00",
+          "bg-2": "#ff7d1f",
+          "bg-3": "#e85f00",
+          "accent": "#111111",
+          "accent-2": "#333333",
+          "accent-soft": "#ffb27a",
+          "line-1": "#111111",
+          "line-2": "#111111",
+          "ink": "#111111",
+          "ink-soft": "#3a2a1a",
+          "card": "#ffffff",
+          "on-accent": "#ffffff"
+        }
+      },
+      "D23": {
+        "label": "스카이·화이트",
+        "desc": "맑은 하늘색",
+        "tokens": {
+          "bg-1": "#d6ecfd",
+          "bg-2": "#f3faff",
+          "bg-3": "#c4e2fb",
+          "accent": "#1c8de6",
+          "accent-2": "#5bb5f5",
+          "accent-soft": "#c4e2fb",
+          "line-1": "#a9d5f6",
+          "line-2": "#1c8de6",
+          "ink": "#0f2f4a",
+          "ink-soft": "#4a6b85",
+          "card": "rgba(255,255,255,.94)",
+          "on-accent": "#ffffff"
+        }
+      },
+      "D24": {
+        "label": "버건디·아이보리",
+        "desc": "와인색과 상아색",
+        "tokens": {
+          "bg-1": "#f1e6e1",
+          "bg-2": "#f7efe7",
+          "bg-3": "#ead6cf",
+          "accent": "#6e1f2b",
+          "accent-2": "#9a3a48",
+          "accent-soft": "#e5c6c9",
+          "line-1": "#d4a7ab",
+          "line-2": "#6e1f2b",
+          "ink": "#2e1418",
+          "ink-soft": "#6b4a4f",
+          "card": "rgba(255,251,247,.94)",
+          "on-accent": "#ffffff"
+        }
+      }
+    },
+    "help": {
+      "where": "바탕·글·강조 색",
+      "how": "고른 색 묶음이 모든 장면의 색 토큰이 된다. 브랜드 색(D6)은 project.json 의 palette 를 쓴다.",
+      "check": "검사 없음 — 장면마다 정지 그림을 찍어 사람이 본다(굽기 전 --still)",
+      "multi": "한 편에 하나 · 시리즈물은 모든 편이 같은 것 · 다른 형식이면 편마다 탭에서 따로"
+    }
+  },
+  "E": {
+    "name": "글꼴",
+    "why": "같은 글이라도 글꼴이 목소리다",
+    "options": {
+      "E1": {
+        "label": "둥근 글씨",
+        "sample": "미리 보고 결정하세요",
+        "tokens": {
+          "font-head": "'Jua', 'NotoKR', sans-serif",
+          "font-body": "'Gowun', 'NotoKR', sans-serif",
+          "font-latin": "'GreatVibes', cursive",
+          "head-weight": "400"
+        }
+      },
+      "E2": {
+        "label": "명조",
+        "sample": "미리 보고 결정하세요",
+        "tokens": {
+          "font-head": "'GowunBatang', serif",
+          "font-body": "'GowunBatang', serif",
+          "font-latin": "'Playfair', serif",
+          "head-weight": "700"
+        }
+      },
+      "E3": {
+        "label": "고딕",
+        "sample": "미리 보고 결정하세요",
+        "tokens": {
+          "font-head": "'NotoKR', sans-serif",
+          "font-body": "'NotoKR', sans-serif",
+          "font-latin": "'Playfair', serif",
+          "head-weight": "800"
+        }
+      },
+      "E4": {
+        "label": "손글씨",
+        "sample": "미리 보고 결정하세요",
+        "tokens": {
+          "font-head": "'Gaegu', 'NotoKR', cursive",
+          "font-body": "'Gowun', 'NotoKR', sans-serif",
+          "font-latin": "'GreatVibes', cursive",
+          "head-weight": "700"
+        }
+      },
+      "E5": {
+        "label": "검은 고딕(굵게)",
+        "sample": "미리 보고 결정하세요",
+        "tokens": {
+          "font-head": "'BlackHanSans', 'NotoKR', sans-serif",
+          "font-body": "'NotoKR', sans-serif",
+          "font-latin": "'Playfair', serif",
+          "head-weight": "400"
+        }
+      },
+      "E6": {
+        "label": "도현(둥근 고딕)",
+        "sample": "미리 보고 결정하세요",
+        "tokens": {
+          "font-head": "'DoHyeon', 'NotoKR', sans-serif",
+          "font-body": "'NotoKR', sans-serif",
+          "font-latin": "'GreatVibes', cursive",
+          "head-weight": "400"
+        }
+      },
+      "E7": {
+        "label": "나눔명조",
+        "sample": "미리 보고 결정하세요",
+        "tokens": {
+          "font-head": "'NanumMyeongjo', serif",
+          "font-body": "'GowunBatang', serif",
+          "font-latin": "'Playfair', serif",
+          "head-weight": "700"
+        }
+      },
+      "E8": {
+        "label": "펜 손글씨",
+        "sample": "미리 보고 결정하세요",
+        "tokens": {
+          "font-head": "'NanumPen', 'NotoKR', cursive",
+          "font-body": "'NotoKR', sans-serif",
+          "font-latin": "'GreatVibes', cursive",
+          "head-weight": "400"
+        }
+      },
+      "E9": {
+        "label": "나눔고딕(굵게)",
+        "sample": "미리 보고 결정하세요",
+        "tokens": {
+          "font-head": "'NanumGothic', 'NotoKR', sans-serif",
+          "font-body": "'NanumGothic', 'NotoKR', sans-serif",
+          "font-latin": "'Playfair', serif",
+          "head-weight": "700"
+        }
+      },
+      "E10": {
+        "label": "고딕A1 블랙(아주 굵게)",
+        "sample": "미리 보고 결정하세요",
+        "tokens": {
+          "font-head": "'GothicA1', 'NotoKR', sans-serif",
+          "font-body": "'NotoKR', sans-serif",
+          "font-latin": "'Playfair', serif",
+          "head-weight": "900"
+        }
+      },
+      "E11": {
+        "label": "IBM Plex Sans KR",
+        "sample": "미리 보고 결정하세요",
+        "tokens": {
+          "font-head": "'IBMPlexKR', 'NotoKR', sans-serif",
+          "font-body": "'IBMPlexKR', 'NotoKR', sans-serif",
+          "font-latin": "'Playfair', serif",
+          "head-weight": "700"
+        }
+      },
+      "E12": {
+        "label": "함렛(현대 명조)",
+        "sample": "미리 보고 결정하세요",
+        "tokens": {
+          "font-head": "'Hahmlet', serif",
+          "font-body": "'Hahmlet', serif",
+          "font-latin": "'Playfair', serif",
+          "head-weight": "700"
+        }
+      },
+      "E13": {
+        "label": "디필리아(가는 명조)",
+        "sample": "미리 보고 결정하세요",
+        "tokens": {
+          "font-head": "'Diphylleia', serif",
+          "font-body": "'Gowun', 'NotoKR', sans-serif",
+          "font-latin": "'Playfair', serif",
+          "head-weight": "400"
+        }
+      },
+      "E14": {
+        "label": "베이글 팻 원(두툼)",
+        "sample": "미리 보고 결정하세요",
+        "tokens": {
+          "font-head": "'BagelFatOne', 'NotoKR', sans-serif",
+          "font-body": "'NotoKR', sans-serif",
+          "font-latin": "'Playfair', serif",
+          "head-weight": "400"
+        }
+      },
+      "E15": {
+        "label": "모이라이 원(기하 장식)",
+        "sample": "미리 보고 결정하세요",
+        "tokens": {
+          "font-head": "'MoiraiOne', 'NotoKR', sans-serif",
+          "font-body": "'NotoKR', sans-serif",
+          "font-latin": "'Playfair', serif",
+          "head-weight": "400"
+        }
+      },
+      "E16": {
+        "label": "구기(네모 장식)",
+        "sample": "미리 보고 결정하세요",
+        "tokens": {
+          "font-head": "'Gugi', 'NotoKR', sans-serif",
+          "font-body": "'NotoKR', sans-serif",
+          "font-latin": "'Playfair', serif",
+          "head-weight": "400"
+        }
+      },
+      "E17": {
+        "label": "오빗(기하 세련)",
+        "sample": "미리 보고 결정하세요",
+        "tokens": {
+          "font-head": "'Orbit', 'NotoKR', sans-serif",
+          "font-body": "'IBMPlexKR', 'NotoKR', sans-serif",
+          "font-latin": "'Playfair', serif",
+          "head-weight": "400"
+        }
+      },
+      "E18": {
+        "label": "동글(둥근 굵은)",
+        "sample": "미리 보고 결정하세요",
+        "tokens": {
+          "font-head": "'Dongle', 'NotoKR', sans-serif",
+          "font-body": "'Gowun', 'NotoKR', sans-serif",
+          "font-latin": "'GreatVibes', cursive",
+          "head-weight": "700"
+        }
+      },
+      "E19": {
+        "label": "큐트폰트(귀여운)",
+        "sample": "미리 보고 결정하세요",
+        "tokens": {
+          "font-head": "'CuteFont', 'NotoKR', sans-serif",
+          "font-body": "'Gowun', 'NotoKR', sans-serif",
+          "font-latin": "'GreatVibes', cursive",
+          "head-weight": "400"
+        }
+      },
+      "E20": {
+        "label": "싱글데이(또박 손글씨)",
+        "sample": "미리 보고 결정하세요",
+        "tokens": {
+          "font-head": "'SingleDay', 'NotoKR', cursive",
+          "font-body": "'Gowun', 'NotoKR', sans-serif",
+          "font-latin": "'GreatVibes', cursive",
+          "head-weight": "400"
+        }
+      },
+      "E21": {
+        "label": "푸어스토리(동화 손글씨)",
+        "sample": "미리 보고 결정하세요",
+        "tokens": {
+          "font-head": "'PoorStory', 'NotoKR', cursive",
+          "font-body": "'Gowun', 'NotoKR', sans-serif",
+          "font-latin": "'GreatVibes', cursive",
+          "head-weight": "400"
+        }
+      },
+      "E22": {
+        "label": "나눔 붓글씨",
+        "sample": "미리 보고 결정하세요",
+        "tokens": {
+          "font-head": "'NanumBrush', 'NotoKR', cursive",
+          "font-body": "'GowunBatang', serif",
+          "font-latin": "'Playfair', serif",
+          "head-weight": "400"
+        }
+      },
+      "E23": {
+        "label": "연성(힘 있는 붓)",
+        "sample": "미리 보고 결정하세요",
+        "tokens": {
+          "font-head": "'YeonSung', 'NotoKR', cursive",
+          "font-body": "'GowunBatang', serif",
+          "font-latin": "'Playfair', serif",
+          "head-weight": "400"
+        }
+      },
+      "E24": {
+        "label": "동해독도(거친 붓)",
+        "sample": "미리 보고 결정하세요",
+        "tokens": {
+          "font-head": "'EastSeaDokdo', 'NotoKR', cursive",
+          "font-body": "'GowunBatang', serif",
+          "font-latin": "'Playfair', serif",
+          "head-weight": "400"
+        }
+      }
+    },
+    "help": {
+      "where": "제목 글꼴",
+      "how": "큰 글(제목·숫자·끝화면)에 쓴다. 자막 글꼴은 {{I}} 가 따로 정한다.",
+      "check": "검사 없음 — 장면마다 정지 그림을 찍어 사람이 본다(굽기 전 --still)",
+      "multi": "한 편에 하나 · 시리즈물은 모든 편이 같은 것 · 다른 형식이면 편마다 탭에서 따로"
+    }
+  },
+  "F": {
+    "name": "사진 틀",
+    "why": "사진이 놓이는 모양",
+    "options": {
+      "F1": {
+        "label": "둥근 카드",
+        "frame": "card"
+      },
+      "F2": {
+        "label": "크게(모서리 없이)",
+        "frame": "wide"
+      },
+      "F3": {
+        "label": "폴라로이드",
+        "frame": "polaroid"
+      },
+      "F4": {
+        "label": "아치",
+        "frame": "arch"
+      },
+      "F5": {
+        "label": "원형",
+        "frame": "circle"
+      },
+      "F6": {
+        "label": "기울어진 카드",
+        "frame": "tilt"
+      },
+      "F7": {
+        "label": "테이프 붙임",
+        "frame": "taped"
+      },
+      "F8": {
+        "label": "두꺼운 흰 테두리",
+        "frame": "thick"
+      },
+      "F9": {
+        "label": "필름(구멍)",
+        "frame": "film"
+      },
+      "F10": {
+        "label": "납작(그림자 없음)",
+        "frame": "flat"
+      },
+      "F11": {
+        "label": "타원",
+        "frame": "oval"
+      },
+      "F12": {
+        "label": "종이 찢김",
+        "frame": "torn"
+      },
+      "F13": {
+        "label": "육각",
+        "frame": "hex"
+      },
+      "F14": {
+        "label": "이중 액자",
+        "frame": "double"
+      },
+      "F15": {
+        "label": "그라데이션 테두리",
+        "frame": "gradborder"
+      },
+      "F16": {
+        "label": "점선 테두리",
+        "frame": "dashed"
+      },
+      "F17": {
+        "label": "위만 둥글게",
+        "frame": "top"
+      },
+      "F18": {
+        "label": "마름모",
+        "frame": "diamond"
+      },
+      "F19": {
+        "label": "스탬프(물결 가장자리)",
+        "frame": "stamp"
+      },
+      "F20": {
+        "label": "브라운관",
+        "frame": "crt"
+      },
+      "F21": {
+        "label": "세로 긴 필름",
+        "frame": "tall"
+      },
+      "F22": {
+        "label": "모서리 잘림",
+        "frame": "cut"
+      },
+      "F23": {
+        "label": "두꺼운 팝 그림자",
+        "frame": "popshadow"
+      }
+    },
+    "help": {
+      "where": "사진이 들어가는 틀",
+      "how": "사진·격자·비교 장면의 사진 모서리 모양(둥근 카드·폴라로이드·원형 …).",
+      "check": "검사 없음 — 장면마다 정지 그림을 찍어 사람이 본다(굽기 전 --still)",
+      "multi": "한 편에 하나 · 시리즈물은 모든 편이 같은 것 · 다른 형식이면 편마다 탭에서 따로"
+    }
+  },
+  "G": {
+    "name": "장식",
+    "why": "화면 둘레의 결 — 과하면 내용을 가린다",
+    "options": {
+      "G1": {
+        "label": "없음",
+        "deco": "none"
+      },
+      "G2": {
+        "label": "반짝이 테두리",
+        "deco": "sparkle"
+      },
+      "G3": {
+        "label": "가는 선 테두리",
+        "deco": "lines"
+      },
+      "G4": {
+        "label": "필름 결",
+        "deco": "grain"
+      },
+      "G5": {
+        "label": "빛망울만",
+        "desc": "테두리 없이 은은한 빛",
+        "deco": "bokeh"
+      },
+      "G6": {
+        "label": "반짝이 가루만",
+        "desc": "테두리 없이 떨어지는 빛가루",
+        "deco": "dust"
+      },
+      "G7": {
+        "label": "격자 종이",
+        "desc": "옅은 모눈",
+        "deco": "grid"
+      },
+      "G8": {
+        "label": "점 패턴",
+        "desc": "규칙적인 점",
+        "deco": "dots"
+      },
+      "G9": {
+        "label": "줄무늬",
+        "desc": "옅은 사선",
+        "deco": "stripes"
+      },
+      "G10": {
+        "label": "빛샘",
+        "desc": "모서리에서 새는 빛",
+        "deco": "leak"
+      },
+      "G11": {
+        "label": "스캔라인",
+        "desc": "브라운관 가로줄",
+        "deco": "scan"
+      },
+      "G12": {
+        "label": "모서리 테이프",
+        "desc": "네 귀에 붙인 테이프",
+        "deco": "tape"
+      },
+      "G13": {
+        "label": "종이 결",
+        "desc": "종이 질감 + 옅은 비네팅",
+        "deco": "paper"
+      },
+      "G14": {
+        "label": "물결",
+        "desc": "아래에서 일렁이는 물결",
+        "deco": "waves"
+      },
+      "G15": {
+        "label": "네온 테두리",
+        "desc": "빛나는 테두리",
+        "deco": "neonframe"
+      },
+      "G16": {
+        "label": "둥근 틀",
+        "desc": "둥근 모서리 어두운 틀",
+        "deco": "round"
+      },
+      "G17": {
+        "label": "비네팅만",
+        "desc": "가장자리만 어둡게",
+        "deco": "vignette"
+      },
+      "G18": {
+        "label": "별가루",
+        "desc": "천천히 떨어지는 별",
+        "deco": "stars"
+      },
+      "G19": {
+        "label": "눈",
+        "desc": "흰 눈송이",
+        "deco": "snow"
+      },
+      "G20": {
+        "label": "꽃잎",
+        "desc": "흩날리는 꽃잎",
+        "deco": "petals"
+      },
+      "G21": {
+        "label": "안개",
+        "desc": "부드러운 안개",
+        "deco": "fog"
+      },
+      "G22": {
+        "label": "체크무늬",
+        "desc": "옅은 체크",
+        "deco": "check"
+      },
+      "G23": {
+        "label": "대각선 띠",
+        "desc": "강조색 사선 띠 하나",
+        "deco": "band"
+      },
+      "G24": {
+        "label": "레터박스",
+        "desc": "위아래 검은 띠(영화)",
+        "deco": "letterbox"
+      }
+    },
+    "help": {
+      "where": "화면 테두리·빛 장식",
+      "how": "모든 장면 위에 같은 장식을 얹는다(없음 · 반짝이 · 가는 선 · 필름 결 …).",
+      "check": "검사 없음 — 장면마다 정지 그림을 찍어 사람이 본다(굽기 전 --still)",
+      "multi": "한 편에 하나 · 시리즈물은 모든 편이 같은 것 · 다른 형식이면 편마다 탭에서 따로"
+    }
+  },
+  "H": {
+    "name": "자막",
+    "why": "소리 없이 보는 사람이 대부분이다 — 자막이 뜻을 나른다",
+    "options": {
+      "H1": {
+        "label": "상자",
+        "caption": "box"
+      },
+      "H2": {
+        "label": "형광펜",
+        "caption": "mark"
+      },
+      "H3": {
+        "label": "그림자 글자",
+        "desc": "실사·사진 위에 얹을 때",
+        "caption": "shadow"
+      },
+      "H4": {
+        "label": "자막 없음",
+        "caption": "none"
+      },
+      "H5": {
+        "label": "검은 테두리(유튜브형)",
+        "desc": "흰 글씨 + 검은 테두리 — 어떤 바탕에서도 읽힌다",
+        "caption": "outline"
+      },
+      "H6": {
+        "label": "진한 띠",
+        "desc": "글 뒤에 진한 띠 — 밝은 화면에서 또렷",
+        "caption": "bar"
+      },
+      "H7": {
+        "label": "낱말씩 등장",
+        "desc": "낱말이 하나씩 톡톡 — 쇼츠에서 흔한 리듬",
+        "caption": "words"
+      },
+      "H8": {
+        "label": "둥근 알약",
+        "desc": "강조색 알약 안의 흰 글씨",
+        "caption": "pill"
+      },
+      "H9": {
+        "label": "네온 글로우",
+        "desc": "어두운 화면에서 빛나는 글씨",
+        "caption": "neon"
+      },
+      "H10": {
+        "label": "굵은 밑줄",
+        "desc": "강조색 밑줄 한 줄",
+        "caption": "underline"
+      },
+      "H11": {
+        "label": "전폭 아래 띠",
+        "desc": "화면 폭을 다 채우는 진한 띠",
+        "caption": "band"
+      },
+      "H12": {
+        "label": "위쪽 자막",
+        "desc": "자막을 위에 — 아래가 바쁜 화면에",
+        "caption": "top"
+      },
+      "H13": {
+        "label": "두 색 강조",
+        "desc": "*별표*로 감싼 낱말만 색이 다르다",
+        "caption": "duo"
+      },
+      "H14": {
+        "label": "그라데이션 글자",
+        "desc": "강조색에서 보조색으로 흐르는 글씨",
+        "caption": "gradient"
+      },
+      "H15": {
+        "label": "유리 상자",
+        "desc": "뒤가 비치는 흐린 상자",
+        "caption": "glass"
+      },
+      "H16": {
+        "label": "타자기(한 글자씩)",
+        "desc": "글자가 하나씩 찍힌다",
+        "caption": "chars"
+      },
+      "H17": {
+        "label": "줄마다 밀려 올라옴",
+        "desc": "한 줄씩 아래에서 올라온다",
+        "caption": "lines"
+      },
+      "H18": {
+        "label": "종이 테이프",
+        "desc": "살짝 기운 테이프 위 글씨",
+        "caption": "tape"
+      },
+      "H19": {
+        "label": "말풍선",
+        "desc": "꼬리 달린 흰 말풍선",
+        "caption": "bubble"
+      },
+      "H20": {
+        "label": "검은 반투명 상자",
+        "desc": "어떤 사진 위에서도 또렷",
+        "caption": "dim"
+      },
+      "H21": {
+        "label": "큰 글자 + 딱딱한 그림자",
+        "desc": "쇼츠 훅처럼 크게",
+        "caption": "bigshadow"
+      },
+      "H22": {
+        "label": "왼쪽 아래 막대",
+        "desc": "왼쪽 정렬 + 강조색 세로 막대",
+        "caption": "barleft"
+      },
+      "H23": {
+        "label": "노랑 강조(쇼츠 노랑)",
+        "desc": "노란 글씨에 검은 테두리",
+        "caption": "yellow"
+      },
+      "H24": {
+        "label": "한 덩어리씩(2~4 낱말)",
+        "desc": "낱말 2~4개 덩어리가 잠깐 멈추며 바뀐다 — 2026 자막 흐름",
+        "caption": "chunks"
+      }
+    },
+    "help": {
+      "where": "자막의 생김새(상자·형광펜·테두리 …)",
+      "how": "모든 장면의 작은 글(자막 줄)에 같은 꾸밈을 씌운다. 「자막 없음」이면 {{I}} 는 쓰지 않는다.",
+      "check": "검사 없음 — 장면마다 정지 그림을 찍어 사람이 본다(굽기 전 --still)",
+      "multi": "한 편에 하나 · 시리즈물은 모든 편이 같은 것 · 다른 형식이면 편마다 탭에서 따로"
+    }
+  },
+  "I": {
+    "name": "자막 글씨체",
+    "why": "자막이 있으면 반드시 고른다 — 자막은 소리 없이 보는 사람의 전부다 (H4 자막 없음이면 건너뛴다)",
+    "required_unless": {
+      "H": "H4"
+    },
+    "options": {
+      "I1": {
+        "label": "굵은 고딕(기본)",
+        "desc": "유튜브·쇼츠 자막에 흔한 굵은 고딕 — 2026-10-17 사용자 지정 기본값",
+        "sample": "착하면 좋은 사람인 줄 알았다",
+        "tokens": {
+          "font-caption": "'NotoKR', sans-serif",
+          "caption-weight": "800"
+        }
+      },
+      "I2": {
+        "label": "둥근 글씨",
+        "sample": "착하면 좋은 사람인 줄 알았다",
+        "tokens": {
+          "font-caption": "'Jua', 'NotoKR', sans-serif",
+          "caption-weight": "400"
+        }
+      },
+      "I3": {
+        "label": "손글씨",
+        "sample": "착하면 좋은 사람인 줄 알았다",
+        "tokens": {
+          "font-caption": "'Gaegu', 'NotoKR', cursive",
+          "caption-weight": "700"
+        }
+      },
+      "I4": {
+        "label": "명조",
+        "sample": "착하면 좋은 사람인 줄 알았다",
+        "tokens": {
+          "font-caption": "'GowunBatang', serif",
+          "caption-weight": "700"
+        }
+      },
+      "I5": {
+        "label": "제목 글꼴과 같게",
+        "desc": "D 에서 고른 제목 글꼴을 자막에도",
+        "tokens": {
+          "font-caption": "var(--font-head)",
+          "caption-weight": "var(--head-weight)"
+        }
+      },
+      "I6": {
+        "label": "검은 고딕",
+        "sample": "착하면 좋은 사람인 줄 알았다",
+        "tokens": {
+          "font-caption": "'BlackHanSans', 'NotoKR', sans-serif",
+          "caption-weight": "400"
+        }
+      },
+      "I7": {
+        "label": "도현",
+        "sample": "착하면 좋은 사람인 줄 알았다",
+        "tokens": {
+          "font-caption": "'DoHyeon', 'NotoKR', sans-serif",
+          "caption-weight": "400"
+        }
+      },
+      "I8": {
+        "label": "해바라기",
+        "sample": "착하면 좋은 사람인 줄 알았다",
+        "tokens": {
+          "font-caption": "'Sunflower', 'NotoKR', sans-serif",
+          "caption-weight": "700"
+        }
+      },
+      "I9": {
+        "label": "펜 손글씨",
+        "sample": "착하면 좋은 사람인 줄 알았다",
+        "tokens": {
+          "font-caption": "'NanumPen', 'NotoKR', cursive",
+          "caption-weight": "400"
+        }
+      },
+      "I10": {
+        "label": "나눔고딕",
+        "sample": "착하면 좋은 사람인 줄 알았다",
+        "tokens": {
+          "font-caption": "'NanumGothic', 'NotoKR', sans-serif",
+          "caption-weight": "700"
+        }
+      },
+      "I11": {
+        "label": "고딕A1 블랙",
+        "sample": "착하면 좋은 사람인 줄 알았다",
+        "tokens": {
+          "font-caption": "'GothicA1', 'NotoKR', sans-serif",
+          "caption-weight": "900"
+        }
+      },
+      "I12": {
+        "label": "IBM Plex Sans KR",
+        "sample": "착하면 좋은 사람인 줄 알았다",
+        "tokens": {
+          "font-caption": "'IBMPlexKR', 'NotoKR', sans-serif",
+          "caption-weight": "700"
+        }
+      },
+      "I13": {
+        "label": "함렛",
+        "sample": "착하면 좋은 사람인 줄 알았다",
+        "tokens": {
+          "font-caption": "'Hahmlet', serif",
+          "caption-weight": "700"
+        }
+      },
+      "I14": {
+        "label": "디필리아",
+        "sample": "착하면 좋은 사람인 줄 알았다",
+        "tokens": {
+          "font-caption": "'Diphylleia', serif",
+          "caption-weight": "400"
+        }
+      },
+      "I15": {
+        "label": "베이글 팻 원",
+        "sample": "착하면 좋은 사람인 줄 알았다",
+        "tokens": {
+          "font-caption": "'BagelFatOne', 'NotoKR', sans-serif",
+          "caption-weight": "400"
+        }
+      },
+      "I16": {
+        "label": "모이라이 원",
+        "sample": "착하면 좋은 사람인 줄 알았다",
+        "tokens": {
+          "font-caption": "'MoiraiOne', 'NotoKR', sans-serif",
+          "caption-weight": "400"
+        }
+      },
+      "I17": {
+        "label": "구기",
+        "sample": "착하면 좋은 사람인 줄 알았다",
+        "tokens": {
+          "font-caption": "'Gugi', 'NotoKR', sans-serif",
+          "caption-weight": "400"
+        }
+      },
+      "I18": {
+        "label": "오빗",
+        "sample": "착하면 좋은 사람인 줄 알았다",
+        "tokens": {
+          "font-caption": "'Orbit', 'NotoKR', sans-serif",
+          "caption-weight": "400"
+        }
+      },
+      "I19": {
+        "label": "동글",
+        "sample": "착하면 좋은 사람인 줄 알았다",
+        "tokens": {
+          "font-caption": "'Dongle', 'NotoKR', sans-serif",
+          "caption-weight": "700"
+        }
+      },
+      "I20": {
+        "label": "큐트폰트",
+        "sample": "착하면 좋은 사람인 줄 알았다",
+        "tokens": {
+          "font-caption": "'CuteFont', 'NotoKR', sans-serif",
+          "caption-weight": "400"
+        }
+      },
+      "I21": {
+        "label": "싱글데이",
+        "sample": "착하면 좋은 사람인 줄 알았다",
+        "tokens": {
+          "font-caption": "'SingleDay', 'NotoKR', cursive",
+          "caption-weight": "400"
+        }
+      },
+      "I22": {
+        "label": "푸어스토리",
+        "sample": "착하면 좋은 사람인 줄 알았다",
+        "tokens": {
+          "font-caption": "'PoorStory', 'NotoKR', cursive",
+          "caption-weight": "400"
+        }
+      },
+      "I23": {
+        "label": "나눔 붓글씨",
+        "sample": "착하면 좋은 사람인 줄 알았다",
+        "tokens": {
+          "font-caption": "'NanumBrush', 'NotoKR', cursive",
+          "caption-weight": "400"
+        }
+      },
+      "I24": {
+        "label": "연성",
+        "sample": "착하면 좋은 사람인 줄 알았다",
+        "tokens": {
+          "font-caption": "'YeonSung', 'NotoKR', cursive",
+          "caption-weight": "400"
+        }
+      },
+      "I25": {
+        "label": "동해독도",
+        "sample": "착하면 좋은 사람인 줄 알았다",
+        "tokens": {
+          "font-caption": "'EastSeaDokdo', 'NotoKR', cursive",
+          "caption-weight": "400"
+        }
+      },
+      "I26": {
+        "label": "고운돋움(가늘게)",
+        "sample": "착하면 좋은 사람인 줄 알았다",
+        "tokens": {
+          "font-caption": "'Gowun', 'NotoKR', sans-serif",
+          "caption-weight": "400"
+        }
+      },
+      "I27": {
+        "label": "나눔명조",
+        "sample": "착하면 좋은 사람인 줄 알았다",
+        "tokens": {
+          "font-caption": "'NanumMyeongjo', serif",
+          "caption-weight": "700"
+        }
+      }
+    },
+    "help": {
+      "where": "자막 글씨체",
+      "how": "자막 줄에만 쓴다(제목은 {{E}}). 자막이 있으면 반드시 고른다 — 기본 굵은 고딕.",
+      "check": "검사 없음 — 장면마다 정지 그림을 찍어 사람이 본다(굽기 전 --still)",
+      "multi": "한 편에 하나 · 시리즈물은 모든 편이 같은 것 · 다른 형식이면 편마다 탭에서 따로"
+    }
+  },
+  "J": {
+    "name": "전환",
+    "why": "장면이 넘어가는 리듬",
+    "options": {
+      "J1": {
+        "label": "부드럽게 겹침",
+        "transition": "fade"
+      },
+      "J2": {
+        "label": "옆으로 밀기",
+        "transition": "slide"
+      },
+      "J3": {
+        "label": "확대 컷",
+        "transition": "zoom"
+      },
+      "J4": {
+        "label": "닦아내기",
+        "transition": "wipe"
+      },
+      "J5": {
+        "label": "위로 밀기",
+        "transition": "up"
+      },
+      "J6": {
+        "label": "흐림 전환",
+        "transition": "blur"
+      },
+      "J7": {
+        "label": "뒤집기",
+        "transition": "flip"
+      },
+      "J8": {
+        "label": "왼쪽에서 밀기",
+        "transition": "slideL"
+      },
+      "J9": {
+        "label": "아래로 밀기",
+        "transition": "down"
+      },
+      "J10": {
+        "label": "축소 컷",
+        "transition": "zoomout"
+      },
+      "J11": {
+        "label": "회전하며",
+        "transition": "spin"
+      },
+      "J12": {
+        "label": "커튼(가운데서 열림)",
+        "transition": "curtain"
+      },
+      "J13": {
+        "label": "원형 열림",
+        "transition": "iris"
+      },
+      "J14": {
+        "label": "끊어 치기(컷)",
+        "transition": "cut"
+      },
+      "J15": {
+        "label": "번쩍(흰 빛)",
+        "transition": "flash"
+      },
+      "J16": {
+        "label": "어둠에서",
+        "transition": "dip"
+      },
+      "J17": {
+        "label": "글리치",
+        "transition": "glitch"
+      },
+      "J18": {
+        "label": "기울여 밀기",
+        "transition": "skew"
+      },
+      "J19": {
+        "label": "대각선 닦기",
+        "transition": "diag"
+      },
+      "J20": {
+        "label": "확대 흐림",
+        "transition": "zoomblur"
+      },
+      "J21": {
+        "label": "튕기며 올라옴",
+        "transition": "bounce"
+      },
+      "J22": {
+        "label": "뒤로 눕혀 넘김(3D)",
+        "transition": "push3d"
+      },
+      "J23": {
+        "label": "페이지 넘김",
+        "transition": "page"
+      },
+      "J24": {
+        "label": "줌 인 → 줌 아웃",
+        "transition": "zoomthrough"
+      }
+    },
+    "help": {
+      "where": "장면과 장면 사이",
+      "how": "모든 장면 넘김에 같은 전환을 쓴다.",
+      "check": "검사 없음 — 장면마다 정지 그림을 찍어 사람이 본다(굽기 전 --still)",
+      "multi": "한 편에 하나 · 시리즈물은 모든 편이 같은 것 · 다른 형식이면 편마다 탭에서 따로"
+    }
+  },
+  "K": {
+    "name": "속도",
+    "why": "장면이 머무는 시간 — 글 읽는 시간에 곱한다",
+    "options": {
+      "K1": {
+        "label": "느긋하게",
+        "desc": "장면 ×1.25 · 등장도 느리게",
+        "speed": 1.25
+      },
+      "K2": {
+        "label": "보통",
+        "desc": "글 읽는 시간 그대로",
+        "speed": 1.0
+      },
+      "K3": {
+        "label": "빠르게",
+        "desc": "장면 ×0.85 · 쇼츠 리듬",
+        "speed": 0.85
+      },
+      "K4": {
+        "label": "긴 호흡",
+        "desc": "장면 ×1.5 — 발표·매장 화면",
+        "speed": 1.5
+      },
+      "K5": {
+        "label": "초고속",
+        "desc": "장면 ×0.7 — 틱톡 리듬",
+        "speed": 0.7
+      },
+      "K6": {
+        "label": "약간 느긋",
+        "desc": "×1.1",
+        "speed": 1.1
+      },
+      "K7": {
+        "label": "약간 빠름",
+        "desc": "×0.95",
+        "speed": 0.95
+      },
+      "K8": {
+        "label": "훅만 빠르게",
+        "desc": "첫 장면 ×0.7, 나머지 보통",
+        "speed": 1.0,
+        "curve": "hookFast"
+      },
+      "K9": {
+        "label": "끝만 느리게",
+        "desc": "마지막 장면 ×1.3",
+        "speed": 1.0,
+        "curve": "tailSlow"
+      },
+      "K10": {
+        "label": "점점 빨라짐",
+        "desc": "1.2 → 0.8",
+        "speed": 1.0,
+        "curve": "accel"
+      },
+      "K11": {
+        "label": "점점 느려짐",
+        "desc": "0.8 → 1.2",
+        "speed": 1.0,
+        "curve": "decel"
+      },
+      "K12": {
+        "label": "뚝뚝 끊기",
+        "desc": "겹침 없이 컷",
+        "speed": 1.0,
+        "overlap": 0.0
+      },
+      "K13": {
+        "label": "겹쳐 흐르기",
+        "desc": "장면이 0.6초씩 겹친다",
+        "speed": 1.0,
+        "overlap": 0.6
+      },
+      "K14": {
+        "label": "빠르고 겹침",
+        "desc": "×0.85 + 겹침 0.5",
+        "speed": 0.85,
+        "overlap": 0.5
+      },
+      "K15": {
+        "label": "느긋하고 끊기",
+        "desc": "×1.25 + 겹침 없음",
+        "speed": 1.25,
+        "overlap": 0.0
+      },
+      "K16": {
+        "label": "가운데 느리게",
+        "desc": "중간 장면만 ×1.3",
+        "speed": 1.0,
+        "curve": "midSlow"
+      },
+      "K17": {
+        "label": "훅 길게",
+        "desc": "첫 장면 ×1.4",
+        "speed": 1.0,
+        "curve": "hookSlow"
+      },
+      "K18": {
+        "label": "쇼츠 리듬",
+        "desc": "×0.8 + 겹침 0.4",
+        "speed": 0.8,
+        "overlap": 0.4
+      },
+      "K19": {
+        "label": "발표용",
+        "desc": "×1.35 + 겹침 0.15",
+        "speed": 1.35,
+        "overlap": 0.15
+      },
+      "K20": {
+        "label": "번갈아",
+        "desc": "홀수 장면 ×0.85 · 짝수 ×1.15",
+        "speed": 1.0,
+        "curve": "alternate"
+      }
+    },
+    "help": {
+      "where": "장면 길이 · 등장 빠르기",
+      "how": "느긋하게 = 장면 ×1.25 · 보통 = 그대로 · 빠르게 = ×0.85. 전체 길이도 함께 바뀐다.",
+      "check": "verify ⑨ 「길이」 — 바뀐 길이가 목표 ±35% 밖이면 실패",
+      "multi": "한 편에 하나 · 시리즈물은 모든 편이 같은 것 · 다른 형식이면 편마다 탭에서 따로"
+    }
+  },
+  "L": {
+    "name": "끝화면",
+    "why": "보고 나서 무엇을 하게 할까",
+    "options": {
+      "L1": {
+        "label": "연락처 카드",
+        "desc": "주소·시간·연락 방법을 한 장에",
+        "ending": "contact",
+        "needs": [
+          "주소·시간 등 2~5줄",
+          "연락 방법(DM·전화·링크)"
+        ]
+      },
+      "L2": {
+        "label": "로고만",
+        "desc": "로고와 한 줄로 조용히 닫는다",
+        "ending": "logo",
+        "needs": [
+          "로고 또는 이름"
+        ]
+      },
+      "L3": {
+        "label": "큰 행동 유도",
+        "desc": "「DM 주세요」 같은 한 마디를 크게",
+        "ending": "cta",
+        "needs": [
+          "행동 한 마디"
+        ]
+      },
+      "L4": {
+        "label": "끝화면 없음",
+        "desc": "마지막 장면에서 바로 끝난다",
+        "ending": "none",
+        "needs": []
+      },
+      "L5": {
+        "label": "QR 코드",
+        "desc": "찍으면 바로 예약·링크로",
+        "ending": "qr",
+        "needs": [
+          "연결할 주소(예약·플레이스·홈페이지)"
+        ]
+      },
+      "L6": {
+        "label": "연락처 + QR",
+        "desc": "연락처 카드와 QR 을 함께",
+        "ending": "contactqr",
+        "needs": [
+          "연락 줄",
+          "연결할 주소"
+        ]
+      },
+      "L7": {
+        "label": "로고 + 작은 QR",
+        "desc": "로고 아래 작은 QR",
+        "ending": "logoqr",
+        "needs": [
+          "로고",
+          "연결할 주소"
+        ]
+      },
+      "L8": {
+        "label": "큰 한마디 + 로고",
+        "desc": "기억에 남을 말 하나를 크게",
+        "ending": "word",
+        "needs": [
+          "한마디"
+        ]
+      },
+      "L9": {
+        "label": "소셜 핸들",
+        "desc": "@계정 이름을 크게",
+        "ending": "social",
+        "needs": [
+          "계정 이름(연락 줄에)"
+        ]
+      },
+      "L10": {
+        "label": "전화번호 크게",
+        "desc": "전화 한 줄이 주인공",
+        "ending": "phone",
+        "needs": [
+          "전화번호(연락 줄에)"
+        ]
+      },
+      "L11": {
+        "label": "주소 크게",
+        "desc": "핀 아이콘과 주소",
+        "ending": "address",
+        "needs": [
+          "주소(연락 줄에)"
+        ]
+      },
+      "L12": {
+        "label": "다음 편 예고",
+        "desc": "「다음 편」 머리 + 한 줄",
+        "ending": "next",
+        "needs": [
+          "다음 편 한 줄"
+        ]
+      },
+      "L13": {
+        "label": "세 아이콘 행",
+        "desc": "DM · 전화 · 방문 세 칸",
+        "ending": "icons",
+        "needs": [
+          "연락 방법 2~3개"
+        ]
+      },
+      "L14": {
+        "label": "팔로우·저장",
+        "desc": "하트 + 한 마디",
+        "ending": "follow",
+        "needs": [
+          "한 마디(선택)"
+        ]
+      },
+      "L15": {
+        "label": "혜택 카드",
+        "desc": "혜택 머리글 + 단추",
+        "ending": "offer",
+        "needs": [
+          "혜택 한 줄",
+          "단추 글"
+        ]
+      },
+      "L16": {
+        "label": "후기 한 줄 + 행동",
+        "desc": "인용 한 줄 뒤 단추",
+        "ending": "review",
+        "needs": [
+          "후기 한 줄",
+          "단추 글"
+        ]
+      },
+      "L17": {
+        "label": "브랜드 이름 타이포",
+        "desc": "이름 글자를 아주 크게",
+        "ending": "name",
+        "needs": [
+          "브랜드 이름"
+        ]
+      },
+      "L18": {
+        "label": "해시태그",
+        "desc": "#태그 알약 여러 개",
+        "ending": "tags",
+        "needs": [
+          "태그 3~6개(contact.tags)"
+        ]
+      },
+      "L19": {
+        "label": "체크리스트 행동",
+        "desc": "할 일 세 줄에 체크",
+        "ending": "checklist",
+        "needs": [
+          "할 일 2~4줄(연락 줄에)"
+        ]
+      },
+      "L20": {
+        "label": "두 단추",
+        "desc": "행동 둘(예약 · 문의)",
+        "ending": "two",
+        "needs": [
+          "단추 글 둘(contact.cta · cta2)"
+        ]
+      },
+      "L21": {
+        "label": "영업시간 + 위치",
+        "desc": "시계·핀 아이콘 줄 크게",
+        "ending": "hours",
+        "needs": [
+          "영업시간·주소(연락 줄에)"
+        ]
+      }
+    },
+    "help": {
+      "where": "마지막 장면",
+      "how": "연락처 카드 · 로고만 · 큰 행동 유도 · 없음 · QR. 1단계의 «주 목적»·«행동 유도»와 맞아야 한다.",
+      "check": "verify ⑨ 「행동 유도」·「주 목적 ↔ 끝화면」 — 맞지 않으면 실패",
+      "multi": "한 편에 하나 · 시리즈물은 모든 편이 같은 것 · 다른 형식이면 편마다 탭에서 따로"
+    }
+  },
+  "_groups": [
+    {
+      "id": "start",
+      "title": "시작",
+      "desc": "무엇으로 내보내고, 무엇으로 여나",
+      "secs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "look",
+      "title": "보이는 모양",
+      "desc": "분위기를 고르면 아래 기본값이 함께 정해진다",
+      "secs": [
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ]
+    },
+    {
+      "id": "text",
+      "title": "글자",
+      "desc": "자막의 생김새와 글씨체",
+      "secs": [
+        "H",
+        "I"
+      ]
+    },
+    {
+      "id": "motion",
+      "title": "움직임",
+      "desc": "장면 사이와 빠르기",
+      "secs": [
+        "J",
+        "K"
+      ]
+    },
+    {
+      "id": "end",
+      "title": "끝",
+      "desc": "마지막 장면",
+      "secs": [
+        "L"
+      ]
+    }
+  ]
+}

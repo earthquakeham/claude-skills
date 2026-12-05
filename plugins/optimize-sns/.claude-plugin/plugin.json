@@ -1,0 +1,8 @@
+{
+  "name": "optimize-sns",
+  "description": "점검표대로 SNS 계정과 Metricool 설정을 읽고 고칩니다.",
+  "author": {
+    "name": "earthquakeham"
+  },
+  "license": "MIT"
+}

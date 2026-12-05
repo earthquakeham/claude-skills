@@ -1,0 +1,521 @@
+{
+  "version": 1,
+  "last_research": "2026-11-09",
+  "items": [
+    {
+      "id": "two_factor_auth",
+      "scope": "account",
+      "area": "보안",
+      "item": "2단계 인증",
+      "where": "user_only",
+      "path": "☰ → Account settings → Access → Two factor authentication → Enable",
+      "recommend": "켠다(인증 앱 방식)",
+      "why": "이 계정 하나로 모든 브랜드(타인 계정 포함)의 예약·연결 권한이 열린다. 기본값은 꺼짐이라 비밀번호 하나만 새면 남의 계정에 글이 올라갈 수 있다. 켜면 로그인할 때 휴대폰 인증 앱 코드가 필요하고, 폰을 바꾸면 인증 앱을 다시 설정해야 한다.",
+      "grade": "official",
+      "source": "https://help.metricool.com/metricool-two-factor-authentication-mz4re",
+      "verified": "2026-11-09",
+      "lens": [
+        "safety"
+      ],
+      "official": "https://help.metricool.com/metricool-two-factor-authentication-mz4re",
+      "risk": "폰 분실 때 로그인이 막힐 수 있다 — 복구 수단을 함께 보관한다"
+    },
+    {
+      "id": "notif_failed",
+      "scope": "account",
+      "area": "알림",
+      "item": "게시 실패 알림(Post failed to publish)",
+      "where": "web",
+      "path": "☰ → Account settings → Notifications",
+      "recommend": "앱 안·메일 모두 켬",
+      "why": "예약이 조용히 실패하면 정해진 주기에 글이 빠진다. 이 알림이 꺼져 있으면 실패를 아무도 모른다. 설정은 사용자 단위로 모든 브랜드에 한 번에 적용된다.",
+      "grade": "official",
+      "source": "https://help.metricool.com/types-of-notifications-in-metricool-ynqf8",
+      "verified": "2026-11-09",
+      "lens": [
+        "automation",
+        "safety"
+      ],
+      "official": "https://help.metricool.com/types-of-notifications-in-metricool-ynqf8"
+    },
+    {
+      "id": "notif_warnings",
+      "scope": "account",
+      "area": "알림",
+      "item": "경고와 함께 게시됨 알림",
+      "where": "web",
+      "path": "☰ → Account settings → Notifications → Post published with warnings",
+      "recommend": "앱 안·메일 모두 켬",
+      "why": "협업 미수락처럼 일부만 반영된 채 올라간 글을 놓치지 않는다. 꺼 두면 게시는 됐는데 커버·태그가 빠진 것을 늦게 안다.",
+      "grade": "official",
+      "source": "https://help.metricool.com/types-of-notifications-in-metricool-ynqf8",
+      "verified": "2026-11-09",
+      "lens": [
+        "automation"
+      ],
+      "official": "https://help.metricool.com/types-of-notifications-in-metricool-ynqf8"
+    },
+    {
+      "id": "notif_connection_expired",
+      "scope": "account",
+      "area": "알림",
+      "item": "계정 연결 만료 알림",
+      "where": "web",
+      "path": "☰ → Account settings → Notifications → Account connection expired",
+      "recommend": "앱 안·메일 모두 켬",
+      "why": "연결이 끊기면 그 뒤의 예약이 모두 오류가 된다. 만료 알림을 받아야 같은 날 다시 연결할 수 있다. 연결을 관리할 권한이 있는 사람에게만 간다.",
+      "grade": "official",
+      "source": "https://help.metricool.com/types-of-notifications-in-metricool-ynqf8",
+      "verified": "2026-11-09",
+      "lens": [
+        "automation",
+        "safety"
+      ],
+      "official": "https://help.metricool.com/types-of-notifications-in-metricool-ynqf8"
+    },
+    {
+      "id": "notif_email_master",
+      "scope": "account",
+      "area": "알림",
+      "item": "메일 수신 전체 스위치(Receive emails)",
+      "where": "web",
+      "path": "☰ → Account settings → Notifications → 오른쪽 위 Receive emails",
+      "recommend": "켬",
+      "why": "이 스위치 하나를 끄면 위 알림의 메일 칸이 전부 꺼진다. 알림 줄을 하나하나 켜 두어도 이 스위치가 꺼져 있으면 메일이 오지 않는다.",
+      "grade": "official",
+      "source": "https://help.metricool.com/types-of-notifications-in-metricool-ynqf8",
+      "verified": "2026-11-09",
+      "lens": [
+        "safety"
+      ],
+      "official": "https://help.metricool.com/types-of-notifications-in-metricool-ynqf8"
+    },
+    {
+      "id": "notif_manual_ready",
+      "scope": "account",
+      "area": "알림",
+      "item": "수동 게시 준비 알림",
+      "where": "web",
+      "path": "☰ → Account settings → Notifications → Manual post ready to publish",
+      "recommend": "앱 안·메일 켬, 휴대폰 Metricool 앱 푸시도 켬",
+      "why": "자동 게시가 안 되는 글(링크 스티커 스토리 등)은 알림을 받아 사람이 올려야 한다. 알림을 놓치면 그 글은 sent 상태로 남고 실제로 올라가지 않는다. 푸시는 이 알림에만 있다.",
+      "grade": "official",
+      "source": "https://help.metricool.com/how-to-set-up-notifications-for-manual-publishing-ybhgw",
+      "verified": "2026-11-09",
+      "lens": [
+        "automation"
+      ],
+      "official": "https://help.metricool.com/how-to-set-up-notifications-for-manual-publishing-ybhgw"
+    },
+    {
+      "id": "notif_monthly_recap",
+      "scope": "account",
+      "area": "알림",
+      "item": "월간 요약 메일",
+      "where": "web",
+      "path": "☰ → Account settings → Notifications → Monthly recap (또는 Account 탭 Monthly summary)",
+      "recommend": "메일 켬",
+      "why": "Metricool 이 보내는 성과 요약은 이 월간 메일 하나뿐이다(주간 없음). 켜 두면 5번 관리 칸에서 결과를 볼 때 보조 근거가 된다. 끄면 앱 안 알림으로만 온다.",
+      "grade": "official",
+      "source": "https://help.metricool.com/manage-your-account-settings-lgz76",
+      "verified": "2026-11-09",
+      "lens": [
+        "growth"
+      ],
+      "official": "https://help.metricool.com/manage-your-account-settings-lgz76"
+    },
+    {
+      "id": "account_timezone",
+      "scope": "account",
+      "area": "계정",
+      "item": "계정 시간대",
+      "where": "web",
+      "path": "☰ → Account settings → Account → Preferences → Timezone",
+      "recommend": "Asia/Seoul(사용자가 사는 곳)",
+      "why": "브랜드가 시간대를 따로 정하지 않으면 이 값이 기본이 된다. 틀리면 예약 시각이 몇 시간씩 어긋난다. 사용자가 일하는 시간대와 같아야 달력을 읽을 때 헷갈리지 않는다.",
+      "grade": "official",
+      "source": "https://help.metricool.com/how-to-set-your-time-zone-in-metricool-hzl2d",
+      "verified": "2026-11-09",
+      "lens": [
+        "automation"
+      ],
+      "official": "https://help.metricool.com/how-to-set-your-time-zone-in-metricool-hzl2d"
+    },
+    {
+      "id": "first_day_of_week",
+      "scope": "account",
+      "area": "계정",
+      "item": "주 시작 요일",
+      "where": "web",
+      "path": "☰ → Account settings → Account → Preferences → First day of the week",
+      "recommend": "Monday",
+      "why": "달력 배치만 바뀐다. [Contents] 의 묶음 예약이 월요일 아침에 돌아가니 월요일 시작이면 한 주 묶음이 한 줄에 보인다. 예약·분석 값에는 영향이 없다.",
+      "grade": "official",
+      "source": "https://help.metricool.com/how-to-set-your-time-zone-in-metricool-hzl2d",
+      "verified": "2026-11-09",
+      "lens": [
+        "hygiene"
+      ],
+      "official": "https://help.metricool.com/how-to-set-your-time-zone-in-metricool-hzl2d"
+    },
+    {
+      "id": "account_language",
+      "scope": "account",
+      "area": "계정",
+      "item": "화면 언어",
+      "where": "web",
+      "path": "☰ → Language (또는 Account → Preferences → Language)",
+      "recommend": "선택(사용자 편한 언어)",
+      "why": "화면 글자만 바뀐다. 스킬의 메뉴 경로는 영어 화면 기준으로 적혀 있으니, 바꾸면 안내 경로와 화면 이름이 달라진다는 점만 알고 고른다.",
+      "grade": "screen",
+      "source": "2026-11-09 웹 실측",
+      "verified": "2026-11-09",
+      "lens": [
+        "hygiene"
+      ]
+    },
+    {
+      "id": "connected_apps_audit",
+      "scope": "account",
+      "area": "보안",
+      "item": "연결된 앱 정리",
+      "where": "web",
+      "path": "☰ → Account settings → Integrations → Connected apps",
+      "recommend": "실제로 쓰는 것만 남김(지금: Claude Code MCP)",
+      "why": "이 목록의 앱은 계정 전체(모든 브랜드)에 접근한다. 안 쓰는 연결은 새는 구멍이 된다. 쓰는 MCP 를 지우면 자동 예약이 멈추므로 지우기 전에 무엇이 쓰는지 확인한다.",
+      "grade": "official",
+      "source": "https://help.metricool.com/manage-your-account-settings-lgz76",
+      "verified": "2026-11-09",
+      "lens": [
+        "safety",
+        "automation"
+      ],
+      "official": "https://help.metricool.com/manage-your-account-settings-lgz76"
+    },
+    {
+      "id": "billing_info",
+      "scope": "account",
+      "area": "결제",
+      "item": "청구 정보(회사명·세금계산 메일)",
+      "where": "user_only",
+      "path": "☰ → Plans and billing → Billing information",
+      "recommend": "선택(사업자 증빙이 필요하면 채움)",
+      "why": "영수증에 회사명과 받을 메일이 들어간다. 비워 두면 개인 명의 영수증만 나온다. 결제 수단·요금제는 사용자만 바꾼다.",
+      "grade": "screen",
+      "source": "2026-11-09 웹 실측",
+      "verified": "2026-11-09",
+      "lens": [
+        "hygiene"
+      ]
+    },
+    {
+      "id": "addons_need",
+      "scope": "account",
+      "area": "요금",
+      "item": "부가 기능 필요 여부(Flows·Advanced Analytics)",
+      "where": "user_only",
+      "path": "☰ → Plans and billing → Add-ons",
+      "recommend": "필요할 때만 가입(지금 미가입)",
+      "why": "Flows(댓글 자동 답·DM)는 2026-11-09부터 부가 기능이 있어야 돈다. 쓰지 않으면 가입하지 않는다. 가입은 과금이라 사용자가 정한다. 승인 흐름(Send for review)은 Advanced 요금제 이상이라 Starter 에서는 쓸 수 없다.",
+      "grade": "official",
+      "source": "https://help.metricool.com/plans-add-ons-and-api-access-explained-xux1u",
+      "verified": "2026-11-09",
+      "lens": [
+        "automation"
+      ],
+      "official": "https://help.metricool.com/plans-add-ons-and-api-access-explained-xux1u"
+    },
+    {
+      "id": "brand_planner_timezone",
+      "scope": "brand",
+      "area": "시간대",
+      "item": "브랜드 플래너 시간대",
+      "where": "web",
+      "path": "Planning → 해당 브랜드 → 달력 오른쪽 위 「현재 시각 - 시간대 ▾」",
+      "recommend": "그 브랜드의 시장 시간대(한국 Asia/Seoul, 일본 Asia/Tokyo)",
+      "why": "예약은 달력 위에 보이는 시간대로 잡히고, MCP 도 예약할 때 브랜드 시간대를 읽는다. 일본 시장 브랜드를 서울로 두면 지금은 시차가 같아 결과가 같지만, 사람이 읽는 시각과 보고의 기준이 섞인다.",
+      "grade": "official",
+      "source": "https://help.metricool.com/how-to-set-your-time-zone-in-metricool-hzl2d",
+      "verified": "2026-11-09",
+      "lens": [
+        "automation"
+      ],
+      "official": "https://help.metricool.com/how-to-set-your-time-zone-in-metricool-hzl2d"
+    },
+    {
+      "id": "brand_name_image",
+      "scope": "brand",
+      "area": "브랜드",
+      "item": "브랜드 이름·그림",
+      "where": "web",
+      "path": "Brand settings → Brand identity",
+      "recommend": "이름은 인스타 표시 이름과 맞추고, 그림은 연결된 계정 그림 사용",
+      "why": "브랜드 선택 목록에서 엉뚱한 브랜드에 예약하는 실수를 줄인다. 연결하면 연결된 계정 그림이 자동으로 들어온다(2026-11-09 실측).",
+      "grade": "screen",
+      "source": "2026-11-09 웹 실측",
+      "verified": "2026-11-09",
+      "lens": [
+        "hygiene"
+      ]
+    },
+    {
+      "id": "engagement_ratio",
+      "scope": "brand",
+      "area": "분석",
+      "item": "참여율 기준",
+      "where": "web",
+      "path": "Brand settings → Engagement → Engagement ratio",
+      "recommend": "Ratio x 100 으로 모든 브랜드 통일",
+      "why": "브랜드끼리 참여율을 비교하려면 단위가 같아야 한다. 분모는 유기 도달 수다. 한 브랜드만 바꾸면 비교 숫자가 10배씩 달라 보인다.",
+      "grade": "official",
+      "source": "https://help.metricool.com/how-engagement-is-calculated-in-metricool-i0x20",
+      "verified": "2026-11-09",
+      "lens": [
+        "hygiene"
+      ],
+      "official": "https://help.metricool.com/how-engagement-is-calculated-in-metricool-i0x20"
+    },
+    {
+      "id": "brand_ai_instructions",
+      "scope": "brand",
+      "area": "AI",
+      "item": "브랜드 AI 글쓰기 지침",
+      "where": "web",
+      "path": "Brand settings → AI Configuration → Brand instructions(1,000자, 영어 권장) + Per-network instructions",
+      "recommend": "브랜드 설계서(brief.json)의 확정된 말투·대상으로 영어 지침을 채움. 확정 전이면 비워 둠",
+      "why": "Metricool 안의 AI 가 글을 쓸 때 이 지침을 바탕으로 삼는다. 비우면 Metricool 기본 지침이 쓰여 브랜드 말투가 흐려진다. 우리 예약은 직접 쓴 문구를 넘기므로 영향은 Metricool 안에서 AI 를 쓸 때뿐이다.",
+      "grade": "official",
+      "source": "https://help.metricool.com/how-to-set-up-ai-prompt-customization-in-metricool-bl6y7",
+      "verified": "2026-11-09",
+      "lens": [
+        "hygiene"
+      ],
+      "official": "https://help.metricool.com/how-to-set-up-ai-prompt-customization-in-metricool-bl6y7",
+      "risk": "Generate with AI 는 최근 게시물을 읽어 자동 저장하므로 게시물이 적은 브랜드에서는 누르지 않는다"
+    },
+    {
+      "id": "brand_slack",
+      "scope": "brand",
+      "area": "알림",
+      "item": "브랜드 Slack 알림",
+      "where": "web",
+      "path": "☰ → Organization settings → Integrations(Slack 연결) → Brand settings → Integrations → Slack",
+      "recommend": "선택(Slack 을 쓰면 실패·경고·연결 만료 3개를 채널로)",
+      "why": "메일보다 기계가 읽기 쉬운 자리로 실패를 모은다. Slack 을 안 쓰면 해당 없음이다. 브랜드마다 받을 곳은 하나다.",
+      "grade": "official",
+      "source": "https://help.metricool.com/send-brand-notifications-to-slack-74zwl",
+      "verified": "2026-11-09",
+      "lens": [
+        "automation"
+      ],
+      "official": "https://help.metricool.com/send-brand-notifications-to-slack-74zwl"
+    },
+    {
+      "id": "brand_has_connection",
+      "scope": "brand",
+      "area": "연결",
+      "item": "브랜드에 연결된 SNS 가 있는가",
+      "where": "web",
+      "path": "Brand settings → Connections",
+      "recommend": "브랜드마다 쓰는 SNS 가 1개 이상 연결",
+      "why": "연결이 없는 브랜드는 자리만 차지하고 예약·분석이 안 된다. 계정이 아직 없으면 그 이유를 적어 두고, 쓰지 않을 브랜드면 정리를 사용자에게 묻는다(삭제는 사용자 승인).",
+      "grade": "screen",
+      "source": "2026-11-09 MCP getBrandSettings",
+      "verified": "2026-11-09",
+      "lens": [
+        "automation"
+      ]
+    },
+    {
+      "id": "other_networks",
+      "scope": "brand",
+      "area": "연결",
+      "item": "유튜브·틱톡 등 다른 SNS 연결",
+      "where": "web",
+      "path": "Brand settings → Connections → Connect a YouTube channel / TikTok business account",
+      "recommend": "브랜드에 그 SNS 계정이 있으면 연결(OAuth 는 사용자)",
+      "why": "연결해야 같은 카드로 여러 SNS 에 한 번에 예약하고 결과를 한곳에서 읽는다. 유튜브는 채널 Owner 권한 계정으로만 연결된다. 틱톡은 Business 로 연결해야 계정 기준 최적 시간을 준다.",
+      "grade": "official",
+      "source": "https://help.metricool.com/how-to-connect-youtube-to-metricool-tqiwo https://help.metricool.com/how-to-connect-tiktok-to-metricool-0ea7e",
+      "verified": "2026-11-09",
+      "lens": [
+        "automation",
+        "growth"
+      ],
+      "official": "https://help.metricool.com/how-to-connect-youtube-to-metricool-tqiwo"
+    },
+    {
+      "id": "ig_connection_mode",
+      "scope": "network",
+      "area": "연결",
+      "item": "인스타 연결 방식",
+      "where": "web",
+      "path": "Brand settings → Connections → Instagram",
+      "recommend": "한 번 정한 방식을 유지(지금 모두 Instagram 로그인). Facebook 경유로 바꿀지는 사용자 결정",
+      "why": "Instagram 로그인 방식은 페이지가 필요 없지만 분석이 기본만이고 경쟁 분석·스토리 지표·해시태그 추적이 막힌다. 방식을 바꾸면 기록이 따로 쌓이고 바꾼 기간 자료는 되살릴 수 없다.",
+      "grade": "official",
+      "source": "https://help.metricool.com/access-to-instagram-from-metricool-connection-types-and-differences-kcsrb",
+      "verified": "2026-11-09",
+      "lens": [
+        "growth",
+        "automation"
+      ],
+      "official": "https://help.metricool.com/access-to-instagram-from-metricool-connection-types-and-differences-kcsrb"
+    },
+    {
+      "id": "best_times_source",
+      "scope": "network",
+      "area": "예약",
+      "item": "Best times 를 믿을 수 있는가",
+      "where": "web",
+      "path": "Planning → Best times",
+      "recommend": "Instagram 로그인 방식이면 참고만 하고, 게시 시각은 참고 계정 실측(cadence.py)을 우선",
+      "why": "Instagram 로그인 방식에서 Best times 는 우리 팔로워가 아니라 일반 행동 연구로 낸 추정이다. Facebook 경유이고 팔로워 100명 이상일 때만 우리 계정 기준이다.",
+      "grade": "official",
+      "source": "https://help.metricool.com/best-time-to-post-on-social-media-in-metricool-w7ll9",
+      "verified": "2026-11-09",
+      "lens": [
+        "growth"
+      ],
+      "official": "https://help.metricool.com/best-time-to-post-on-social-media-in-metricool-w7ll9"
+    },
+    {
+      "id": "token_renewal",
+      "scope": "network",
+      "area": "연결",
+      "item": "연결 토큰 만료 주기",
+      "where": "web",
+      "path": "Brand settings → Connections",
+      "recommend": "Meta 60일·TikTok 365일 주기를 알고 만료 전 점검. 비밀번호를 바꾸면 그날 다시 연결",
+      "why": "토큰이 만료되거나 비밀번호·로그인 위치가 바뀌면 연결이 끊긴다. 끊긴 날 바로 다시 연결해야 예약이 오류로 쌓이지 않는다. Instagram 로그인 방식의 기간은 공식 표에 없다.",
+      "grade": "official",
+      "source": "https://help.metricool.com/duration-of-connections-and-tokens-on-social-networks-with-metricool-lnfvm",
+      "verified": "2026-11-09",
+      "lens": [
+        "automation",
+        "safety"
+      ],
+      "official": "https://help.metricool.com/duration-of-connections-and-tokens-on-social-networks-with-metricool-lnfvm"
+    },
+    {
+      "id": "meta_future_activity",
+      "scope": "network",
+      "area": "연결",
+      "item": "Meta 「Meta 외부 향후 활동」 허용",
+      "where": "user_only",
+      "path": "Meta 계정 센터 → 내 정보 및 권한 → Meta 외부 활동 → 향후 활동 관리",
+      "recommend": "켬",
+      "why": "꺼져 있으면 외부 앱의 접근이 막혀 Metricool 연결이 끊긴다. 연결이 이유 없이 끊길 때 가장 먼저 볼 자리다.",
+      "grade": "official",
+      "source": "https://help.metricool.com/instagram-disconnected-how-to-recover-your-connection-b6fva",
+      "verified": "2026-11-09",
+      "lens": [
+        "automation"
+      ],
+      "official": "https://help.metricool.com/instagram-disconnected-how-to-recover-your-connection-b6fva"
+    },
+    {
+      "id": "owner_connects",
+      "scope": "network",
+      "area": "연결",
+      "item": "계정 주인이 직접 연결",
+      "where": "user_only",
+      "path": "Brand settings → Connections → Share link to connect networks",
+      "recommend": "타인 계정은 주인에게 연결 링크를 보내 주인이 연결",
+      "why": "연결한 사람의 권한이 바뀌거나 다른 기기에서 로그인하면 연결이 끊긴다. 타인 계정(exampled·examplec)은 주인이 직접 연결해야 오래 간다.",
+      "grade": "official",
+      "source": "https://help.metricool.com/best-practices-to-minimize-disconnections-on-social-networks-bqp89",
+      "verified": "2026-11-09",
+      "lens": [
+        "automation",
+        "safety"
+      ],
+      "official": "https://help.metricool.com/best-practices-to-minimize-disconnections-on-social-networks-bqp89"
+    },
+    {
+      "id": "url_shortener",
+      "scope": "brand",
+      "area": "예약",
+      "item": "링크 줄이기(Use URL shortener)",
+      "where": "web",
+      "path": "Create post → Global presets → Use URL shortener",
+      "recommend": "끔(브랜드 도메인을 그대로 보이게). 클릭 수를 재야 하면 SmartLinks 로",
+      "why": "켜면 링크가 t.mtrbio.com 으로 바뀌어 브랜드 주소가 안 보인다. 스위치라 다음 게시에도 이어진다. 1순위 지표가 링크 클릭인 브랜드는 클릭 측정 방법을 따로 정한다.",
+      "grade": "official",
+      "source": "https://help.metricool.com/de/why-is-my-link-not-displaying-as-expected-4zq45",
+      "verified": "2026-11-09",
+      "lens": [
+        "growth"
+      ],
+      "official": "https://help.metricool.com/de/why-is-my-link-not-displaying-as-expected-4zq45"
+    },
+    {
+      "id": "smartlinks_bio",
+      "scope": "brand",
+      "area": "링크",
+      "item": "SmartLinks 프로필 링크",
+      "where": "web",
+      "path": "SmartLinks → + New",
+      "recommend": "선택(링크 클릭이 1순위 지표인 브랜드는 검토)",
+      "why": "SmartLink 를 프로필 링크로 쓰면 방문·클릭·클릭률을 Metricool 이 잰다. 인스타 Instagram 로그인 방식에서는 링크 클릭 지표를 못 읽으니 대리 지표가 된다.",
+      "grade": "official",
+      "source": "https://help.metricool.com/smartlinks-in-metricool-full-guide-p7p83",
+      "verified": "2026-11-09",
+      "lens": [
+        "growth"
+      ],
+      "official": "https://help.metricool.com/smartlinks-in-metricool-full-guide-p7p83"
+    },
+    {
+      "id": "duplicate_skip",
+      "scope": "brand",
+      "area": "예약",
+      "item": "다른 브랜드로 복제할 때 없는 SNS 건너뛰기",
+      "where": "web",
+      "path": "게시물 ⋮ → Duplicate to another brand",
+      "recommend": "Skip(기본값) 유지",
+      "why": "대상 브랜드에 연결 안 된 SNS 로 글이 새 나가는 것을 막는다. 브랜드가 섞이면 남의 계정에 글이 올라간다.",
+      "grade": "blog",
+      "source": "https://metricool.com/product-updates-august-2026/",
+      "verified": "2026-11-09",
+      "lens": [
+        "safety"
+      ]
+    },
+    {
+      "id": "ig_daily_cap",
+      "scope": "network",
+      "area": "예약",
+      "item": "인스타 하루 게시 한도",
+      "where": "policy",
+      "path": "(운영 원칙)",
+      "recommend": "24시간 50건 미만(피드·릴스·스토리 합산)",
+      "why": "인스타 API 한도다. 넘으면 예약이 실패한다. 2주 묶음 예약은 한도와 거리가 멀지만 여러 브랜드를 한 계정에서 돌릴 때 확인한다.",
+      "grade": "official",
+      "source": "https://help.metricool.com/en/article/schedule-and-post-on-instagram-1xovmji/",
+      "verified": "2026-11-09",
+      "lens": [
+        "automation"
+      ],
+      "official": "https://help.metricool.com/en/article/schedule-and-post-on-instagram-1xovmji/"
+    },
+    {
+      "id": "inbox_check",
+      "scope": "network",
+      "area": "응대",
+      "item": "Inbox 확인 주기",
+      "where": "policy",
+      "path": "Inbox",
+      "recommend": "새 메시지 알림이 없으니 주기적으로 열어 봄. 인스타 DM 은 24시간 안에 답",
+      "why": "Inbox 는 새 메시지·댓글 알림을 보내지 않는다. 인스타는 24시간이 지나면 답장 창이 닫힌다. 1순위 지표가 문의인 브랜드(exampled·mycompany)는 놓치면 손해다.",
+      "grade": "official",
+      "source": "https://help.metricool.com/inbox-manager-how-to-manage-messages-and-comments-from-metricool-s9zze",
+      "verified": "2026-11-09",
+      "lens": [
+        "growth"
+      ],
+      "official": "https://help.metricool.com/inbox-manager-how-to-manage-messages-and-comments-from-metricool-s9zze"
+    }
+  ],
+  "removed": []
+}

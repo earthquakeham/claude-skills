@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>{{APP_NAME}} 아이폰 테스트 참여 안내</title>
+<style>{{STYLE}}</style></head><body>
+<header class="cover">
+  <div class="brand">{{ICON_IMG}}<div><div class="app">{{APP_NAME}}</div><div class="kind">아이폰 내부 테스트(TestFlight) 참여 안내</div></div></div>
+  <p class="lead">이 안내서는 애플의 테스트 앱 <b>TestFlight</b>로 {{APP_NAME}} 앱을 처음 설치하고, 새 버전이 나올 때마다 업데이트하는 방법을 설명합니다. 일반 App Store가 아니라 <b>TestFlight 앱 안에서</b> 설치·업데이트합니다.</p>
+  <table class="meta">
+    <tr><th>초대 방법</th><td>{{IOS_INVITE_NOTE}}</td></tr>
+    <tr><th>필요한 것</th><td>아이폰 · 초대받은 주소의 <b>Apple ID</b> · TestFlight 앱(무료)</td></tr>
+    <tr><th>문의</th><td>{{CONTACT}}</td></tr>
+    <tr><th>판</th><td>{{GUIDE_VERSION}} · {{GUIDE_DATE}}</td></tr>
+  </table>
+</header>
+
+<section>
+  <h2>1. 처음 설치하기 <small>(한 번만)</small></h2>
+
+  <h3>1. TestFlight 앱 설치</h3>
+  <p>App Store에서 <b>TestFlight</b>를 검색해 설치합니다(애플이 만든 무료 앱입니다).</p>
+  {{SHOT:ios-01-testflight-store}}
+
+  <h3>2. 초대 메일에서 "View in TestFlight"</h3>
+  <p>초대받은 주소의 메일함에서 <b>"… has invited you to test {{APP_NAME}}"</b>(TestFlight 보낸 메일)을 열고 <b>"View in TestFlight"</b>를 누릅니다. 메일이 안 보이면 스팸함도 확인합니다. <i>메일 화면은 쓰는 메일 앱(Gmail·Outlook·네이버 등)마다 달라 그림을 싣지 않습니다.</i></p>
+
+  <h3>3. "수락" → "설치"</h3>
+  <p>TestFlight가 열리면 <b>"수락"</b>(Accept)을 누르고, 이어서 <b>"설치"</b>를 누릅니다. 설치가 끝나면 그 자리가 <b>"열기"</b>로 바뀝니다(아래 그림). 화면의 <b>"테스트 대상"</b>에 이번 버전에서 확인할 내용이 적혀 있습니다.</p>
+  {{SHOT:ios-03-install}}
+
+  <h3>4. 처음 실행</h3>
+  <p><b>"열기"</b>를 누릅니다. 앱 이름 앞에 <b>노란 점</b>이 있으면 TestFlight로 설치한 앱입니다(홈 화면·검색 모두). 위치·알림 같은 권한을 물으면 안내에 따라 허용합니다.</p>
+  {{SHOT:ios-04-home}}
+</section>
+
+<section>
+  <h2>2. 새 버전으로 업데이트하기</h2>
+  <p>새 버전이 올라오면 TestFlight가 알림을 보냅니다.</p>
+  <h3>1. TestFlight 앱 열기 → {{APP_NAME}}</h3>
+  <p>TestFlight를 열면 "현재 테스트 중" 목록에 <b>{{APP_NAME}}</b>이 있습니다. 새 버전이 있으면 줄 오른쪽 단추가 <b>"업데이트"</b>로 바뀝니다(없으면 "열기").</p>
+  {{SHOT:ios-05-update}}
+  <h3>2. "업데이트"</h3>
+  <p><b>"업데이트"</b>를 누릅니다. 줄을 누르면 앱 화면이 열리고, <b>"테스트 대상"</b>에 이번 버전에서 바뀐 점이 적혀 있습니다.</p>
+  <h3>3. 자동 업데이트 켜 두기 (권장)</h3>
+  <p>{{APP_NAME}} 앱 화면을 아래로 내려 <b>"자동 업데이트"</b>를 켭니다(초록색이면 켜진 것). 같은 곳의 <b>"만료"</b>는 이 테스트 버전을 쓸 수 있는 마지막 날입니다.</p>
+  {{SHOT:ios-06-autoupdate}}
+</section>
+
+<section>
+  <h2>3. 막힐 때</h2>
+  <table class="faq">
+    <tr><th>이런 일이</th><th>이렇게 하세요</th></tr>
+    <tr><td>초대 메일이 오지 않음</td><td>스팸함·프로모션함을 확인합니다. 그래도 없으면 문의처에 <b>Apple ID 주소</b>를 알려 주세요(초대는 그 주소로만 갑니다).</td></tr>
+    <tr><td>TestFlight에 앱이 안 보임 / "초대를 찾을 수 없음"</td><td>TestFlight에 로그인된 Apple ID(설정 → 맨 위 이름)가 초대받은 주소와 다릅니다. 같은 Apple ID로 로그인하거나, 쓰는 주소로 다시 초대받습니다.</td></tr>
+    <tr><td>"이 베타 버전은 더 이상 사용할 수 없음"</td><td>테스트 버전은 올린 지 90일이 지나면 만료됩니다. TestFlight에서 새 버전으로 업데이트합니다.</td></tr>
+    <tr><td>업데이트가 안 보임</td><td>TestFlight 화면을 아래로 당겨 새로고칩니다. 새 버전은 올린 뒤 처리에 몇십 분 걸릴 수 있습니다.</td></tr>
+    <tr><td>테스트를 그만두고 싶음</td><td>TestFlight → {{APP_NAME}} → 아래쪽 <b>"테스트 중단"</b>. 앱은 따로 지웁니다.</td></tr>
+  </table>
+</section>
+<footer>{{APP_NAME}} · 아이폰 내부 테스트(TestFlight) 참여 안내 · {{GUIDE_VERSION}} · 화면은 {{GUIDE_DATE}} 기준입니다</footer>
+</body></html>

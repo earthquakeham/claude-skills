@@ -1,0 +1,721 @@
+/* make-video 엔진 — 생김새의 단일 출처.
+ *
+ * ★ 크기는 전부 vmin·vw·vh 다. 뷰포트가 곧 화면(9:16 · 1:1 · 16:9 · 4:5)이라 한 벌로 모든 비율이 선다.
+ *   px 를 적지 않는다 — 적으면 그 비율에서만 맞는다.
+ * ★ 선택 여덟 가지가 body 클래스 하나씩으로 내려온다(시각 선택 HTML 의 요약 코드와 1:1):
+ *     look-*(C 분위기) · 색은 :root 토큰(D) · font-*(E) · cap-*(H 자막) · tr-*(J 전환) · deco-*(G 장식) · end-*(L 끝화면) · frame-*(F 사진 틀) — 글자는 2026-10-19 에 묶음 순서로 다시 매겼다
+ * ★ 움직임은 전부 CSS 애니메이션 — 렌더러가 시각 t 로 «되감아» 찍으므로 매 프레임이 똑같이 나온다(core.js seek).
+ *   장면마다 --s(시작)·--e(끝)·--kb(길이)가 붙고 안쪽 것은 calc(var(--s) + var(--d)) 로 늦춘다.
+ */
+@font-face { font-family: 'Jua'; src: url('fonts/Jua-Regular.ttf'); }
+@font-face { font-family: 'Gaegu'; src: url('fonts/Gaegu-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'GreatVibes'; src: url('fonts/GreatVibes-Regular.ttf'); }
+@font-face { font-family: 'Gowun'; src: url('fonts/GowunDodum-Regular.ttf'); }
+@font-face { font-family: 'GowunBatang'; src: url('fonts/GowunBatang-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'GowunBatang'; src: url('fonts/GowunBatang-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'Playfair'; src: url('fonts/PlayfairDisplay.ttf'); font-weight: 400 900; }
+@font-face { font-family: 'Playfair'; src: url('fonts/PlayfairDisplay-Italic.ttf'); font-weight: 400 900; font-style: italic; }
+@font-face { font-family: 'NotoKR'; src: url('fonts/NotoSansKR.ttf'); font-weight: 100 900; }
+@font-face { font-family: 'BlackHanSans'; src: url('fonts/BlackHanSans-Regular.ttf'); }
+@font-face { font-family: 'DoHyeon'; src: url('fonts/DoHyeon-Regular.ttf'); }
+@font-face { font-family: 'NanumPen'; src: url('fonts/NanumPenScript-Regular.ttf'); }
+@font-face { font-family: 'SongMyung'; src: url('fonts/SongMyung-Regular.ttf'); }
+@font-face { font-family: 'NanumMyeongjo'; src: url('fonts/NanumMyeongjo-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'Sunflower'; src: url('fonts/Sunflower-Bold.ttf'); font-weight: 700; }
+/* 2026-10-19 — 16종 더함(전부 OFL · fonts/README.md) */
+@font-face { font-family: 'NanumGothic'; src: url('fonts/NanumGothic-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'NanumBrush'; src: url('fonts/NanumBrushScript-Regular.ttf'); }
+@font-face { font-family: 'GothicA1'; src: url('fonts/GothicA1-Black.ttf'); font-weight: 900; }
+@font-face { font-family: 'Hahmlet'; src: url('fonts/Hahmlet-Variable.ttf'); font-weight: 100 900; }
+@font-face { font-family: 'Gugi'; src: url('fonts/Gugi-Regular.ttf'); }
+@font-face { font-family: 'PoorStory'; src: url('fonts/PoorStory-Regular.ttf'); }
+@font-face { font-family: 'YeonSung'; src: url('fonts/YeonSung-Regular.ttf'); }
+@font-face { font-family: 'EastSeaDokdo'; src: url('fonts/EastSeaDokdo-Regular.ttf'); }
+@font-face { font-family: 'SingleDay'; src: url('fonts/SingleDay-Regular.ttf'); }
+@font-face { font-family: 'Dongle'; src: url('fonts/Dongle-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'CuteFont'; src: url('fonts/CuteFont-Regular.ttf'); }
+@font-face { font-family: 'BagelFatOne'; src: url('fonts/BagelFatOne-Regular.ttf'); }
+@font-face { font-family: 'IBMPlexKR'; src: url('fonts/IBMPlexSansKR-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'Orbit'; src: url('fonts/Orbit-Regular.ttf'); }
+@font-face { font-family: 'Diphylleia'; src: url('fonts/Diphylleia-Regular.ttf'); }
+@font-face { font-family: 'MoiraiOne'; src: url('fonts/MoiraiOne-Regular.ttf'); }
+
+@property --p { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
+
+:root {
+  /* C 색 — 팔레트가 덮는다(project.palette 또는 C 선택) */
+  --bg-1: #ffe3ec; --bg-2: #fff6f9; --bg-3: #f3dcff;
+  --accent: #e0457b; --accent-2: #ff6f9c; --accent-soft: #ffc2d6;
+  --line-1: #f6e2b3; --line-2: #d4a55a;
+  --ink: #6b3b4c; --ink-soft: #9a6b7b;
+  --card: rgba(255,255,255,.92); --on-accent: #fff;
+  /* D 글꼴 */
+  --font-head: 'Jua', 'NotoKR', sans-serif;
+  --font-body: 'Gowun', 'NotoKR', sans-serif;
+  --font-latin: 'GreatVibes', cursive;
+  --head-weight: 400;
+  --font-caption: 'NotoKR', sans-serif;   /* I 자막 글씨체 — 기본 I1 굵은 고딕(2026-10-17 사용자 지정) */
+  --caption-weight: 800;
+  /* 시간 */
+  --t-scene: .55s;
+  --u: 1vmin;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100vw; height: 100vh; overflow: hidden; background: #000; }
+#stage { position: relative; width: 100vw; height: 100vh; overflow: hidden; color: var(--ink); font-family: var(--font-body); }
+
+/* ── 바탕 ───────────────────────────────────── */
+#bg { position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255,255,255,.75) 0, transparent 40%),
+    linear-gradient(160deg, var(--bg-1), var(--bg-2) 48%, var(--bg-3)); }
+.look-elegant #bg { background: radial-gradient(ellipse at 50% 35%, var(--bg-2), var(--bg-1) 75%); }
+.look-clean #bg { background: var(--bg-2); }
+.look-bold #bg { background: linear-gradient(170deg, var(--bg-1), var(--bg-3)); }
+.sheen { position: absolute; inset: -20%; background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.35) 50%, transparent 60%);
+  animation: sheen 9s linear infinite; }
+@keyframes sheen { from { transform: translateX(-60%); } to { transform: translateX(60%); } }
+
+/* G 장식 — 반짝이(뒤: 보케 · 앞: 떨어지는 빛가루) */
+#deco-back, #deco-front { position: absolute; inset: 0; pointer-events: none; }
+.bokeh { position: absolute; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.85), color-mix(in srgb, var(--accent-soft) 40%, transparent) 60%, transparent 70%);
+  filter: blur(.6vmin); animation: float 9s ease-in-out infinite alternate; }
+@keyframes float { from { transform: translateY(0) scale(1); } to { transform: translateY(-11vmin) scale(1.15); } }
+.dust { position: absolute; top: -2vmin; border-radius: 50%;
+  background: radial-gradient(circle, #fff 0, var(--line-1) 45%, transparent 70%); animation: fall linear infinite; }
+@keyframes fall { 0% { transform: translate(0,0); opacity: 0; } 10% { opacity: 1; } 100% { transform: translate(var(--dx), 104vh); opacity: .2; } }
+/* G 장식 — 필름 결 */
+.grain { position: absolute; inset: -50%; opacity: .16; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain .5s steps(4) infinite; }
+@keyframes grain { 0% { transform: translate(0,0); } 25% { transform: translate(-3%,2%); } 50% { transform: translate(2%,-3%); } 75% { transform: translate(-2%,-1%); } }
+.vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.35)); }
+
+/* 테두리 */
+#frame { position: absolute; inset: 0; width: 100vw; height: 100vh; pointer-events: none; }
+.glint { animation: glint 4.5s linear infinite; }
+@keyframes glint { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
+.twinkle { transform-box: fill-box; transform-origin: center; animation: twinkle 1.8s ease-in-out infinite; }
+@keyframes twinkle { 0%,100% { transform: scale(0) rotate(0); opacity: 0; } 50% { transform: scale(1) rotate(45deg); opacity: 1; } }
+.beat { transform-box: fill-box; transform-origin: center; animation: beat 1.6s ease-in-out infinite; }
+@keyframes beat { 0%,100% { transform: scale(1); } 15% { transform: scale(1.18); } 30% { transform: scale(.96); } }
+.draw-line { stroke-dasharray: 1000; animation: draw 2.4s ease-out both .2s; }
+@keyframes draw { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
+
+/* ── 장면 공통 — F 전환 ─────────────────────── */
+.scene { position: absolute; inset: 0; opacity: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(3.2 * var(--u));
+  padding: calc(13 * var(--u)) calc(8 * var(--u)) calc(16 * var(--u));
+  animation: var(--in, fadeIn) var(--t-scene) ease-out both var(--s), var(--out, fadeOut) var(--t-scene) ease-in forwards calc(var(--e) - var(--t-scene)); }
+.tr-fade  { --in: fadeIn;  --out: fadeOut; }
+.scene.scene-open { --in: openNow; }   /* 첫 화면은 들어오는 전환 없이 0초부터 보인다(hook3 첫 화면 기준) */
+@keyframes openNow { from { opacity: 1; } to { opacity: 1; } }
+.tr-slide { --in: slideIn; --out: slideOut; }
+.tr-zoom  { --in: zoomIn;  --out: zoomOut; }
+.tr-wipe  { --in: wipeIn;  --out: wipeOut; }
+@keyframes fadeIn  { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
+@keyframes fadeOut { from { opacity: 1; } to { opacity: 0; transform: scale(.97); } }
+@keyframes slideIn  { from { opacity: 1; transform: translateX(100%); } to { opacity: 1; transform: none; } }
+@keyframes slideOut { from { opacity: 1; transform: none; } to { opacity: 1; transform: translateX(-100%); } }
+@keyframes zoomIn  { from { opacity: 0; transform: scale(1.35); filter: blur(1.2vmin); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes zoomOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(.8); } }
+@keyframes wipeIn  { from { opacity: 1; clip-path: inset(0 0 0 100%); } to { opacity: 1; clip-path: inset(0); } }
+@keyframes wipeOut { from { opacity: 1; clip-path: inset(0); } to { opacity: 1; clip-path: inset(0 100% 0 0); } }
+
+.pop  { animation: pop .7s cubic-bezier(.2,1.6,.4,1) both calc(var(--s) + var(--d, 0s)); }
+.rise { animation: rise .8s ease-out both calc(var(--s) + var(--d, 0s)); }
+.soft { animation: soft 1.1s ease-out both calc(var(--s) + var(--d, 0s)); }
+@keyframes pop  { from { opacity: 0; transform: translateY(4vmin) scale(.6); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(5vmin); } to { opacity: 1; transform: none; } }
+@keyframes soft { from { opacity: 0; transform: translateY(1.6vmin); letter-spacing: .08em; } to { opacity: 1; transform: none; } }
+.look-elegant .pop, .look-clean .pop { animation-name: soft; animation-timing-function: ease-out; animation-duration: 1.1s; }
+
+/* ── 글자 ──────────────────────────────────── */
+.kicker { font: 600 calc(4.6 * var(--u))/1.2 var(--font-body); color: var(--accent); letter-spacing: .02em; text-align: center; }
+.head { font: var(--head-weight) calc(10.5 * var(--u))/1.15 var(--font-head); color: var(--ink); text-align: center; letter-spacing: -.02em; }
+.head.big { font-size: calc(13 * var(--u)); }
+.sub { font: calc(4.4 * var(--u))/1.45 var(--font-body); color: var(--ink-soft); text-align: center; }
+.latin { font: calc(13 * var(--u))/1 var(--font-latin); color: var(--line-2); text-align: center;
+  background: linear-gradient(180deg, var(--line-1), var(--line-2) 55%, color-mix(in srgb, var(--line-2) 70%, #000));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.look-lovely .head { color: var(--accent); text-shadow: 0 .4vmin 0 #fff, 0 0 2vmin rgba(255,255,255,.9); }
+.look-bold .head { color: var(--ink); text-transform: uppercase; }
+.look-elegant .head { font-weight: 400; letter-spacing: .02em; }
+.chip { display: inline-block; padding: calc(1.6 * var(--u)) calc(4 * var(--u)); border-radius: 99vmin;
+  background: var(--accent); color: var(--on-accent); font: calc(4.4 * var(--u))/1.2 var(--font-head); }
+.look-elegant .chip { background: none; color: var(--accent); border: .25vmin solid var(--line-2); border-radius: 0; }
+.rule { width: calc(18 * var(--u)); height: .3vmin; background: var(--line-2); }
+
+/* ── 사진 ──────────────────────────────────── */
+.media { position: relative; width: var(--mw, 78vw); height: var(--mh, 50vh); overflow: hidden; flex: none;
+  border-radius: calc(5 * var(--u)); background: #ddd; box-shadow: 0 2vmin 5vmin rgba(0,0,0,.18); }
+.media.fit-contain { background: transparent; box-shadow: none; }
+.media .layer { position: absolute; inset: 0; background-size: cover; background-repeat: no-repeat;
+  transform-origin: var(--fx, 50%) var(--fy, 50%); animation: kb var(--kb) linear both var(--s); }
+.media.fit-contain .layer { background-size: contain; background-position: center; }
+@keyframes kb { from { transform: scale(var(--z0, 1)); } to { transform: scale(var(--z1, 1.1)); } }
+/* 첫 장면 사진은 첫 1초에 빠르게 다가간 뒤 천천히 — 멈춘 사진으로 열면 첫 1초 움직임 기준(hook3)에 못 미친다(2026-12-03 사용자: 첫 3초 예외 없음) */
+.scene-open .media .layer { animation: kbOpen 1s cubic-bezier(.2,.7,.3,1) both 0s, kb var(--kb) linear forwards 1s; }   /* 나중 것이 이긴다 — 1초 뒤 kb. 채움 없는 애니메이션은 끝나면 목록에서 빠져 seek 가 못 되돌린다 → kbOpen 은 both */
+.scene-open :is(.rise, .pop, .ln, .ch, .wd, .ck, .caption, .tag) { animation-delay: -5s !important; }   /* 첫 장면의 글도 0초부터 보인다 — 1초 뒤 나타나면 0초 화면이 바탕뿐이라 첫 3초 기준에 걸린다(2026-12-04 ExampleC E01 축구: 잔디만 보여 흩어짐 43.1 < 49.8) */
+@keyframes kbOpen { from { transform: scale(1.25) translateY(3%); } to { transform: scale(1); } }
+.look-lovely .media { border: 1.2vmin solid #fff; box-shadow: 0 0 0 .5vmin var(--line-2), 0 2vmin 5vmin rgba(0,0,0,.15); }
+.look-elegant .media { border-radius: 0; box-shadow: 0 0 0 .2vmin var(--line-2), 0 3vmin 6vmin rgba(0,0,0,.12); }
+.look-bold .media { border-radius: 1vmin; }
+.ratio-square .media { --mw: 66vw; --mh: 52vh; }
+.ratio-square .scene { padding-top: calc(17 * var(--u)); }   /* 작은 로고(#badge) 자리 */
+.ratio-landscape .scene.split { flex-direction: row; gap: calc(6 * var(--u)); padding: 8vh 7vw; }
+.ratio-landscape .scene.split .media { --mw: 50vw; --mh: 64vh; }
+.ratio-landscape .scene.split { padding-top: 15vh; padding-bottom: 12vh; }   /* 위: 작은 로고 · 아래: 고지 */
+.ratio-landscape .scene.split .side { flex: 1; display: flex; flex-direction: column; gap: calc(3 * var(--u)); align-items: center; }
+.side { display: contents; }
+/* 꽉 찬 영상 위 머리글 — 실사 위에서 진한 글(ink)이 묻혔다(2026-10-29 견본 영상을 실사로 바꾼 뒤 T16 카드) · 흰 글 + 그림자(글꼴은 모양 코드 그대로) */
+.scene:has(> .media.clip.full) .side .head, .scene:has(> .media.clip.full) .side .kicker { color: #fff; -webkit-text-fill-color: #fff; background: none; text-shadow: 0 .3vmin 1.2vmin rgba(0,0,0,.55), 0 0 .5vmin rgba(0,0,0,.45); }
+
+/* 비교 — 왼쪽은 전, 오른쪽은 후. 후가 오른쪽에서 밀려 들어와 가운데(--split)에서 멈추고 경계선이 남는다
+   ⚠️ 예전에는 후가 끝까지(100%) 덮어 선이 사라지고 전·후 차이가 안 보였다(2026-10-29 사용자 지적) */
+.media .after { clip-path: inset(0 0 0 var(--p)); animation: kb var(--kb) linear both var(--s), reveal 1.4s ease-in-out both calc(var(--s) + var(--d, .7s)); }
+.media .edge { position: absolute; top: 0; bottom: 0; left: var(--p); width: .8vmin; transform: translateX(-50%); background: #fff; box-shadow: 0 0 1.6vmin rgba(0,0,0,.35);
+  animation: reveal 1.4s ease-in-out both calc(var(--s) + var(--d, .7s)); }
+@keyframes reveal { from { --p: 100%; } to { --p: var(--split, 50%); } }
+.tag { position: absolute; top: calc(2.4 * var(--u)); padding: calc(1 * var(--u)) calc(2.6 * var(--u)); border-radius: 99vmin;
+  background: rgba(0,0,0,.45); color: #fff; font: calc(3.4 * var(--u))/1 var(--font-head); }
+.tag.l { left: calc(2.4 * var(--u)); } .tag.r { right: calc(2.4 * var(--u)); }
+
+/* 격자 */
+.grid { display: grid; grid-template-columns: repeat(var(--cols, 2), 1fr); gap: calc(3 * var(--u)); width: 86vw; }
+.ratio-landscape .grid { width: 80vw; }
+.tile { position: relative; border-radius: calc(3 * var(--u)); overflow: hidden; background: #fff; aspect-ratio: var(--tile-ratio, 1);
+  box-shadow: 0 1.2vmin 3vmin rgba(0,0,0,.14); }
+.tile .img { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.tile .label { position: absolute; left: 0; right: 0; bottom: 0; padding: calc(1.6 * var(--u)); text-align: center;
+  background: linear-gradient(transparent, rgba(0,0,0,.55)); color: #fff; font: calc(3.6 * var(--u))/1.2 var(--font-head); }
+.look-lovely .tile { border: .8vmin solid #fff; }
+
+/* 목록 */
+.list { display: flex; flex-direction: column; gap: calc(2.6 * var(--u)); width: 84vw; }
+.ratio-landscape .list { width: 64vw; }
+.item { display: flex; align-items: center; gap: calc(3 * var(--u)); padding: calc(3 * var(--u)) calc(4 * var(--u));
+  background: var(--card); border-radius: calc(3 * var(--u)); box-shadow: 0 1vmin 3vmin rgba(0,0,0,.08); }
+.item .no { flex: none; width: calc(9 * var(--u)); height: calc(9 * var(--u)); border-radius: 50%; display: grid; place-items: center;
+  background: var(--accent); color: var(--on-accent); font: calc(4.6 * var(--u))/1 var(--font-head); }
+.item .tx { font: calc(4.8 * var(--u))/1.35 var(--font-body); color: var(--ink); }
+.look-elegant .item { background: transparent; box-shadow: none; border-bottom: .2vmin solid var(--line-2); border-radius: 0; }
+.look-elegant .item .no { background: none; color: var(--line-2); font-family: 'Playfair', serif; font-style: italic; }
+
+/* 숫자 */
+.stat { font: calc(26 * var(--u))/1 var(--font-head); color: var(--accent); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.stat small { font-size: .38em; margin-left: .1em; }
+
+/* 인용 */
+.quote { font: calc(7.4 * var(--u))/1.4 var(--font-head); color: var(--ink); text-align: center; max-width: 84vw; }
+.quote::before { content: '“'; display: block; font: calc(20 * var(--u))/.6 'Playfair', serif; color: var(--line-2); }
+.by { font: calc(4 * var(--u))/1 var(--font-body); color: var(--ink-soft); }
+
+/* 글자 모션 — 단어가 하나씩 떨어진다 */
+.kinetic { display: flex; flex-direction: column; align-items: center; gap: calc(1 * var(--u)); }
+.kinetic .w { font: var(--head-weight) calc(15 * var(--u))/1.05 var(--font-head); color: var(--ink); text-align: center;
+  animation: slam .5s cubic-bezier(.2,1.4,.4,1) both calc(var(--s) + var(--d, 0s)); }
+.kinetic .w.hl { color: var(--accent); }
+@keyframes slam { from { opacity: 0; transform: scale(2.2); filter: blur(1vmin); } to { opacity: 1; transform: none; filter: none; } }
+.look-elegant .kinetic .w, .look-clean .kinetic .w { animation-name: soft; animation-duration: 1s; }
+
+/* 실사 클립 */
+.media.clip .frame { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.media.clip.full { width: 100vw !important; height: 100vh !important; border-radius: 0; border: 0; box-shadow: none; position: absolute; inset: 0; }   /* ⚠️ 변수(--mh)로 두면 안전영역 규칙이 덮어 위 절반만 찬다(2026-10-17 실측) */
+
+/* 로고 */
+.logo { position: relative; flex: none; width: var(--lw, 56vmin); }
+.logo img { width: 100%; display: block; }
+.logo .shine { position: absolute; inset: 0; -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+  background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.95) 50%, transparent 65%) no-repeat;
+  background-size: 300% 100%; animation: shine 2.2s ease-in-out both calc(var(--s) + var(--d, 0s) + .6s); }
+@keyframes shine { from { background-position: 120% 0; } to { background-position: -20% 0; } }
+.brand-name { font: calc(7 * var(--u))/1.2 var(--font-head); color: var(--ink); text-align: center; }
+
+/* ── E 자막 ────────────────────────────────── */
+.caption { position: absolute; left: 6vw; right: 6vw; bottom: calc(15 * var(--u)); text-align: center; }
+.ratio-landscape .caption { bottom: calc(9 * var(--u)); }
+.caption span { font: var(--caption-weight) calc(5 * var(--u))/1.4 var(--font-caption); color: var(--ink); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.cap-box .caption span { background: var(--card); padding: calc(1 * var(--u)) calc(3 * var(--u)); border-radius: calc(2 * var(--u)); box-shadow: 0 .8vmin 2.4vmin rgba(0,0,0,.12); }
+.cap-mark .caption span { background: linear-gradient(transparent 58%, color-mix(in srgb, var(--accent) 45%, transparent) 58%); padding: 0 .2em; }
+.cap-shadow .caption span { color: #fff; text-shadow: 0 .3vmin 1.2vmin rgba(0,0,0,.65), 0 0 .3vmin rgba(0,0,0,.8); }
+.cap-none .caption { display: none; }
+/* E5 검은 테두리(유튜브형) — 흰 글씨 + 검은 외곽선 + 옅은 그림자. 어떤 바탕에서도 읽힌다(2026-10-17 사용자 지정 기본값) */
+.cap-outline .caption span { color: #fff; -webkit-text-stroke: calc(.9 * var(--u)) #111; paint-order: stroke fill;
+  text-shadow: 0 .4vmin 1.2vmin rgba(0,0,0,.35); font-size: calc(5.6 * var(--u)); letter-spacing: -.01em; }
+.cap-outline .caption.subs b.on { color: #ffe14d; }
+
+/* ── 고지 · 작은 로고 ─────────────────────── */
+#notices { position: absolute; left: 0; right: 0; bottom: calc(7.5 * var(--u)); display: grid; justify-items: center; align-items: end; pointer-events: none; }
+/* 고지는 한 칸에 겹쳐 두고, 같은 시간에 함께 켜지는 것만 층(--row)을 올린다 — 꺼진 고지가 자리를 차지해 켜진 고지를 자막 쪽으로 밀어 올렸다(2026-10-29 실측) */
+#notices > .notice { grid-area: 1 / 1; max-width: 84vw; text-align: center; }
+.ratio-landscape #notices { bottom: calc(3 * var(--u)); }
+.notice { opacity: 0; font: calc(2.9 * var(--u))/1.3 var(--font-body); color: #fff; background: rgba(0,0,0,.62);   /* .42 는 밝은 배경에서 흰 글 대비 3.3 — 가독성 검사(2026-11-09)가 잡았다 */
+  padding: calc(.9 * var(--u)) calc(2.6 * var(--u)); border-radius: 99vmin; }
+/* 주제 머리 — 첫 장면 맨 위. 편 번호는 강조색 바탕, 주제는 진한 글 */
+.scene-tag-row { position: absolute; top: 4.5vh; left: 0; right: 0; display: flex; justify-content: center; padding: 0 6vw; pointer-events: none; }   /* 가운데는 줄(행)이 쥔다 — 알약에 transform·auto 여백을 쓰면 pop 이 덮어 비켜났다 */
+.scene-tag { display: flex; align-items: center; gap: calc(2 * var(--u)); max-width: 100%;
+  padding: calc(1.6 * var(--u)) calc(4 * var(--u)) calc(1.6 * var(--u)) calc(1.6 * var(--u)); border-radius: 99vmin; background: var(--tag-bg, var(--card)); box-shadow: 0 1vmin 3vmin rgba(0,0,0,.12); }
+.scene-tag .n { flex: none; padding: calc(1.2 * var(--u)) calc(3 * var(--u)); border-radius: 99vmin; background: var(--accent); color: var(--on-accent, #fff); font: var(--head-weight) calc(5.2 * var(--u))/1.2 var(--font-head); }
+.scene-tag .t { font: var(--head-weight) calc(5.8 * var(--u))/1.25 var(--font-head); color: var(--tag-ink, var(--ink)); text-wrap: balance; }
+#badge { position: absolute; top: calc(6 * var(--u)); left: 50%; transform: translateX(-50%); width: calc(22 * var(--u)); opacity: 0; }
+#badge img { width: 100%; display: block; }
+.on-off { animation: on .4s ease-out forwards var(--a), off .4s ease-in forwards var(--b); }
+@keyframes on { to { opacity: 1; } }
+@keyframes off { from { opacity: 1; } to { opacity: 0; } }
+#fade { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+.look-bold #fade, .look-elegant #fade { background: #000; }
+
+/* ── H 끝화면 ──────────────────────────────── */
+.offer { text-align: center; }
+.offer .head { font-size: calc(8 * var(--u)); color: var(--accent); }
+.card { width: 84vw; max-width: 120vh; padding: calc(4.4 * var(--u)) calc(5 * var(--u)); border-radius: calc(4 * var(--u));
+  background: var(--card); box-shadow: 0 1.6vmin 4vmin rgba(0,0,0,.12); display: flex; flex-direction: column; gap: calc(1.8 * var(--u)); }
+.look-elegant .card { border-radius: 0; background: transparent; box-shadow: none; border-top: .2vmin solid var(--line-2); border-bottom: .2vmin solid var(--line-2); }
+.row { display: flex; align-items: center; gap: calc(2 * var(--u)); font: calc(4.2 * var(--u))/1.4 var(--font-body); color: var(--ink); }
+.row.big { font: calc(5 * var(--u))/1.3 var(--font-head); }
+.row.small { font-size: calc(3.3 * var(--u)); color: var(--ink-soft); }
+.row .ico { flex: none; width: calc(5.4 * var(--u)); height: calc(5.4 * var(--u)); }
+.card hr { border: 0; border-top: .2vmin dashed var(--line-2); }
+.cta { display: flex; align-items: center; justify-content: center; gap: calc(2 * var(--u)); margin-top: calc(1 * var(--u));
+  padding: calc(2.6 * var(--u)); border-radius: 99vmin; background: var(--accent); color: var(--on-accent); font: calc(5 * var(--u))/1 var(--font-head); }
+.cta svg { width: calc(5.6 * var(--u)); height: calc(5.6 * var(--u)); }
+.end-cta .cta { font-size: calc(7.4 * var(--u)); padding: calc(4 * var(--u)) calc(7 * var(--u)); }
+.look-elegant .cta { background: transparent; color: var(--accent); border: .25vmin solid var(--accent); border-radius: 0; }
+
+/* ── 채널 안전영역(세로 쇼츠·릴스·틱톡) ─────────
+   ★ 세로 영상은 아래 약 20%·오른쪽 약 12% 를 앱의 글·버튼이 덮는다. 자막·고지·핵심 글을 거기 두지 않는다.
+   project.json 의 "safe": false 로 끈다(앱 밖 — 매장 화면·홈페이지에 걸 때). */
+.ratio-portrait.safe-ui .scene { padding-top: 11vh; padding-bottom: 25vh; padding-right: 12vw; padding-left: 12vw; }   /* 왼쪽도 12vw — 한쪽만 비우면 사진·글이 왼쪽으로 치우쳐 보였다(2026-11-27 사용자) */
+.ratio-portrait.safe-ui .caption { bottom: 18vh; right: 12vw; left: 12vw; }
+.ratio-portrait.safe-ui #notices { bottom: 13vh; padding-right: 6vw; }
+.ratio-portrait.safe-ui .media { --mh: 44vh; }
+
+/* 말소리 자막 — 지금 말하는 낱말만 강조(E 의 생김새는 그대로 따른다) */
+.caption.subs b { font-weight: inherit; transition: none; }
+.caption.subs b.on { color: var(--accent); }
+.cap-shadow .caption.subs b.on { color: var(--accent-2); }
+
+/* ── 장면 다섯(2026-10-17 추가) ─────────────── */
+.splitbox { display: flex; gap: calc(2.4 * var(--u)); }
+.splitbox.h .media { --mw: 40vw; --mh: 46vh; }
+.splitbox.v { flex-direction: column; }
+.splitbox.v .media { --mw: 74vw; --mh: 24vh; }
+.ratio-landscape .splitbox.h .media { --mw: 40vw; --mh: 62vh; }
+.ratio-portrait.safe-ui .splitbox.h .media { --mw: 38vw; --mh: 40vh; }
+.ratio-portrait.safe-ui .splitbox.v .media { --mw: 74vw; --mh: 21vh; }
+
+.collage { position: relative; width: 80vmin; height: 66vmin; flex: none; }
+.snap { position: absolute; left: calc(50% - 21vmin + var(--x)); top: calc(50% - 25vmin + var(--y)); width: 42vmin; padding: 1.6vmin 1.6vmin 5vmin;
+  background: #fff; box-shadow: 0 1.4vmin 3vmin rgba(0,0,0,.2); transform: rotate(var(--r)); }
+.snap .img { aspect-ratio: 1; background-size: cover; background-position: center; }
+.snap .label { position: absolute; left: 0; right: 0; bottom: 1.2vmin; text-align: center; font: calc(3.2 * var(--u))/1 var(--font-head); color: #333; }
+.snap.pop { animation-name: drop; }
+@keyframes drop { from { opacity: 0; transform: translateY(-6vmin) rotate(calc(var(--r) * 3)) scale(1.2); } to { opacity: 1; transform: rotate(var(--r)); } }
+
+.chart { display: flex; flex-direction: column; gap: calc(2.6 * var(--u)); width: 82vw; }
+.ratio-landscape .chart { width: 64vw; }
+.bar { display: grid; grid-template-columns: 22% 1fr auto; align-items: center; gap: calc(2 * var(--u)); }
+.bar .bl { font: calc(3.8 * var(--u))/1.2 var(--font-body); color: var(--ink); text-align: right; }
+.bar .track { height: calc(5.4 * var(--u)); background: color-mix(in srgb, var(--ink) 8%, transparent); border-radius: 99vmin; overflow: hidden; }
+.bar .fill { display: block; height: 100%; width: var(--w); background: var(--accent-2); border-radius: 99vmin; transform-origin: left;
+  animation: grow 1.1s cubic-bezier(.2,.8,.2,1) both calc(var(--s) + var(--d, 0s)); }
+.bar .fill.hl { background: var(--accent); }
+.bar .bv { font: calc(4.2 * var(--u))/1 var(--font-head); color: var(--ink); min-width: 14vmin; }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.device { position: relative; flex: none; background: #111; box-shadow: 0 2.4vmin 6vmin rgba(0,0,0,.28); overflow: hidden; }
+.device.phone { width: 46vmin; height: 94vmin; max-height: 62vh; border-radius: 6vmin; padding: 1.6vmin; }
+.device.laptop { width: 82vmin; height: 52vmin; border-radius: 2vmin; padding: 1.4vmin; }
+.ratio-landscape .device.phone { max-height: 76vh; }
+.device .shot { width: 100%; height: 100%; border-radius: 4.6vmin; background-size: 100% auto; background-position: 50% 0; background-repeat: no-repeat; background-color: #fff; }
+.device.laptop .shot { border-radius: .8vmin; }
+.device .shot.scroll { animation: scrollshot var(--kb) ease-in-out both calc(var(--s) + 1s); }
+@keyframes scrollshot { from { background-position: 50% 0; } to { background-position: 50% 100%; } }
+
+.tline { position: relative; display: flex; flex-direction: column; gap: calc(3.4 * var(--u)); width: 80vw; padding-left: calc(6 * var(--u)); }
+.tline::before { content: ''; position: absolute; left: calc(1.9 * var(--u)); top: 1vmin; bottom: 1vmin; width: .5vmin; background: var(--line-2); opacity: .5; }
+.step { position: relative; display: flex; flex-direction: column; gap: .6vmin; }
+.step .dot { position: absolute; left: calc(-5.6 * var(--u)); top: .8vmin; width: calc(3.6 * var(--u)); height: calc(3.6 * var(--u)); border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 1vmin color-mix(in srgb, var(--accent) 20%, transparent); }
+.step .when { font: calc(3.4 * var(--u))/1 var(--font-body); color: var(--accent); }
+.step .tx { font: calc(4.8 * var(--u))/1.35 var(--font-head); color: var(--ink); }
+
+/* 다듬기(2026-10-17 견본 확인) — 세로는 차트·단계를 키우고, 가로는 위 여백을 작은 로고만큼 둔다 */
+.ratio-portrait .chart { gap: calc(4 * var(--u)); }
+.ratio-portrait .bar .bl { font-size: calc(4.8 * var(--u)); }
+.ratio-portrait .bar .track { height: calc(7 * var(--u)); }
+.ratio-portrait .bar .bv { font-size: calc(5.2 * var(--u)); }
+.ratio-portrait .step .when { font-size: calc(4.2 * var(--u)); }
+.ratio-portrait .step .tx { font-size: calc(6.4 * var(--u)); }
+.ratio-portrait .tline { gap: calc(5 * var(--u)); }
+.ratio-landscape .scene { padding-top: 15vh; }
+.tline { width: min(80vw, 96vmin); }
+.ratio-landscape .collage { zoom: .78; }   /* 가로는 세로 공간이 좁다 — 머리글·작은 로고와 안 겹치게 */
+
+/* 캐릭터 — 자세 바꾸기(onSeek) + 숨 쉬듯 통통 */
+.char { position: relative; flex: none; width: 64vmin; height: 64vmin; }
+.char .pose { width: 100%; height: 100%; object-fit: contain; transform-origin: 50% 100%; animation: bob 1.2s ease-in-out infinite; filter: drop-shadow(0 1.6vmin 2vmin rgba(0,0,0,.18)); }
+@keyframes bob { 0%,100% { transform: translateY(0) scaleY(1); } 50% { transform: translateY(-2.4vmin) scaleY(1.02); } }
+.bubble { position: absolute; top: -4vmin; right: -6vmin; max-width: 44vmin; padding: 2.4vmin 3.4vmin; border-radius: 4vmin; background: var(--card);
+  box-shadow: 0 1vmin 3vmin rgba(0,0,0,.14); font: calc(4.4 * var(--u))/1.35 var(--font-head); color: var(--ink); }
+.bubble::after { content: ''; position: absolute; left: 6vmin; bottom: -2.4vmin; border: 1.4vmin solid transparent; border-top-color: var(--card); }
+.char.left .bubble { right: auto; left: -6vmin; }
+
+/* 한국어 줄바꿈은 낱말 단위로 — 「시술\n해요」·「손\n끝」처럼 낱말 가운데서 끊기지 않게(2026-10-17 실측) */
+#stage { word-break: keep-all; overflow-wrap: break-word; }
+/* 띄어쓰기가 없는 언어(일본어·중국어)는 keep-all 이면 한 줄이 화면 밖으로 나간다(2026-10-19 실측 · 일본어 벌) — 글자 단위로 꺾고 금칙 처리는 line-break 가 한다 */
+.lang-Jpn #stage, .lang-Chn #stage, .lang-Cht #stage { word-break: normal; line-break: strict; }
+/* 작은 로고와 머리글이 겹치지 않게 — 세로 안전영역에서 로고를 줄이고 위 여백을 그만큼 둔다(2026-10-17 실측) */
+.ratio-portrait #badge { width: calc(15 * var(--u)); top: calc(5 * var(--u)); }
+.ratio-portrait.safe-strict #badge { top: 11vh; }   /* 로고도 상단 띠 아래로(2026-11-08) */
+.ratio-portrait.safe-ui .scene { padding-top: 14vh; }
+.ratio-portrait.safe-ui .grid { width: 66vw; }   /* 세로 안전영역 안에 4칸이 머리글·고지와 겹치지 않고 들어가는 폭(2026-10-17 실측) */
+
+
+/* ── 2026-10-17 선택지 확장 — 모두 실제로 화면에 반영된다(보여 주기만 하는 선택지 금지) ── */
+/* E6 진한 띠 · E7 낱말씩 등장 */
+.cap-bar .caption span { background: var(--ink); color: var(--bg-2); padding: calc(1.2 * var(--u)) calc(3 * var(--u)); border-radius: calc(1.2 * var(--u)); }
+.cap-words .caption span { color: #fff; -webkit-text-stroke: calc(.8 * var(--u)) #111; paint-order: stroke fill; font-size: calc(5.6 * var(--u)); }
+.cap-words .caption .wd { display: inline-block; margin: 0 .12em; animation: pop .45s cubic-bezier(.2,1.6,.4,1) both calc(var(--s) + var(--d, 0s)); }
+/* F5 위로 밀기 · F6 흐림 · F7 뒤집기 */
+.tr-up   { --in: upIn;   --out: upOut; }
+.tr-blur { --in: blurIn; --out: blurOut; }
+.tr-flip { --in: flipIn; --out: flipOut; }
+#scenes { position: absolute; inset: 0; perspective: 160vmin; }   /* ⚠️ perspective 는 장면들의 기준 상자를 #scenes 로 바꾼다 — 크기를 주지 않으면 높이 0 이 되어 모든 장면이 위로 쏠린다(2026-10-17 실측) */
+@keyframes upIn   { from { opacity: 1; transform: translateY(100%); } to { opacity: 1; transform: none; } }
+@keyframes upOut  { from { opacity: 1; transform: none; } to { opacity: 1; transform: translateY(-100%); } }
+@keyframes blurIn  { from { opacity: 0; filter: blur(3vmin); } to { opacity: 1; filter: none; } }
+@keyframes blurOut { from { opacity: 1; filter: none; } to { opacity: 0; filter: blur(3vmin); } }
+@keyframes flipIn  { from { opacity: 0; transform: rotateY(-80deg); } to { opacity: 1; transform: none; } }
+@keyframes flipOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: rotateY(80deg); } }
+/* L 사진 틀 — 분위기(B)의 틀보다 나중에 와서 이긴다 */
+.frame-wide .media { --mw: 92vw; border-radius: 0; border: 0; box-shadow: 0 2vmin 5vmin rgba(0,0,0,.18); }
+.frame-polaroid .media { border-radius: .6vmin; border: 2.2vmin solid #fff; border-bottom-width: 9vmin; box-shadow: 0 2vmin 5vmin rgba(0,0,0,.2); transform: rotate(-1.5deg); }
+.frame-arch .media { border-radius: 50% 50% 2vmin 2vmin / 32% 32% 2vmin 2vmin; border: 0; box-shadow: 0 0 0 .4vmin var(--line-2), 0 2vmin 5vmin rgba(0,0,0,.14); }
+.frame-circle .media:not(.clip) { --mw: 74vmin; --mh: 74vmin; border-radius: 50%; border: 1.2vmin solid #fff; box-shadow: 0 0 0 .5vmin var(--line-2), 0 2vmin 5vmin rgba(0,0,0,.16); }
+.frame-wide .media.clip.full, .frame-polaroid .media.clip.full, .frame-arch .media.clip.full, .frame-circle .media.clip.full { border: 0; border-radius: 0; transform: none; }
+/* H5 QR */
+.qr { width: calc(46 * var(--u)); padding: calc(2.4 * var(--u)); background: #fff; border-radius: calc(3 * var(--u)); box-shadow: 0 1.6vmin 4vmin rgba(0,0,0,.14); }
+.qr.qr--sm { width: calc(34 * var(--u)); padding: calc(1.8 * var(--u)); }
+.card.card--sm { padding: calc(2.4 * var(--u)) calc(4 * var(--u)); }
+.qr img { width: 100%; display: block; image-rendering: pixelated; }
+
+/* 기기 화면 — 멈춘 캡처는 비율대로(틀이 캡처를 감싼다) · 세로 안전영역에서는 머리글·작은 로고 자리를 남긴다(2026-10-18 실측) */
+.device.fit { height: auto; }
+.device.phone.fit { width: auto; max-width: 52vmin; }
+.device .shotimg { display: block; width: 100%; height: auto; max-height: 60vh; object-fit: contain; border-radius: 4.6vmin; background: #fff; }
+.device.phone.fit .shotimg { width: auto; max-width: 100%; }
+.ratio-portrait.safe-ui .device.phone { max-height: 50vh; }
+.ratio-portrait.safe-ui .device .shotimg { max-height: calc(50vh - 3.2vmin); }
+
+
+/* ══ 2026-10-19 선택지 확장(항목마다 20개 이상 · 사용자 ⓑ) — 전부 실제로 화면에 반영된다. 근거는 SKILL.md 「모양 선택지 근거」 ══ */
+
+/* ── B 분위기 17종 ── */
+.look-mono #bg { background: var(--bg-2); }
+.look-mono .head { letter-spacing: -.04em; }
+.look-mono .media, .look-mono .card, .look-mono .item { border-radius: 0; box-shadow: none; border: .3vmin solid var(--ink); }
+.look-mono .chip { border-radius: 0; background: var(--ink); color: var(--bg-2); }
+.look-neon #bg { background: radial-gradient(circle at 50% 20%, var(--bg-2), var(--bg-1) 60%, var(--bg-3)); }
+.look-neon .head, .look-neon .kinetic .w, .look-neon .stat { color: #fff; text-shadow: 0 0 1vmin var(--accent), 0 0 3vmin var(--accent), 0 0 6vmin var(--accent-2); }
+.look-neon .media { border: .4vmin solid var(--accent); box-shadow: 0 0 2vmin var(--accent); }
+.look-neon .chip { background: transparent; border: .3vmin solid var(--accent); color: var(--accent); box-shadow: 0 0 1.5vmin var(--accent); }
+.look-retro #bg { background: linear-gradient(160deg, var(--bg-1), var(--bg-3)); }
+.look-retro .head { font-style: italic; }
+.look-retro .media { border-radius: .6vmin; filter: sepia(.25) contrast(1.05); box-shadow: 0 1.5vmin 4vmin rgba(0,0,0,.25); }
+.look-retro .chip { border-radius: .6vmin; background: var(--line-2); color: var(--bg-2); }
+.look-paper #bg { background: repeating-linear-gradient(0deg, rgba(0,0,0,.025) 0 .2vmin, transparent .2vmin .9vmin), repeating-linear-gradient(90deg, rgba(0,0,0,.02) 0 .2vmin, transparent .2vmin 1.1vmin) var(--bg-2); }
+.look-paper .head { transform: rotate(-1deg); }
+.look-paper .media { border-radius: .4vmin; border: 1.4vmin solid #fff; box-shadow: 0 1.2vmin 3vmin rgba(0,0,0,.18); transform: rotate(1.2deg); }
+.look-paper .chip { background: var(--accent-soft); color: var(--ink); border-radius: .3vmin; transform: rotate(-2deg); }
+.look-paper .item { border-radius: .4vmin; box-shadow: .4vmin .4vmin 0 var(--line-2); }
+.look-glass #bg { background: linear-gradient(135deg, var(--bg-1), var(--accent-soft), var(--bg-3)); }
+.look-glass .card, .look-glass .item, .look-glass .chip { background: rgba(255,255,255,.35); backdrop-filter: blur(2vmin); -webkit-backdrop-filter: blur(2vmin); border: .25vmin solid rgba(255,255,255,.6); box-shadow: 0 1.5vmin 4vmin rgba(0,0,0,.12); color: var(--ink); }
+.look-glass .media { border-radius: 3vmin; border: .3vmin solid rgba(255,255,255,.7); }
+.look-gradient #bg { background: linear-gradient(120deg, var(--bg-1), var(--accent-2), var(--bg-3), var(--accent)); background-size: 300% 300%; animation: gradmove 12s ease-in-out infinite alternate; }
+@keyframes gradmove { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
+.look-gradient .head, .look-gradient .kinetic .w { background: linear-gradient(90deg, var(--ink), var(--accent-soft)); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 .4vmin 1vmin rgba(0,0,0,.35)); }   /* 글자 그라데이션은 ink→보조색 — 강조색까지 가면 바탕의 같은 색에 묻혔다(2026-10-19 견본 B10) */
+.look-gradient .kicker, .look-gradient .sub { color: var(--ink); text-shadow: 0 .2vmin .6vmin rgba(0,0,0,.3); }
+.look-gradient .kinetic .w.hl { background-image: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+.look-gradient .media { border-radius: 2vmin; border: .4vmin solid #fff; }
+.look-gradient .chip { background: #fff; color: var(--accent); }
+.look-earthy #bg { background: radial-gradient(ellipse at 30% 20%, var(--bg-2), var(--bg-1) 70%, var(--bg-3)); }
+.look-earthy .media { border-radius: 1vmin; box-shadow: 0 1.5vmin 4vmin rgba(60,40,20,.2); }
+.look-earthy .chip { background: var(--line-2); color: var(--bg-2); border-radius: .8vmin; }
+.look-earthy .item { background: rgba(255,255,255,.5); border-left: .6vmin solid var(--accent); border-radius: .6vmin; }
+.look-tech #bg { background: linear-gradient(color-mix(in srgb, var(--ink) 8%, transparent) .15vmin, transparent .15vmin) 0 0/6vmin 6vmin, linear-gradient(90deg, color-mix(in srgb, var(--ink) 8%, transparent) .15vmin, transparent .15vmin) 0 0/6vmin 6vmin, linear-gradient(160deg, var(--bg-1), var(--bg-3)); }
+.look-tech .head { letter-spacing: -.03em; }
+.look-tech .media { border-radius: .6vmin; border: .25vmin solid var(--accent); box-shadow: none; }
+.look-tech .chip { border-radius: .4vmin; font-family: var(--font-body); letter-spacing: .08em; }
+.look-tech .item { border-radius: .4vmin; border: .2vmin solid var(--line-1); background: transparent; box-shadow: none; }
+.look-editorial #bg { background: var(--bg-2); }
+.look-editorial .head { font-style: italic; border-top: .4vmin solid var(--ink); border-bottom: .15vmin solid var(--ink); padding: calc(2 * var(--u)) 0; }
+.look-editorial .kicker { letter-spacing: .2em; font-size: calc(3.4 * var(--u)); }
+.look-editorial .media { border-radius: 0; box-shadow: none; }
+.look-editorial .chip { border-radius: 0; background: var(--ink); color: var(--bg-2); letter-spacing: .1em; }
+.look-editorial .item { background: transparent; border-bottom: .15vmin solid var(--ink); border-radius: 0; box-shadow: none; }
+.look-kids #bg { background: radial-gradient(circle at 15% 20%, var(--accent-soft) 0 12vmin, transparent 12.5vmin), radial-gradient(circle at 85% 75%, var(--line-1) 0 16vmin, transparent 16.5vmin), linear-gradient(160deg, var(--bg-1), var(--bg-2)); }
+.look-kids .head { color: var(--accent); text-shadow: .5vmin .5vmin 0 #fff; }
+.look-kids .media { border: 1.6vmin solid #fff; border-radius: 4vmin; box-shadow: 0 0 0 .8vmin var(--accent-2); }
+.look-kids .chip { font-size: calc(4.4 * var(--u)); border: .5vmin solid #fff; }
+.look-kids .item { border-radius: 3vmin; border: .5vmin solid var(--accent-soft); }
+.look-kids .pop { animation-timing-function: cubic-bezier(.3,2,.4,1); }
+.look-luxe #bg { background: radial-gradient(ellipse at 50% 30%, var(--bg-2), var(--bg-1) 60%, var(--bg-3)); }
+.look-luxe .head { font-weight: 400; letter-spacing: .06em; color: var(--accent); }
+.look-luxe .kicker { letter-spacing: .3em; font-size: calc(3.2 * var(--u)); }
+.look-luxe .media { border-radius: 0; border: .2vmin solid var(--accent); outline: .15vmin solid var(--accent); outline-offset: 1.2vmin; box-shadow: 0 2vmin 6vmin rgba(0,0,0,.4); }
+.look-luxe .chip { background: transparent; border: .2vmin solid var(--accent); color: var(--accent); border-radius: 0; letter-spacing: .15em; }
+.look-luxe .item { background: transparent; border-bottom: .15vmin solid var(--accent); border-radius: 0; box-shadow: none; }
+.look-luxe .item .no { background: transparent; color: var(--accent); }
+.look-luxe .pop, .look-water .pop, .look-hanji .pop { animation-name: soft; animation-duration: 1.2s; animation-timing-function: ease-out; }
+.look-pastel #bg { background: linear-gradient(150deg, var(--bg-1), var(--bg-2) 50%, var(--bg-3)); }
+.look-pastel .media { border-radius: 5vmin; border: 1vmin solid #fff; box-shadow: 0 1.5vmin 4vmin rgba(0,0,0,.08); }
+.look-pastel .chip { background: #fff; color: var(--accent); }
+.look-pastel .item { border-radius: 3vmin; box-shadow: 0 .8vmin 2.4vmin rgba(0,0,0,.06); }
+.look-sketch #bg { background: var(--bg-2); }
+.look-sketch .head { transform: rotate(-1.5deg); }
+.look-sketch .media { border-radius: 1vmin; border: .35vmin dashed var(--ink); box-shadow: none; }
+.look-sketch .chip { background: transparent; border: .3vmin dashed var(--ink); color: var(--ink); border-radius: 1vmin; }
+.look-sketch .item { background: transparent; border: .3vmin dashed var(--line-2); box-shadow: none; }
+.look-sketch .item .no { background: transparent; color: var(--accent); border: .3vmin solid var(--accent); }
+.look-brutal #bg { background: var(--bg-1); }
+.look-brutal .head, .look-brutal .kinetic .w { letter-spacing: -.05em; line-height: 1; }
+.look-brutal .media { border-radius: 0; border: .6vmin solid var(--ink); box-shadow: 1.6vmin 1.6vmin 0 var(--ink); }
+.look-brutal .chip { border-radius: 0; border: .5vmin solid var(--ink); background: var(--bg-2); color: var(--ink); box-shadow: .8vmin .8vmin 0 var(--ink); }
+.look-brutal .item, .look-brutal .card { border-radius: 0; border: .5vmin solid var(--ink); box-shadow: 1vmin 1vmin 0 var(--ink); background: var(--bg-2); }
+.look-brutal .cta { border-radius: 0; border: .5vmin solid var(--ink); box-shadow: .8vmin .8vmin 0 var(--ink); }
+.look-brutal .pop { animation-name: rise; animation-duration: .3s; animation-timing-function: steps(3, end); }
+.look-water #bg { background: radial-gradient(circle at 25% 25%, var(--accent-soft) 0, transparent 35%), radial-gradient(circle at 75% 65%, var(--line-1) 0, transparent 40%), radial-gradient(circle at 60% 15%, var(--bg-3) 0, transparent 30%), var(--bg-2); }
+.look-water .head { font-weight: 400; }
+.look-water .media { border-radius: 2vmin; box-shadow: 0 1.5vmin 4vmin rgba(0,0,0,.1); border: .6vmin solid rgba(255,255,255,.8); }
+.look-water .chip { background: rgba(255,255,255,.7); color: var(--accent); }
+.look-water .item { background: rgba(255,255,255,.6); }
+.look-cinema #bg { background: linear-gradient(180deg, var(--bg-3), var(--bg-1) 50%, var(--bg-3)); }
+.look-cinema .head { font-weight: 400; letter-spacing: .12em; }
+.look-cinema .kicker { letter-spacing: .3em; font-size: calc(3.2 * var(--u)); }
+.look-cinema .media { border-radius: 0; box-shadow: 0 2vmin 8vmin rgba(0,0,0,.5); }
+.look-cinema .chip { background: transparent; color: var(--ink); border-radius: 0; border-top: .15vmin solid var(--line-2); border-bottom: .15vmin solid var(--line-2); }
+.look-cinema #fade { background: #000; }
+.look-hanji #bg { background: repeating-linear-gradient(0deg, rgba(0,0,0,.015) 0 .3vmin, transparent .3vmin 1.6vmin), radial-gradient(ellipse at 50% 40%, var(--bg-2), var(--bg-1)); }
+.look-hanji .head { font-weight: 400; }
+.look-hanji .media { border-radius: 0; border: .25vmin solid var(--ink); box-shadow: none; outline: .8vmin solid var(--bg-2); outline-offset: -1vmin; }
+.look-hanji .chip { background: var(--ink); color: var(--bg-2); border-radius: 0; }
+.look-hanji .item { background: transparent; box-shadow: none; border-left: .4vmin solid var(--ink); border-radius: 0; }
+
+/* ── E 자막 17종 ── */
+.cap-pill .caption span { background: var(--accent); color: var(--on-accent, #fff); padding: calc(1.2 * var(--u)) calc(3.6 * var(--u)); border-radius: 99vmin; }
+.cap-neon .caption span { color: #fff; text-shadow: 0 0 .8vmin var(--accent), 0 0 2.4vmin var(--accent), 0 0 5vmin var(--accent-2); }
+.cap-underline .caption span { color: var(--ink); background: linear-gradient(var(--accent), var(--accent)) 0 94%/100% .9vmin no-repeat; padding: 0 .1em calc(.6 * var(--u)); }
+.cap-band .caption { left: 0; right: 0; bottom: calc(12 * var(--u)); }
+.cap-band .caption span { display: block; background: var(--ink); color: var(--bg-2); padding: calc(2 * var(--u)) calc(6 * var(--u)); }
+.cap-top .caption { top: calc(10 * var(--u)); bottom: auto; }
+.cap-top .caption span { background: var(--card); padding: calc(1 * var(--u)) calc(3 * var(--u)); border-radius: calc(2 * var(--u)); box-shadow: 0 .8vmin 2.4vmin rgba(0,0,0,.12); }
+.cap-duo .caption span, .cap-chars .caption span, .cap-lines .caption span, .cap-chunks .caption .ck { color: #fff; -webkit-text-stroke: calc(.8 * var(--u)) #111; paint-order: stroke fill; font-size: calc(5.6 * var(--u)); }
+.caption em { font-style: normal; }
+.cap-duo .caption em { color: var(--accent-2); }
+.cap-gradient .caption span { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: calc(5.8 * var(--u)); filter: drop-shadow(0 .3vmin .6vmin rgba(0,0,0,.35)); }
+.cap-glass .caption span { background: rgba(255,255,255,.28); backdrop-filter: blur(1.6vmin); -webkit-backdrop-filter: blur(1.6vmin); border: .2vmin solid rgba(255,255,255,.5); color: #fff; padding: calc(1.2 * var(--u)) calc(3.2 * var(--u)); border-radius: calc(2 * var(--u)); text-shadow: 0 .2vmin .6vmin rgba(0,0,0,.4); }
+.cap-chars .caption .ch { display: inline-block; white-space: pre; animation: charin .08s steps(1, end) both calc(var(--s) + var(--d, 0s)); }
+@keyframes charin { from { opacity: 0; } to { opacity: 1; } }
+.cap-lines .caption .ln { display: block; animation: rise .6s ease-out both calc(var(--s) + var(--d, 0s)); }
+.cap-tape .caption span { background: var(--accent-soft); color: var(--ink); padding: calc(1.2 * var(--u)) calc(3.6 * var(--u)); display: inline-block; transform: rotate(-1.2deg); box-shadow: 0 .6vmin 1.6vmin rgba(0,0,0,.12); clip-path: polygon(1% 0, 99% 2%, 100% 100%, 0 96%); }
+.cap-bubble .caption span { position: relative; display: inline-block; background: #fff; color: var(--ink); padding: calc(1.6 * var(--u)) calc(4 * var(--u)); border-radius: calc(3 * var(--u)); box-shadow: 0 .8vmin 2.4vmin rgba(0,0,0,.15); }
+.cap-bubble .caption span::after { content: ""; position: absolute; left: 50%; bottom: calc(-1.4 * var(--u)); width: calc(3.2 * var(--u)); height: calc(3.2 * var(--u)); background: #fff; transform: translateX(-50%) rotate(45deg); border-radius: .3vmin; }
+.cap-dim .caption span { background: rgba(0,0,0,.55); color: #fff; padding: calc(1.2 * var(--u)) calc(3.2 * var(--u)); border-radius: calc(1.2 * var(--u)); }
+.cap-bigshadow .caption span { color: #fff; font-size: calc(7.2 * var(--u)); line-height: 1.15; text-shadow: .5vmin .5vmin 0 var(--accent); -webkit-text-stroke: calc(.4 * var(--u)) #111; paint-order: stroke fill; }
+.cap-barleft .caption { text-align: left; left: 8vw; right: 20vw; }
+.cap-barleft .caption span { display: inline-block; border-left: calc(1.2 * var(--u)) solid var(--accent); padding-left: calc(2.4 * var(--u)); color: #fff; text-shadow: 0 .3vmin 1vmin rgba(0,0,0,.6); }
+.cap-yellow .caption span { color: #ffe14d; -webkit-text-stroke: calc(.9 * var(--u)) #111; paint-order: stroke fill; font-size: calc(5.8 * var(--u)); text-shadow: 0 .4vmin 1.2vmin rgba(0,0,0,.35); }
+/* E24 한 덩어리씩 — 낱말 2~4개 덩어리가 한 자리에서 0.6~0.9초씩 바뀐다(2026 자막 흐름 · fontmirror) */
+.cap-chunks .caption > span { display: block; position: relative; min-height: 1.5em; }
+.cap-chunks .caption .ck { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; font-size: calc(6 * var(--u)); animation: chunkon var(--len, 1s) steps(1, end) both calc(var(--s) + var(--d, 0s)); }
+@keyframes chunkon { 0% { opacity: 0; } 2% { opacity: 1; } 98% { opacity: 1; } 100% { opacity: 0; } }
+
+/* ── F 전환 17종 ── */
+.tr-slideL { --in: slideLIn; --out: slideLOut; }
+@keyframes slideLIn { from { opacity: 1; transform: translateX(-100%); } to { opacity: 1; transform: none; } }
+@keyframes slideLOut { from { opacity: 1; transform: none; } to { opacity: 1; transform: translateX(100%); } }
+.tr-down { --in: downIn; --out: downOut; }
+@keyframes downIn { from { opacity: 1; transform: translateY(-100%); } to { opacity: 1; transform: none; } }
+@keyframes downOut { from { opacity: 1; transform: none; } to { opacity: 1; transform: translateY(100%); } }
+.tr-zoomout { --in: zoomoutIn; --out: zoomoutOut; }
+@keyframes zoomoutIn { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+@keyframes zoomoutOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(1.3); } }
+.tr-spin { --in: spinIn; --out: spinOut; }
+@keyframes spinIn { from { opacity: 0; transform: rotate(-18deg) scale(.7); } to { opacity: 1; transform: none; } }
+@keyframes spinOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: rotate(18deg) scale(.7); } }
+.tr-curtain { --in: curtainIn; --out: curtainOut; }
+@keyframes curtainIn { from { opacity: 1; clip-path: inset(0 50% 0 50%); } to { opacity: 1; clip-path: inset(0); } }
+@keyframes curtainOut { from { opacity: 1; clip-path: inset(0); } to { opacity: 1; clip-path: inset(0 50% 0 50%); } }
+.tr-iris { --in: irisIn; --out: irisOut; }
+@keyframes irisIn { from { opacity: 1; clip-path: circle(0% at 50% 50%); } to { opacity: 1; clip-path: circle(100% at 50% 50%); } }
+@keyframes irisOut { from { opacity: 1; clip-path: circle(100% at 50% 50%); } to { opacity: 1; clip-path: circle(0% at 50% 50%); } }
+.tr-cut { --in: cutIn; --out: cutOut; }
+@keyframes cutIn { from { opacity: 0; } 1% { opacity: 1; } to { opacity: 1; } }
+@keyframes cutOut { from { opacity: 1; } 99% { opacity: 1; } to { opacity: 0; } }
+.tr-flash { --in: flashIn; --out: flashOut; }
+@keyframes flashIn { from { opacity: 1; filter: brightness(6); } to { opacity: 1; filter: none; } }
+@keyframes flashOut { from { opacity: 1; filter: none; } 99.9% { opacity: 1; filter: brightness(6); } to { opacity: 0; filter: brightness(6); } }   /* 끝에 숨긴다 — 제자리에 남아 다음 장면 위에 흰 네모로 보였다(2026-10-29) */
+.tr-dip { --in: dipIn; --out: dipOut; }
+@keyframes dipIn { from { opacity: 1; filter: brightness(0); } to { opacity: 1; filter: none; } }
+@keyframes dipOut { from { opacity: 1; filter: none; } 99.9% { opacity: 1; filter: brightness(0); } to { opacity: 0; filter: brightness(0); } }   /* 끝에 숨긴다 — 제자리에 남아 다음 장면 위에 검은 네모로 보였다(2026-10-29 T15 카드) */
+.tr-glitch { --in: glitchIn; --out: glitchOut; }
+.tr-glitch .scene { animation-timing-function: steps(5, end); }
+@keyframes glitchIn { 0% { opacity: 0; transform: translateX(-3vmin); filter: hue-rotate(90deg); } 20% { opacity: 1; transform: translateX(2vmin) skewX(8deg); } 40% { transform: translateX(-1.5vmin); filter: hue-rotate(-60deg); } 60% { transform: translateX(1vmin) skewX(-5deg); filter: none; } 80% { transform: translateX(-.5vmin); } 100% { opacity: 1; transform: none; filter: none; } }
+@keyframes glitchOut { 0% { opacity: 1; transform: none; } 30% { transform: translateX(2vmin) skewX(6deg); filter: hue-rotate(80deg); } 60% { transform: translateX(-3vmin); } 100% { opacity: 0; transform: translateX(4vmin); filter: hue-rotate(-90deg); } }
+.tr-skew { --in: skewIn; --out: skewOut; }
+@keyframes skewIn { from { opacity: 1; transform: translateX(110%) skewX(-12deg); } to { opacity: 1; transform: none; } }
+@keyframes skewOut { from { opacity: 1; transform: none; } to { opacity: 1; transform: translateX(-110%) skewX(-12deg); } }
+.tr-diag { --in: diagIn; --out: diagOut; }
+@keyframes diagIn { from { opacity: 1; clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%); } to { opacity: 1; clip-path: polygon(-30% 0, 100% 0, 100% 100%, 0 100%); } }
+@keyframes diagOut { from { opacity: 1; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); } to { opacity: 1; clip-path: polygon(0 0, 0 0, -30% 100%, 0 100%); } }
+.tr-zoomblur { --in: zoomblurIn; --out: zoomblurOut; }
+@keyframes zoomblurIn { from { opacity: 0; transform: scale(1.6); filter: blur(3vmin); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes zoomblurOut { from { opacity: 1; transform: none; filter: none; } to { opacity: 0; transform: scale(1.6); filter: blur(3vmin); } }
+.tr-bounce { --in: bounceIn; --out: bounceOut; }
+@keyframes bounceIn { 0% { opacity: 1; transform: translateY(100%); } 70% { transform: translateY(-4%); } 85% { transform: translateY(2%); } 100% { opacity: 1; transform: none; } }
+@keyframes bounceOut { from { opacity: 1; transform: none; } 20% { transform: translateY(4%); } to { opacity: 1; transform: translateY(-100%); } }
+.tr-push3d #scenes, .tr-page #scenes, .tr-flip #scenes { perspective: 120vmin; }
+.tr-push3d { --in: push3dIn; --out: push3dOut; }
+@keyframes push3dIn { from { opacity: 0; transform: translateZ(-40vmin) rotateX(12deg); } to { opacity: 1; transform: none; } }
+@keyframes push3dOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateZ(-40vmin) rotateX(-12deg); } }
+.tr-page { --in: pageIn; --out: pageOut; }
+.tr-page .scene { transform-origin: left center; }
+@keyframes pageIn { from { opacity: 1; transform: rotateY(-90deg); } to { opacity: 1; transform: none; } }
+@keyframes pageOut { from { opacity: 1; transform: none; } to { opacity: 1; transform: rotateY(90deg); } }
+.tr-zoomthrough { --in: ztIn; --out: ztOut; }
+@keyframes ztIn { from { opacity: 0; transform: scale(.5); } to { opacity: 1; transform: none; } }
+@keyframes ztOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(2.2); filter: blur(1vmin); } }
+
+/* ── G 장식 18종 — .pat 은 core.js 가 deco-back/front 에 붙인다 ── */
+.pat { position: absolute; inset: 0; pointer-events: none; }
+.pat-grid { background: linear-gradient(color-mix(in srgb, var(--ink) 10%, transparent) .12vmin, transparent .12vmin) 0 0/5vmin 5vmin, linear-gradient(90deg, color-mix(in srgb, var(--ink) 10%, transparent) .12vmin, transparent .12vmin) 0 0/5vmin 5vmin; }
+.pat-dots { background: radial-gradient(color-mix(in srgb, var(--ink) 16%, transparent) .35vmin, transparent .4vmin) 0 0/3.2vmin 3.2vmin; }
+.pat-stripes { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--ink) 6%, transparent) 0 1.2vmin, transparent 1.2vmin 3vmin); }
+.pat-leak { background: radial-gradient(circle at 100% 0, color-mix(in srgb, var(--accent-2) 55%, transparent), transparent 45%), radial-gradient(circle at 0 100%, color-mix(in srgb, var(--accent) 40%, transparent), transparent 40%); mix-blend-mode: screen; animation: leak 9s ease-in-out infinite alternate; }
+@keyframes leak { from { transform: translate(0,0) scale(1); opacity: .8; } to { transform: translate(-3vmin, 3vmin) scale(1.1); opacity: 1; } }
+.pat-scan { background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 .25vmin, transparent .25vmin .9vmin); mix-blend-mode: multiply; animation: scan 6s linear infinite; }
+@keyframes scan { from { background-position: 0 0; } to { background-position: 0 1.8vmin; } }
+.tape { position: absolute; width: 16vmin; height: 4.4vmin; background: rgba(255, 232, 160, .88); opacity: 1;   /* 어느 팔레트에서도 보이게 — 보조색 섞은 것은 분홍 바탕에서 사라졌다(2026-10-19 견본 G12) */ box-shadow: 0 .3vmin .8vmin rgba(0,0,0,.12); }
+.tape.tl { left: -2vmin; top: 6vmin; transform: rotate(-40deg); } .tape.tr { right: -2vmin; top: 6vmin; transform: rotate(40deg); }
+.tape.bl { left: -2vmin; bottom: 6vmin; transform: rotate(40deg); } .tape.br { right: -2vmin; bottom: 6vmin; transform: rotate(-40deg); }
+.pat-paper { background: repeating-linear-gradient(0deg, rgba(0,0,0,.02) 0 .2vmin, transparent .2vmin 1vmin), repeating-linear-gradient(90deg, rgba(0,0,0,.015) 0 .2vmin, transparent .2vmin 1.3vmin), radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,.14)); }
+.pat-waves { top: auto; height: 22vmin; background: radial-gradient(circle at 50% 0, transparent 9vmin, color-mix(in srgb, var(--accent-soft) 70%, transparent) 9.2vmin) 0 0/20vmin 11vmin repeat-x; animation: waves 7s linear infinite; }
+@keyframes waves { from { background-position: 0 0; } to { background-position: 20vmin 0; } }
+.pat-neonframe { inset: 2.4vmin; border: .5vmin solid var(--accent); border-radius: 2vmin; box-shadow: 0 0 1.5vmin var(--accent), inset 0 0 1.5vmin var(--accent); animation: neonpulse 2.4s ease-in-out infinite alternate; }
+@keyframes neonpulse { from { opacity: .75; } to { opacity: 1; } }
+.pat-round { box-shadow: inset 0 0 0 3vmin #000; border-radius: 9vmin; }
+.pat-vignette { background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.45)); }
+.pat-check { background: repeating-conic-gradient(color-mix(in srgb, var(--ink) 5%, transparent) 0 25%, transparent 0 50%) 0 0/8vmin 8vmin; }
+.pat-band { background: linear-gradient(115deg, transparent 58%, color-mix(in srgb, var(--accent) 22%, transparent) 58.3%, color-mix(in srgb, var(--accent) 22%, transparent) 72%, transparent 72.3%); }
+.pat-letterbox::before, .pat-letterbox::after { content: ""; position: absolute; left: 0; right: 0; height: 11vh; background: #000; }
+.pat-letterbox::before { top: 0; } .pat-letterbox::after { bottom: 0; }
+.dust.snow { background: #fff; opacity: .9; box-shadow: 0 0 .6vmin #fff; }
+.dust.petal { border-radius: 60% 0 60% 0; background: var(--accent-soft); animation-name: fallspin; }
+@keyframes fallspin { 0% { transform: translate(0,0) rotate(0); opacity: 0; } 10% { opacity: 1; } 100% { transform: translate(var(--dx), 104vh) rotate(540deg); opacity: .3; } }
+.dust.star { border-radius: 0; background: var(--line-2); clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); animation-name: fallspin; }
+.bokeh.fog { filter: blur(4vmin); background: rgba(255,255,255,.55); }
+
+/* ── L 사진 틀 18종 ── */
+.frame-tilt .media { transform: rotate(-3deg); border-radius: 1.2vmin; box-shadow: 0 2vmin 5vmin rgba(0,0,0,.2); }
+.frame-taped .media { border-radius: .4vmin; border: 1vmin solid #fff; box-shadow: 0 1.5vmin 4vmin rgba(0,0,0,.18); }
+.frame-taped .media::before, .frame-taped .media::after { content: ""; position: absolute; width: 14vmin; height: 4vmin; background: rgba(255,240,200,.85); box-shadow: 0 .2vmin .6vmin rgba(0,0,0,.15); z-index: 2; }
+.frame-taped .media::before { left: -4vmin; top: 1vmin; transform: rotate(-35deg); } .frame-taped .media::after { right: -4vmin; bottom: 1vmin; transform: rotate(-35deg); }
+.frame-thick .media { border: 2.4vmin solid #fff; border-radius: .6vmin; box-shadow: 0 1.5vmin 4vmin rgba(0,0,0,.2); }
+.frame-film .media { border: 0; border-radius: .4vmin; box-shadow: 0 0 0 .3vmin #111; }
+.frame-film .media::before, .frame-film .media::after { content: ""; position: absolute; top: 0; bottom: 0; width: 3.6vmin; z-index: 2; background: #111 repeating-linear-gradient(0deg, #111 0 1.4vmin, #eee 1.4vmin 2.6vmin, #111 2.6vmin 4vmin) center/1.6vmin 100% no-repeat; }
+.frame-film .media::before { left: 0; } .frame-film .media::after { right: 0; }
+.frame-flat .media { border-radius: 1.6vmin; box-shadow: none; border: 0; }
+.frame-oval .media:not(.clip) { border-radius: 50%; --mw: 70vmin; --mh: 86vmin; border: 1vmin solid #fff; }
+.frame-torn .media { border-radius: 0; box-shadow: none; clip-path: polygon(0 3%, 6% 0, 14% 3%, 25% 1%, 35% 4%, 48% 1%, 60% 3%, 72% 0, 84% 3%, 95% 1%, 100% 4%, 99% 20%, 100% 40%, 98% 60%, 100% 80%, 99% 97%, 90% 100%, 78% 97%, 65% 100%, 52% 98%, 40% 100%, 28% 97%, 15% 100%, 5% 98%, 0 100%); }
+.frame-hex .media { border-radius: 0; box-shadow: none; clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%); }
+.frame-double .media { border: .4vmin solid var(--ink); outline: .25vmin solid var(--ink); outline-offset: 1.2vmin; border-radius: 0; box-shadow: none; }
+.frame-gradborder .media { border: .8vmin solid transparent; background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--line-2)) border-box; border-radius: 2vmin; }
+.frame-dashed .media { border: .5vmin dashed var(--ink); border-radius: 1.6vmin; box-shadow: none; }
+.frame-top .media { border-radius: 8vmin 8vmin 1vmin 1vmin; }
+.frame-diamond .media:not(.clip) { border-radius: 0; box-shadow: none; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); --mw: 76vmin; --mh: 76vmin; }
+.frame-stamp .media { border: 1.4vmin solid #fff; outline: 1vmin dotted var(--bg-2); outline-offset: -1.9vmin; border-radius: .4vmin; box-shadow: 0 1.2vmin 3vmin rgba(0,0,0,.15); }
+.frame-crt .media { border-radius: 4vmin / 6vmin; border: 1.2vmin solid #222; box-shadow: inset 0 0 6vmin rgba(0,0,0,.6), 0 1vmin 3vmin rgba(0,0,0,.35); }
+.frame-crt .media::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0,0,0,.2) 0 .25vmin, transparent .25vmin .8vmin); pointer-events: none; z-index: 2; }
+.frame-tall .media:not(.clip) { --mw: 62vw; --mh: 62vh; border-radius: .6vmin; border: 1vmin solid #fff; }
+.frame-cut .media { border-radius: 0; clip-path: polygon(5vmin 0, 100% 0, 100% calc(100% - 5vmin), calc(100% - 5vmin) 100%, 0 100%, 0 5vmin); box-shadow: none; }
+.frame-popshadow .media { border-radius: 1vmin; border: .5vmin solid var(--ink); box-shadow: 1.8vmin 1.8vmin 0 var(--accent); }
+body[class*="frame-"] .media.clip.full { border: 0; border-radius: 0; transform: none; clip-path: none; outline: 0; box-shadow: none; }
+body[class*="frame-"] .media.clip.full::before, body[class*="frame-"] .media.clip.full::after { display: none; }
+
+/* ── H 끝화면 16종의 부품 ── */
+.end-word .head.big { font-size: calc(12 * var(--u)); }
+.social { display: flex; flex-direction: column; gap: calc(2 * var(--u)); align-items: center; }
+.social .row { font: var(--head-weight) calc(6.4 * var(--u))/1.2 var(--font-head); }
+.bigline { display: flex; align-items: center; justify-content: center; gap: calc(2.4 * var(--u)); font: var(--head-weight) calc(9 * var(--u))/1.2 var(--font-head); color: var(--accent); text-align: center; }
+.bigline svg { width: calc(8 * var(--u)); height: calc(8 * var(--u)); flex: none; }
+.icons3 { display: flex; gap: calc(4 * var(--u)); }
+.icons3 .col { display: flex; flex-direction: column; align-items: center; gap: calc(1.4 * var(--u)); font: 600 calc(3.8 * var(--u))/1.3 var(--font-body); color: var(--ink); text-align: center; max-width: 26vw; }
+.icons3 .col svg { width: calc(10 * var(--u)); height: calc(10 * var(--u)); padding: calc(2.2 * var(--u)); border-radius: 50%; background: var(--card); box-shadow: 0 .8vmin 2.4vmin rgba(0,0,0,.12); }
+.hashtags { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(1.6 * var(--u)); width: 84vw; }
+.hashtag { padding: calc(1.2 * var(--u)) calc(3 * var(--u)); border-radius: 99vmin; background: var(--accent-soft); color: var(--ink); font: 600 calc(4 * var(--u))/1.2 var(--font-body); }
+.checks { display: flex; flex-direction: column; gap: calc(2 * var(--u)); width: 80vw; }
+.checks .row { font: 500 calc(4.6 * var(--u))/1.3 var(--font-body); }
+.checks .box { flex: none; width: calc(5 * var(--u)); height: calc(5 * var(--u)); border-radius: calc(1 * var(--u)); background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-size: calc(3.4 * var(--u)); }
+.two { display: flex; gap: calc(2.4 * var(--u)); flex-wrap: wrap; justify-content: center; }
+.two .cta.alt { background: transparent; color: var(--accent); border: .3vmin solid var(--accent); }
+.name-huge { font: var(--head-weight) calc(16 * var(--u))/1 var(--font-head); color: var(--ink); letter-spacing: -.03em; text-align: center; }
+.next-kicker { font: 600 calc(4.2 * var(--u))/1.2 var(--font-body); color: var(--on-accent); background: var(--accent); padding: calc(1.2 * var(--u)) calc(3.2 * var(--u)); border-radius: 99vmin; }
+
+/* ── 캐릭터 장면 배경 그림(bg) · 엄격한 세로 안전 여백(safeMargins) — 2026-11-08 ────────────────
+ * .has-bg: 장면 전체에 배경 그림을 cover 로 깐다(캐릭터·말풍선·화면 글은 그 위).
+ * .safe-strict: 인스타·릴스 UI 띠(검사 기준 위 16%·아래 18%, 자리는 여유를 두어 위 20vh) 밖으로 글의 기본 자리를 옮긴다. safeMargins 가 없는 옛 프로젝트는 영향이 없다. */
+.scene.has-bg { background-size: cover; background-position: center; background-repeat: no-repeat; }
+.ratio-portrait.safe-strict .scene { padding-top: 20vh; padding-bottom: 30vh; }   /* 위 20vh — 15vh 는 인스타 앱 상단 띠에 머리글이 가렸다(2026-11-08 사용자 실측, E04 애니매틱) */   /* 아래 30vh = 고지(19vh~) + 자막(25vh~) 자리 */
+.ratio-portrait.safe-strict .media { --mh: 34vh; }   /* 머리글(13vh)+틈+그림이 내용 칸(50vh)에 들어가야 가운데 정렬이 위 여백을 넘지 않는다(2026-11-08: 44vh 는 머리글이 15% 까지 올라갔다) */
+.ratio-portrait.safe-strict .scene-tag-row { top: 18vh; }
+.ratio-portrait.safe-strict .caption { bottom: 25vh; }   /* 고지(#notices 19vh)와 겹치지 않게(2026-11-08 시험: 20vh 는 겹쳤다) */
+.ratio-portrait.safe-strict .cap-top .caption, .cap-top.ratio-portrait.safe-strict .caption { top: 18vh; bottom: auto; }
+.ratio-portrait.safe-strict #notices { bottom: 19vh; }
+.ratio-portrait.safe-strict .bubble { top: 2vmin; bottom: auto; left: 56%; right: auto; width: max-content; max-width: 44vmin; font-size: calc(3.8 * var(--u)); }   /* width 없이는 absolute 상자가 .char 의 남은 폭(28vmin)에 갇혀 한 낱말씩 접혔다(2026-11-08 E01·E02 시험) — max-content 로 풀고 44vmin 에서만 접는다(줄에 9~10자) */   /* 말풍선은 얼굴 옆(오른쪽 위) — 얼굴·머리글을 가리지 않게(2026-11-08 시험: 위로 올리면 머리글을 가렸다) */
+.ratio-portrait.safe-strict .char.left .bubble { left: auto; right: 56%; max-width: 42vmin; }   /* 오른쪽 끝이 상자 44% 자리라 42vmin 까지만 — 더 넓으면 왼쪽 화면 밖(2026-11-08 E01 6번째 장면) */
+/* 배경 그림 위 캐릭터 장면(2026-11-08 E02 시험): 꼬리표(13vh)와 머리글(15vh)이 겹쳐 머리글을 내리고, 캐릭터는 내용 칸 바닥에 세워 공중에 뜨지 않게, 머리글은 흰 번짐으로 배경과 떼어 놓는다 */
+.ratio-portrait.safe-strict .scene:has(.scene-tag-row) { padding-top: 27vh; }
+.ratio-portrait.safe-strict .scene.has-bg { padding-bottom: 26vh; }
+.scene.has-bg .char { margin-top: auto; }
+.scene.has-bg .head { text-shadow: 0 0 2vmin rgba(255,255,255,.9), 0 .3vmin 1.2vmin rgba(255,255,255,.95); }
+.ratio-portrait.safe-strict .scene.scene-outro { padding-top: 20vh; padding-bottom: 26vh; gap: calc(2 * var(--u)); }
+.ratio-portrait.safe-strict .scene.scene-outro > * { zoom: .85; }   /* 로고+카드가 66vh 라 내용 칸(54vh)에 안 들어가 85% 로(2026-11-08) */   /* 로고를 줄이고 틈을 좁혀 카드가 위 20%~아래 70% 안에(2026-11-08) */   /* 위 20vh: 작은 로고(11vh)·상단 띠 아래로(2026-11-08) · 로고 40vmin 으로 줄여 카드가 내용 칸에 들어가게 */   /* 끝화면 연락 카드 바닥이 고지(19vh 띠)에 20px 쯤 걸쳐 배치 검사 실패(2026-11-08 E01·E02) — 카드를 위로 */
+
+/* AI 영상(clip full) 장면 · 엄격 안전 여백(2026-11-08 E04 시범): 머리글이 화면 한가운데 얼굴을 가리고, 자막(25vh)이 고지 두 줄(19~28vh)과 겹쳐 배치 검사 실패 — 머리글은 위 띠(15vh, 꼬리표 있으면 23vh)로, 자막은 31vh 로 */
+.ratio-portrait.safe-strict .scene:has(> .media.clip.full) .side { display: block; position: absolute; left: 6vw; right: 6vw; top: 20vh; text-align: center; }
+.ratio-portrait.safe-strict .scene:has(> .media.clip.full):has(.scene-tag-row) .side { top: 28vh; }
+.ratio-portrait.safe-strict .scene:has(> .media.clip.full) .side .head { font-size: calc(8.5 * var(--u)); }
+.ratio-portrait.safe-strict .scene:has(> .media.clip.full) .caption { bottom: 31vh; }
+
+/* 2026-11-09 exampled 사용자 결정 — 잘라 내지 않는 꽉 찬 그림·영상, 맨 아래 한 줄 고지 */
+.media.clip.fit-contain .frame { object-fit: contain; }
+.media.clip.full.fit-contain .layer { background-size: contain; animation: none; transform: none; }
+body.notice-bottom #notices { bottom: 2.5vh !important; padding-right: 0 !important; }
+body.notice-bottom .notice { white-space: nowrap; max-width: 94vw; }
+/* 2026-12-05 Contents 사용자 — AI 고지는 짧게·작게·한쪽 모서리(왼쪽 아래). 오른쪽은 앱 단추 자리 */
+body.notice-corner #notices { left: 3vw; right: auto; bottom: 2.5vh !important; padding-right: 0 !important; justify-items: start; }
+body.notice-corner .notice { white-space: nowrap; text-align: left; padding: calc(.5 * var(--u)) calc(1.6 * var(--u)); border-radius: 1vmin; }
+
+/* 2026-11-09 exampled 사용자 결정 — 글이 배경색에 묻히지 않게(legible)
+   ① 꽉 찬 그림·영상 위 머리글: 흰 글 + 그림자만으로는 밝은 그림에서 안 읽혔다 → 반투명 어두운 바탕
+   ② 베이지 바탕의 작은 글(.sub·.by·작은 연락 줄): 연한 색(--ink-soft)이 흐렸다 → 본문색(--ink)
+   ③ 작은 로고: 밝은 그림 위에서 금색이 사라졌다 → 그림자 */
+body.legible .scene:has(> .media.clip.full) .side .head,
+body.legible .scene:has(> .media.clip.full) .side .kicker { display: inline-block; background: var(--card-bg, rgba(28, 20, 14, .58)); color: var(--card-ink, #fff); -webkit-text-fill-color: var(--card-ink, #fff);
+  text-shadow: none; padding: calc(1.4 * var(--u)) calc(4 * var(--u)); border-radius: calc(3 * var(--u)); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+body.legible .sub, body.legible .by, body.legible .row.small { color: var(--ink); }
+body.legible #badge img { filter: drop-shadow(0 0 .8vmin rgba(0,0,0,.55)); }
+/* 첫 장면은 꽉 찬 그림(full·contain, 평소 움직임 없음)도 첫 1초만 다가오며 연다 — 1초 뒤에는 잘림 없이 원래 크기(2026-12-03 사용자: 첫 3초 예외 없음 · hook3 첫 1초 움직임) */
+.scene-open .media.clip.full.fit-contain .layer { animation: kbOpen 1s cubic-bezier(.2,.7,.3,1) both 0s; }
+/* keep — 가리면 안 되는 자리(제품·대상)를 피해 글을 빈 띠에 모은다(core.js keepZone, 2026-12-03) */
+.keep { position: absolute; pointer-events: none; }
+.kz { position: absolute; left: 8vw; right: 8vw; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.6vh; z-index: 4; }
+.kz > .side, .ratio-portrait.safe-strict .scene:has(> .media.clip.full) .kz > .side { display: contents; position: static; }   /* 안전 영역 규칙(위 20vh 고정)보다 앞서야 한다 */
+.kz .caption, .ratio-portrait.safe-ui .kz .caption, .ratio-portrait.safe-strict .kz .caption { position: static; left: auto; right: auto; top: auto; bottom: auto; }
+.kz .kicker, .kz .head, .kz .sub { order: -1; }   /* 화면 글이 위, 자막이 아래 */
+.kz .head { font-size: min(calc(6.5 * var(--u)), 6.5vw) !important; }   /* 좁은 띠에 넘치지 않게 — 넘치면 render 가 «덮음»으로 잡는다 */
+.kz.tight { gap: .6vh; }
+.kz.tight .head { font-size: 4.8vw !important; }   /* 띠가 화면 20% 보다 좁으면(조준 기능 위쪽 띠) 글을 줄여 띠 안에 넣는다 */

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>{{APP_NAME}} 안드로이드 테스트 참여 안내</title>
+<style>{{STYLE}}</style></head><body>
+<header class="cover">
+  <div class="brand">{{ICON_IMG}}<div><div class="app">{{APP_NAME}}</div><div class="kind">안드로이드 내부 테스트 참여 안내</div></div></div>
+  <p class="lead">이 안내서는 <b>Google Play 내부 테스트</b>로 {{APP_NAME}} 앱을 처음 설치하고, 새 버전이 나올 때마다 업데이트하는 방법을 설명합니다. 처음 한 번만 "테스터 되기"를 하면, 그다음부터는 일반 앱처럼 Play 스토어에서 업데이트합니다.</p>
+  <table class="meta">
+    <tr><th>참여 링크</th><td><b>{{ANDROID_JOIN_LINK}}</b></td></tr>
+    <tr><th>필요한 것</th><td>안드로이드 폰 · 테스터로 등록된 <b>Google 계정</b>({{ANDROID_ACCOUNT_NOTE}})</td></tr>
+    <tr><th>문의</th><td>{{CONTACT}}</td></tr>
+    <tr><th>판</th><td>{{GUIDE_VERSION}} · {{GUIDE_DATE}}</td></tr>
+  </table>
+</header>
+
+<section>
+  <h2>1. 처음 설치하기 <small>(한 번만)</small></h2>
+
+  <h3>1. Play 스토어 계정 확인</h3>
+  <p>Play 스토어 앱을 열고 오른쪽 위 <b>프로필 사진</b>을 눌러, 로그인된 Google 계정이 <b>테스터로 등록한 주소와 같은지</b> 확인합니다. 다르면 같은 화면에서 계정을 바꿉니다.</p>
+  {{SHOT:android-01-account}}
+  <p class="warn">주의: 주소가 다르면 다음 단계의 링크가 "찾을 수 없음"으로 열립니다. 가장 흔한 막힘입니다.</p>
+
+  <h3>2. 참여 링크 열기 → "Accept invite"</h3>
+  <p>폰에서 위 <b>참여 링크</b>를 엽니다(문자·카톡으로 받은 링크를 누르면 됩니다). <b>"You're invited to test {{APP_NAME}}"</b> 페이지가 열리면 <b>"Accept invite"</b>(한국어 화면에서는 "테스터 되기")를 누릅니다.</p>
+  {{SHOT:android-02-join}}
+
+  <h3>3. "You're a tester" 확인 → 설치 페이지로</h3>
+  <p><b>"You're a tester for {{APP_NAME}}"</b>(테스터가 되었습니다)가 보이면, 아래의 <b>"Download test app"</b>(Google Play에서 다운로드)을 누릅니다.</p>
+  {{SHOT:android-03-joined}}
+
+  <h3>4. Play 스토어에서 "설치"</h3>
+  <p>Play 스토어의 {{APP_NAME}} 페이지가 열립니다. <b>"설치"</b>를 누릅니다(이미 깔려 있으면 "업데이트"로 보입니다). 이름 옆에 <b>(내부 사전 체험판)</b>, 아래에 "귀하는 내부 테스터입니다"가 보이면 맞는 앱입니다.</p>
+  {{SHOT:android-04-install}}
+
+  <h3>5. 처음 실행</h3>
+  <p>설치가 끝나면 <b>"열기"</b>를 누릅니다. 위치·알림 같은 권한을 물으면 안내에 따라 허용합니다.</p>
+</section>
+
+<section>
+  <h2>2. 새 버전으로 업데이트하기</h2>
+  <p>새 버전이 올라오면 보통 하루 안에 자동으로 바뀝니다. 바로 받고 싶을 때는 아래처럼 합니다.</p>
+  <h3>1. Play 스토어에서 {{APP_NAME}} 찾기</h3>
+  <p>Play 스토어 오른쪽 위 프로필 → <b>"앱 및 기기 관리"</b> → <b>"세부정보 보기"</b>를 누르면 "사용 가능한 업데이트" 목록에 {{APP_NAME}}이 있습니다. (Play 스토어에서 {{APP_NAME}}을 검색해 앱 페이지로 가도 됩니다.)</p>
+  {{SHOT:android-05-update}}
+  <h3>2. "업데이트"</h3>
+  <p>{{APP_NAME}} 줄의 <b>"업데이트"</b>를 누릅니다. 목록에 없거나 앱 페이지 버튼이 "열기"뿐이면 이미 최신입니다.</p>
+  <h3>3. 자동 업데이트 켜 두기 (권장)</h3>
+  <p>{{APP_NAME}} 앱 페이지 오른쪽 위 <b>⋮</b> → <b>"자동 업데이트 사용"</b>에 체크합니다(체크 표시가 있으면 이미 켜진 것입니다).</p>
+  {{SHOT:android-06-autoupdate}}
+</section>
+
+<section>
+  <h2>3. 막힐 때</h2>
+  <table class="faq">
+    <tr><th>이런 일이</th><th>이렇게 하세요</th></tr>
+    <tr><td>링크를 열었더니 <b>"App not available"</b>(앱을 찾을 수 없음)</td><td>링크를 연 브라우저(크롬)의 Google 계정이 테스터 주소와 다릅니다. 크롬 오른쪽 위 <b>프로필 사진</b>을 눌러 테스터 계정으로 바꾸면 초대 페이지가 열립니다(아래 그림). 그래도 안 되면 문의처에 <b>쓰는 Google 주소</b>를 알려 주세요.</td></tr>
+    <tr><td>Play 스토어에 "업데이트"가 안 보임</td><td>새 버전이 퍼지는 데 몇 시간 걸릴 수 있습니다. Play 스토어 앱을 완전히 닫았다가 다시 열거나, 잠시 뒤 다시 확인합니다.</td></tr>
+    <tr><td>"기기와 호환되지 않음"</td><td>안드로이드 버전이 너무 낮을 수 있습니다. 폰 기종과 안드로이드 버전을 문의처에 알려 주세요.</td></tr>
+    <tr><td>테스트를 그만두고 싶음</td><td>참여 링크를 다시 열고 <b>"테스트 그만두기"</b>를 누릅니다. 앱은 따로 지웁니다.</td></tr>
+  </table>
+  <h3>그림 — "App not available"(다른 Google 계정으로 연 경우)</h3>
+  {{SHOT:android-07-not-available}}
+  <p>이 화면이 나오면 오른쪽 위 프로필 사진을 눌러 <b>테스터로 등록한 계정</b>을 고릅니다. 고르면 2단계의 초대 페이지가 열립니다.</p>
+</section>
+<footer>{{APP_NAME}} · 안드로이드 내부 테스트 참여 안내 · {{GUIDE_VERSION}} · 화면은 {{GUIDE_DATE}} 기준입니다</footer>
+</body></html>

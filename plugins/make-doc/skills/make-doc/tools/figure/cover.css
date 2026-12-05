@@ -1,0 +1,100 @@
+/* ============================================================
+   표지(cover) 전용 스타일 — 2026-09-04 신설 (Web_Example 에서 확립)
+   목록 카드·홈 FEATURED·공유 카드가 쓰는 16:9 표지를 만든다.
+
+   왜 도해와 따로 두는가 — 도해는 「읽는 그림」이라 흰 바탕에 잉크로 그리지만,
+   표지는 344×194px 카드에서도 **한눈에 무엇인지 알리는 것**이 일이다.
+   그 크기에서는 도해의 글자가 읽히지 않으므로, 도해는 흐린 배경으로 깔고
+   제목을 크게 얹는다. 사이트가 다크 컨셉이면 표지도 검정으로 간다(--cover-bg).
+
+   ⚠ base.css 의 「고정 높이 금지」를 표지에서만 뒤집는다.
+     도해는 내용이 늘면 상자가 늘어야 하지만, 표지는 **16:9 가 규격**이다.
+     대신 제목이 길어져 넘칠 위험이 생기므로 render.mjs 가 세로 넘침도 본다.
+
+   브랜드색은 base.css 의 --accent / --accent-2 를 따른다. 프로젝트별로 바꿀 것은
+   --cover-bg(캔버스색) · --cover-ink(글자색) · --cover-accent-dark(스트라이프 끝색) 정도다.
+   ============================================================ */
+:root{
+  --cover-bg:#000000;
+  --cover-ink:#ffffff;
+  --cover-accent-dark:#2a1947;
+}
+.fig.cover{
+  width:1200px; height:675px; padding:0;
+  position:relative; overflow:hidden;
+  background:var(--cover-bg);
+  color:var(--cover-ink);
+}
+
+/* 배경 — 그 편의 도해를 흐리게 깔아 「무엇에 관한 글인가」를 색·형태로 남긴다.
+   ⚠ 확대(transform:scale)로 가장자리 흐림을 덮지 «않는다». scale 은 레이아웃을 안 바꾸지만
+     **스크롤 넘침 영역은 늘려서** render.mjs 의 넘침 검사에 84px 오탐으로 잡힌다
+     (2026-09-04 실측). 검사를 느슨하게 푸는 대신 넘침을 만들지 않는 쪽을 택했다 —
+     밝기를 낮춰 두면 흐려진 가장자리가 검정 캔버스에 그대로 묻힌다. */
+.fig.cover .bg{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover;
+  filter:blur(24px) brightness(.62) saturate(.85);
+}
+/* 덮개 — 제목이 앉는 «왼쪽만» 짙게 덮고 오른쪽은 열어 둔다.
+   ⚠ 1차 시안은 전면을 .92~.55 로 덮어 **흐린 배경이 통째로 안 보였다**(2026-09-04).
+     배경을 깐 뜻이 사라지므로, 대비가 필요한 자리에만 덮개를 쓴다. */
+.fig.cover .veil{
+  position:absolute; inset:0;
+  background:linear-gradient(100deg,rgba(0,0,0,.93) 0%,rgba(0,0,0,.88) 34%,
+                             rgba(0,0,0,.58) 62%,rgba(0,0,0,.34) 100%);
+}
+
+.fig.cover .inner{
+  position:relative; height:100%;
+  display:flex; flex-direction:column; justify-content:space-between;
+  padding:54px 60px 46px;
+}
+
+/* 머리 — 주제 · 편 번호 */
+.fig.cover .top{display:flex; align-items:baseline; gap:16px;}
+.fig.cover .series{
+  font-family:'Inter Tight',Inter,sans-serif; font-size:15px; font-weight:600;
+  letter-spacing:.20em; text-transform:uppercase; color:rgba(255,255,255,.62);
+}
+.fig.cover .no{
+  font-family:'Inter Tight',Inter,sans-serif; font-size:15px; font-weight:700;
+  letter-spacing:.14em; color:var(--accent-2);      /* 검정 위 가독을 위해 밝은 쪽 액센트 */
+}
+
+/* 몸 — 제목(좌) + 선명한 도해 조각(우).
+   flex 로 자리를 나눠 둘이 절대 겹치지 않게 한다(base.css 규칙 1). */
+.fig.cover .mid{display:flex; align-items:center; gap:48px; flex:1; min-height:0;}
+.fig.cover .title{flex:1; min-width:0;}
+.fig.cover h1{
+  font-size:56px; font-weight:700; line-height:1.22; letter-spacing:-.028em;
+  word-break:keep-all; color:var(--cover-ink);
+}
+/* 제목이 긴 편(26자 이상)에서도 세 줄을 넘지 않게 한 단계 줄인다 */
+.fig.cover.long h1{font-size:47px; line-height:1.24;}
+
+/* 연관 그림 — 그 편의 다른 도해를 선명하게 한 장 얹는다.
+   흐린 배경만으로는 무슨 글인지 안 보이므로, 읽히지 않아도 «형태»가 단서가 된다. */
+.fig.cover .crisp{
+  width:392px; flex:none; align-self:center;
+  border:1px solid rgba(255,255,255,.16);
+  background:#ffffff; padding:10px;
+}
+/* ⚠ 여기서도 **자르지 않는다**. 잘린 도해가 표지 잘림 문제의 발단이었는데
+   그 표지 안에서 같은 실수를 되풀이하면 앞뒤가 안 맞는다(2026-09-04 1차 시안에서
+   object-fit:cover 로 두었다가 좌우가 잘렸다). 비율 그대로, 높이만 상한을 둔다. */
+.fig.cover .crisp img{
+  display:block; width:100%; height:auto; max-height:300px;
+  object-fit:contain;
+}
+
+/* 발 — 브랜드명 · 액센트 스트라이프 */
+.fig.cover .btm{display:flex; align-items:flex-end; justify-content:space-between; gap:24px;}
+.fig.cover .brand{
+  font-family:'Inter Tight',Inter,sans-serif; font-size:14px; font-weight:700;
+  letter-spacing:.22em; color:rgba(255,255,255,.42);
+}
+.fig.cover .stripe{
+  position:absolute; left:0; right:0; bottom:0; height:6px;
+  background:linear-gradient(90deg,var(--accent-2) 0%,var(--accent) 55%,var(--cover-accent-dark) 100%);
+}

@@ -1,0 +1,101 @@
+{
+  "title": "UCO Collector 로그인 시안",
+  "lede": "예시 설정(UCO Collector 모양 · plan 은 T(ExampleB) 의 실제 값). 새 프로젝트는 이 파일을 복사해 팔레트·로고·방식·plan 을 바꾼다.",
+  "app": "UCO Collector",
+  "org": "거래처사oration",
+  "version": "1.12",
+  "langs": "KR ▾",
+  "headline": "수거를 시작해요",
+  "tagline": "폐식용유 수거 앱",
+  "logo": null,
+  "signup": true,
+  "remember": true,
+  "forgot": true,
+  "demo": true,
+  "lastUsed": "google",
+  "recommend": "sheet",
+  "palette": {
+    "canvas": "#f3f3f3",
+    "panel": "#ffffff",
+    "ink": "#0f160d",
+    "mute": "#6b6b6b",
+    "line": "#d9d9d9",
+    "accent": "#4f6a2a",
+    "onAccent": "#ffffff",
+    "track": "#f0f0f0",
+    "field": "#ffffff",
+    "glow": "#d1de78",
+    "glow2": "#edb972",
+    "accentDark": "#b9d970",
+    "dark": {
+      "canvas": "#0a0a0a",
+      "panel": "#161616",
+      "ink": "#ffffff",
+      "mute": "#8b8b8b",
+      "line": "#272727",
+      "accent": "#b8e75c",
+      "onAccent": "#0a0a0a",
+      "track": "#1f1f1f",
+      "field": "#161616",
+      "hero": "#1e2a10",
+      "onHero": "#ffffff"
+    }
+  },
+  "methods": [
+    {
+      "id": "email",
+      "mode": "password",
+      "label": "이메일 + 비밀번호",
+      "where": "iOS · 안드로이드 · 웹",
+      "why": "회사 메일로 가입하는 사람·구글 계정이 없는 사람"
+    },
+    {
+      "id": "google",
+      "label": "Google",
+      "where": "iOS · 안드로이드 · 웹",
+      "why": "수거자 대부분이 쓰는 주 경로"
+    },
+    {
+      "id": "apple",
+      "label": "Apple",
+      "where": "iOS 만",
+      "why": "다른 소셜을 넣었으므로 App Store 4.8 상 필요. 웹은 Services ID 가 없어 뺌"
+    },
+    {
+      "id": "kakao",
+      "on": false,
+      "label": "카카오",
+      "where": "—",
+      "why": "이용자가 일본 현장이라 쓰지 않음"
+    }
+  ],
+  "plan": {
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
+    "sameEmail": "reject",
+    "confirm": "email",
+    "approval": "instant",
+    "resetAt": "web",
+    "purgeHours": 24,
+    "signupFields": [
+      "email",
+      "password",
+      "passwordConfirm"
+    ],
+    "serverKeys": {
+      "naver": true,
+      "appleWeb": false
+    },
+    "notes": {
+      "sameEmail": "계정이 둘로 갈라지지 않게 — 거절하고 그 방식 이름을 알린다",
+      "confirm": "휴대폰 인증은 문자비 때문에 보류",
+      "approval": "D-886 — 가입 뒤 바로",
+      "resetAt": "앱에도 두면 복구 세션을 두 곳이 다룬다",
+      "purgeHours": "이용 기록이 있으면 손대지 않는다",
+      "signupFields": "계정 유형·이름·연락처는 온보딩이 묻는다"
+    }
+  }
+}

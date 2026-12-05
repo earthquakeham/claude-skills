@@ -1,0 +1,8 @@
+{
+  "name": "audit-docs",
+  "description": "규칙·스킬 문서가 서로, 그리고 실물과 맞는지 감사합니다.",
+  "author": {
+    "name": "earthquakeham"
+  },
+  "license": "MIT"
+}

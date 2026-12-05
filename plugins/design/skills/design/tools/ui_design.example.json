@@ -1,0 +1,22 @@
+{
+  "_설명": "choose 모드 설정 본보기(Web_Example 대시보드 기준 · 2026-11-21). 프로젝트 docs/design/ 에 복사해 값만 바꾼다. 없는 키는 도구 기본값을 쓴다",
+  "scope": "main main",
+  "nav": "aside nav a[href], aside nav button",
+  "tabs": "[role=tablist]",
+  "classes": [
+    {"sel": "[role=status], .badge-solid", "f": "상태 표시"},
+    {"sel": ".chip-tint, .chip, .badge", "f": "꼬리표"},
+    {"sel": "[role=alert], .alert-tint, .callout", "f": "안내 글"},
+    {"sel": ".strata-section, .card", "f": "묶음 상자"}
+  ],
+  "text_rules": [["저장|등록|확정|送信|保存", "보내기·확정"], ["삭제|削除", "지우기·거절"]],
+  "viewport": [1280, 800],
+  "color_scheme": "light",
+  "wait_ms": 1500,
+  "choices": {
+    "current": {},
+    "rec": {},
+    "skip": [],
+    "current_note": "지금 Web_Example 공용 부품(@/components/ui · strata)이 그리는 모양"
+  }
+}

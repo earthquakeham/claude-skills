@@ -1,0 +1,8 @@
+{
+  "name": "make-request",
+  "description": "흩어진 요구사항을 모아 적용 현황 엑셀 대장으로 만듭니다.",
+  "author": {
+    "name": "earthquakeham"
+  },
+  "license": "MIT"
+}

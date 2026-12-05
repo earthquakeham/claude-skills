@@ -1,0 +1,8 @@
+{
+  "name": "app-release",
+  "description": "버전 올리기부터 연혁 갱신까지 앱 출시를 정해진 순서로 진행합니다.",
+  "author": {
+    "name": "earthquakeham"
+  },
+  "license": "MIT"
+}

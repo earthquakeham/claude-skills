@@ -1,0 +1,8 @@
+{
+  "name": "course-correct",
+  "description": "Claude 와 방향이 어긋났을 때 왜 그렇게 됐는지 거꾸로 짚어 봅니다.",
+  "author": {
+    "name": "earthquakeham"
+  },
+  "license": "MIT"
+}

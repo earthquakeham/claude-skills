@@ -1,0 +1,8 @@
+{
+  "name": "login-kit",
+  "description": "랜딩부터 로그인, 가입 완료, 푸시 알림까지 한 흐름으로 설계합니다.",
+  "author": {
+    "name": "earthquakeham"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,1857 @@
+{
+ "_": "템플릿 — «전개(장면 순서) + 화면 구도 + 모양 코드» 한 벌. 2026-10-29 사용자 지시 「목적에 맞는 전개·구도를 조사해 명확한 템플릿」. 근거는 세 곳 이상에서 공통된 방식만(조사 2026-10-29 · 출처 refs). 장면 type 은 엔진 장면 종류만 쓴다(보여 주기만 하는 템플릿 금지). code 는 options.json A~L — 빠진 항목은 분위기(C) 기본값. sec 는 권장 초(제안값 — 출처에 숫자가 있으면 refs 에 적었다). 출처가 세 곳 미만인 방식은 넣지 않는다(2026-10-29 사용자 「근거 있는 것만, 10개 미만 허용」) — weak 칸은 다시 쓰지 않는다. needsClip 이 true 면 실사 영상이 있어야 제 힘이 난다(없으면 사진으로 대신 · 화면에 «실사 영상 필요»). 종류마다 많아야 10개.",
+ "templates": {
+  "T1": {
+   "name": "고민 → 해결",
+   "kinds": [
+    "홍보·광고",
+    "앱·서비스 소개"
+   ],
+   "why": "보는 사람의 고민 한 문장으로 붙잡고, 해결과 증거를 보인 뒤 행동을 부른다",
+   "code": "A8-B2-C3-F2-H5-J2-K7-L3",
+   "length": 30,
+   "skeleton": [
+    {
+     "type": "kinetic",
+     "role": "훅 — 고민을 1인칭 질문으로",
+     "layout": "큰 글 한두 줄 · 화면 가운데",
+     "sec": 3
+    },
+    {
+     "type": "image",
+     "role": "문제 상황",
+     "layout": "상황 사진 크게 + 한 줄",
+     "sec": 5
+    },
+    {
+     "type": "image",
+     "role": "해결 — 제품·서비스 등장",
+     "layout": "제품을 가운데 크게",
+     "sec": 6
+    },
+    {
+     "type": "stat",
+     "role": "증거 — 숫자·결과",
+     "layout": "큰 숫자 하나",
+     "sec": 5
+    },
+    {
+     "type": "outro",
+     "role": "행동 유도",
+     "layout": "큰 단추 글",
+     "sec": 5
+    }
+   ],
+   "refs": [
+    {
+     "title": "오픈애즈 숏폼 광고",
+     "url": "https://www.openads.co.kr/content/contentDetail?contsId=17821",
+     "pattern": "브랜드명 대신 고민을 1인칭으로 묻는 훅 · 자막 2줄 이내"
+    },
+    {
+     "title": "Motion — UGC 광고 대본",
+     "url": "https://motionapp.com/blog/how-to-write-ugc-ad-scripts",
+     "pattern": "훅 2–3초 → 문제 → 해결 → 증거 → CTA"
+    },
+    {
+     "title": "Captions — UGC 광고 가이드",
+     "url": "https://captions.ai/help/guides/marketing/ugc-ad",
+     "pattern": "훅 1–3초 · 30–45초 구성"
+    },
+    {
+     "title": "Google — YouTube Shorts ABCDs",
+     "url": "https://services.google.com/fh/files/misc/formarketingshortsabcdsonesheeters.pdf",
+     "pattern": "끝에 제품과 행동 유도를 함께"
+    }
+   ]
+  },
+  "T2": {
+   "name": "결과 먼저 → 전후 공개",
+   "kinds": [
+    "홍보·광고",
+    "설명·교육"
+   ],
+   "why": "달라진 결과를 첫 화면에 보여 궁금하게 만든 뒤 과정과 결과를 공개한다",
+   "code": "A12-B1-C3-F2-H5-J4-K8-L3",
+   "length": 25,
+   "skeleton": [
+    {
+     "type": "compare",
+     "role": "훅 — 전·후를 한 화면에(가운데 경계선)",
+     "layout": "같은 구도의 전·후 좌우 분할",
+     "sec": 5
+    },
+    {
+     "type": "collage",
+     "role": "과정 3–5컷(컷마다 짧게)",
+     "layout": "손·도구 클로즈업 모음",
+     "sec": 4
+    },
+    {
+     "type": "image",
+     "role": "결과를 넉넉히",
+     "layout": "결과 사진 꽉 채움",
+     "sec": 5
+    },
+    {
+     "type": "outro",
+     "role": "짧은 행동 유도",
+     "layout": "큰 단추 글",
+     "sec": 4
+    }
+   ],
+   "refs": [
+    {
+     "title": "Async — 5 Reels formats",
+     "url": "https://async.com/blog/instagram-reels-formats/",
+     "pattern": "전 상태 0–3초 → 과정 컷 약 1초씩 → 후를 넉넉히"
+    },
+    {
+     "title": "TikTok — What is ad creative",
+     "url": "https://ads.tiktok.com/business/en/guides/what-is-ad-creative-guide",
+     "pattern": "몇 초 안에 효과를 보여 준다"
+    },
+    {
+     "title": "JoinBrands — Reel ideas",
+     "url": "https://joinbrands.com/blog/instagram-reel-ideas/",
+     "pattern": "전·후를 같은 각도로"
+    },
+    {
+     "title": "위픽 레터 — 레퍼런스 자료화",
+     "url": "https://letter.wepick.kr/post/24278",
+     "pattern": "좌우 분할 전후 비교"
+    }
+   ]
+  },
+  "T3": {
+   "name": "손으로 보여 주는 제품",
+   "kinds": [
+    "홍보·광고"
+   ],
+   "why": "얼굴 없이 손과 제품만으로 쓰는 모습을 가까이 보여 준다",
+   "code": "A3-B18-C11-F2-H5-J3-K7-L15",
+   "length": 25,
+   "skeleton": [
+    {
+     "type": "image",
+     "role": "훅 — 제품 일부를 손과 함께 아주 가까이",
+     "layout": "사진 꽉 채움 + 한 줄",
+     "sec": 3
+    },
+    {
+     "type": "collage",
+     "role": "쓰는 손동작 3–5컷",
+     "layout": "손 클로즈업 모음",
+     "sec": 5
+    },
+    {
+     "type": "image",
+     "role": "제품을 가운데 크게",
+     "layout": "제품 중앙 · 여백",
+     "sec": 5
+    },
+    {
+     "type": "stat",
+     "role": "가격·혜택",
+     "layout": "큰 숫자",
+     "sec": 4
+    },
+    {
+     "type": "outro",
+     "role": "혜택 카드 + 행동",
+     "layout": "혜택 카드",
+     "sec": 4
+    }
+   ],
+   "refs": [
+    {
+     "title": "Google — YouTube Shorts ABCDs",
+     "url": "https://services.google.com/fh/files/misc/formarketingshortsabcdsonesheeters.pdf",
+     "pattern": "사람이 제품을 쓰는 근접 · 제품을 주인공으로 · 가격 노출"
+    },
+    {
+     "title": "Hustler Marketing — 언박싱",
+     "url": "https://www.hustlermarketing.com/?p=28521",
+     "pattern": "개봉 손동작 · 효과음"
+    },
+    {
+     "title": "JoinBrands — UGC 아이디어",
+     "url": "https://joinbrands.com/blog/ugc-content-ideas/",
+     "pattern": "언박싱·손 시연"
+    },
+    {
+     "title": "TikTok for Business — high engagement",
+     "url": "https://ads.tiktok.com/business/en/blog/tiktok-short-video-best-practice",
+     "pattern": "Unboxing · Product Demo"
+    },
+    {
+     "title": "Soku AI — TikTok 크리에이티브",
+     "url": "https://soku.ai/blog/ai-creative-guide-tiktok-ads",
+     "pattern": "Unboxing + ASMR"
+    },
+    {
+     "title": "LocalIQ — Shorts ideas",
+     "url": "https://localiq.com/blog/youtube-shorts-ideas/",
+     "pattern": "언박싱 영상"
+    }
+   ]
+  },
+  "T4": {
+   "name": "고객 후기",
+   "kinds": [
+    "홍보·광고",
+    "앱·서비스 소개"
+   ],
+   "why": "실제 사용자의 구체적인 결과 한마디로 시작해 믿음을 준다",
+   "code": "A10-B8-C3-F1-H5-J1-K2-L16",
+   "length": 30,
+   "skeleton": [
+    {
+     "type": "quote",
+     "role": "훅 — 숫자가 든 후기 한마디",
+     "layout": "큰 인용 글",
+     "sec": 4
+    },
+    {
+     "type": "image",
+     "role": "쓰기 전 고민",
+     "layout": "상황 사진 + 한 줄",
+     "sec": 5
+    },
+    {
+     "type": "grid",
+     "role": "쓰는 장면들",
+     "layout": "사진 모음",
+     "sec": 6
+    },
+    {
+     "type": "quote",
+     "role": "추천 한마디",
+     "layout": "인용 + 이름",
+     "sec": 5
+    },
+    {
+     "type": "outro",
+     "role": "후기 한 줄 + 행동",
+     "layout": "후기 + 단추",
+     "sec": 5
+    }
+   ],
+   "refs": [
+    {
+     "title": "TikTok — creative best practices",
+     "url": "https://ads.tiktok.com/help/article/creative-best-practices?lang=en",
+     "pattern": "고객·직원이 직접 등장"
+    },
+    {
+     "title": "Google — YouTube Shorts ABCDs",
+     "url": "https://services.google.com/fh/files/misc/formarketingshortsabcdsonesheeters.pdf",
+     "pattern": "실제 사람에게 무대를"
+    },
+    {
+     "title": "Sovran — Video ad examples",
+     "url": "https://sovran.ai/blog/video-ads-examples",
+     "pattern": "숫자 결과·고객의 말로 시작"
+    },
+    {
+     "title": "Nord Studio — SaaS 영상 광고",
+     "url": "https://findyourquirk.com/blogs/top-video-ad-formats-for-consumer-saas-brands-on-meta-youtube-and-tiktok",
+     "pattern": "구체적 전후 수치 후기"
+    }
+   ]
+  },
+  "T5": {
+   "name": "가게 소개",
+   "kinds": [
+    "홍보·광고"
+   ],
+   "why": "대표 메뉴·작업을 가까이 보여 주고 공간과 위치로 방문을 부른다",
+   "code": "A3-B18-C2-F2-H5-J1-K6-L21",
+   "length": 30,
+   "skeleton": [
+    {
+     "type": "image",
+     "role": "훅 — 대표 메뉴·작업 클로즈업",
+     "layout": "사진 꽉 채움 + 한 줄",
+     "sec": 4
+    },
+    {
+     "type": "collage",
+     "role": "준비·작업 과정",
+     "layout": "과정 사진 모음",
+     "sec": 5
+    },
+    {
+     "type": "image",
+     "role": "매장 분위기를 넓게",
+     "layout": "공간 사진",
+     "sec": 5
+    },
+    {
+     "type": "quote",
+     "role": "손님 반응",
+     "layout": "후기 한 줄",
+     "sec": 4
+    },
+    {
+     "type": "outro",
+     "role": "영업시간 + 위치",
+     "layout": "위치·시간 카드",
+     "sec": 6
+    }
+   ],
+   "refs": [
+    {
+     "title": "Malou — 음식점 릴스 아이디어",
+     "url": "https://malou.io/en/blog/35-idees-exemples-reels-instagram-restaurant",
+     "pattern": "메뉴 근접·«속 공개» 훅"
+    },
+    {
+     "title": "Mojo — 음식점 릴스",
+     "url": "https://www.mojo-app.com/instagram-reels/get-lists-of-easy-restaurant-reels-ideas-to-try.-plus",
+     "pattern": "방문·주문 유도 끝"
+    },
+    {
+     "title": "Sked Social — 숏폼 스타일 11",
+     "url": "https://skedsocial.com/blog/short-form-video-styles.md",
+     "pattern": "비하인드·과정"
+    }
+   ]
+  },
+  "T6": {
+   "name": "기간 한정 혜택",
+   "kinds": [
+    "홍보·광고"
+   ],
+   "why": "혜택·마감을 첫 화면 큰 글로 알리고 끝에 행동을 고정한다",
+   "code": "A11-B3-C4-F1-H23-J3-K3-L15",
+   "length": 15,
+   "skeleton": [
+    {
+     "type": "stat",
+     "role": "훅 — 할인율·마감",
+     "layout": "큰 숫자",
+     "sec": 3
+    },
+    {
+     "type": "grid",
+     "role": "제품 2–4컷",
+     "layout": "제품 모음",
+     "sec": 4
+    },
+    {
+     "type": "stat",
+     "role": "가격",
+     "layout": "큰 숫자",
+     "sec": 3
+    },
+    {
+     "type": "outro",
+     "role": "혜택 카드 + 행동",
+     "layout": "혜택 카드",
+     "sec": 4
+    }
+   ],
+   "refs": [
+    {
+     "title": "Google — YouTube Shorts ABCDs",
+     "url": "https://services.google.com/fh/files/misc/formarketingshortsabcdsonesheeters.pdf",
+     "pattern": "가격 노출 · 행동 유도 반복 후 끝에 고정"
+    },
+    {
+     "title": "Sovran — Video ad examples",
+     "url": "https://sovran.ai/blog/video-ads-examples",
+     "pattern": "할인·마감으로 시작"
+    },
+    {
+     "title": "UGC Social — hook stacking",
+     "url": "https://ugcsocial.substack.com/p/hook-stacking-the-secret-to-longer",
+     "pattern": "할인 광고는 앞 5–10초에도 행동 유도"
+    }
+   ]
+  },
+  "T7": {
+   "name": "앱 화면 시연",
+   "kinds": [
+    "앱·서비스 소개"
+   ],
+   "why": "결과나 고민을 먼저 말하고, 화면으로 한 가지 동작만 보여 준다",
+   "code": "A13-B2-C3-F1-H5-J2-K7-L5",
+   "length": 20,
+   "skeleton": [
+    {
+     "type": "kinetic",
+     "role": "훅 — 결과·고민 한 줄",
+     "layout": "큰 글",
+     "sec": 3
+    },
+    {
+     "type": "screen",
+     "role": "한 가지 동작 시연",
+     "layout": "폰 화면 + 단계 자막",
+     "sec": 6
+    },
+    {
+     "type": "screen",
+     "role": "결과 화면",
+     "layout": "폰 화면",
+     "sec": 5
+    },
+    {
+     "type": "outro",
+     "role": "받기(QR)",
+     "layout": "QR + 앱 이름",
+     "sec": 4
+    }
+   ],
+   "refs": [
+    {
+     "title": "Sovran — Video ad examples",
+     "url": "https://sovran.ai/blog/video-ads-examples",
+     "pattern": "결과 먼저 · 옛 방식→빠른 방식 · 단계마다 이름 자막"
+    },
+    {
+     "title": "Nord Studio — SaaS 영상 광고",
+     "url": "https://findyourquirk.com/blogs/top-video-ad-formats-for-consumer-saas-brands-on-meta-youtube-and-tiktok",
+     "pattern": "새 시청자에겐 15초 미만"
+    },
+    {
+     "title": "Novoads — 얼굴 없는 광고",
+     "url": "https://novoads.ai/blog/tiktok-ads-without-showing-face",
+     "pattern": "화면 녹화 + 해설 + 자막"
+    },
+    {
+     "title": "TikTok — 7 top tips",
+     "url": "https://ads.tiktok.com/business/library/7TopCreativeTips.pdf",
+     "pattern": "카메라에 직접 말하기 + 글 얹기"
+    }
+   ]
+  },
+  "T8": {
+   "name": "옛 방식 vs 새 방식",
+   "kinds": [
+    "앱·서비스 소개",
+    "홍보·광고"
+   ],
+   "why": "«아직도 이렇게?»로 붙잡고 두 방식을 나란히 견준다",
+   "code": "A12-B2-C3-F1-H5-J2-K7-L3",
+   "length": 20,
+   "skeleton": [
+    {
+     "type": "kinetic",
+     "role": "훅 — 아직도 이렇게 해요?",
+     "layout": "큰 글",
+     "sec": 3
+    },
+    {
+     "type": "split",
+     "role": "옛 방식 | 새 방식",
+     "layout": "좌우 분할",
+     "sec": 6
+    },
+    {
+     "type": "chart",
+     "role": "차이를 숫자로",
+     "layout": "막대 둘",
+     "sec": 5
+    },
+    {
+     "type": "outro",
+     "role": "행동 유도",
+     "layout": "큰 단추 글",
+     "sec": 4
+    }
+   ],
+   "refs": [
+    {
+     "title": "Sovran — Video ad examples",
+     "url": "https://sovran.ai/blog/video-ads-examples",
+     "pattern": "옛 방식과 새 방식 대비"
+    },
+    {
+     "title": "Billo — Meta 광고 실무",
+     "url": "https://billo.app/?p=45240",
+     "pattern": "분할 화면(업체 자체 수치)"
+    },
+    {
+     "title": "위픽 레터 — 레퍼런스 자료화",
+     "url": "https://letter.wepick.kr/post/24278",
+     "pattern": "분할 화면 제품 비교"
+    },
+    {
+     "title": "DTC Daily — Us vs Them",
+     "url": "https://www.dtcdailynews.com/p/monday-jan-20",
+     "pattern": "낡은 습관을 «그들»로"
+    },
+    {
+     "title": "Nice Ads — short-form ad",
+     "url": "https://www.niceads.uk/p/make-short-form-ad-creative",
+     "pattern": "좌우 분할 옛 방식 vs 새 방식"
+    },
+    {
+     "title": "Bestever — Us vs Them",
+     "url": "https://www.bestever.ai/post/us-vs-them-ads",
+     "pattern": "with/without 두 칸"
+    }
+   ]
+  },
+  "T9": {
+   "name": "꼭 알아야 할 3가지",
+   "kinds": [
+    "설명·교육"
+   ],
+   "why": "숫자와 약속으로 시작해 팁을 하나씩, 가장 좋은 것은 뒤에",
+   "code": "A1-B17-C3-F1-H5-J5-K7-L14",
+   "length": 30,
+   "skeleton": [
+    {
+     "type": "kinetic",
+     "role": "훅 — «○○ 3가지»",
+     "layout": "낱말 하나 쾅",
+     "sec": 2
+    },
+    {
+     "type": "image",
+     "role": "팁 1",
+     "layout": "사진 + 번호 머리글",
+     "sec": 7
+    },
+    {
+     "type": "image",
+     "role": "팁 2",
+     "layout": "사진 + 번호 머리글",
+     "sec": 7
+    },
+    {
+     "type": "image",
+     "role": "팁 3(가장 좋은 것)",
+     "layout": "사진 + 번호 머리글",
+     "sec": 7
+    },
+    {
+     "type": "outro",
+     "role": "팔로우·저장",
+     "layout": "팔로우·저장",
+     "sec": 3
+    }
+   ],
+   "refs": [
+    {
+     "title": "Socialync — Hook·Body·Payoff",
+     "url": "https://www.socialync.io/blog/short-form-video-structure-guide-2026",
+     "pattern": "숫자 약속 훅 · 팁마다 5–10초 · 20–40초"
+    },
+    {
+     "title": "SocialRails — Reels ideas",
+     "url": "https://socialrails.com/blog/instagram-reels-ideas",
+     "pattern": "«미리 알았으면 좋았을 것들» 목록형"
+    },
+    {
+     "title": "TikTok for Business — 5 quick ideas",
+     "url": "https://ads.tiktok.com/business/en-US/blog/5-quick-easy-ideas-for-getting-started-on-tiktok",
+     "pattern": "List it out"
+    },
+    {
+     "title": "Hootsuite — Reels ideas",
+     "url": "https://blog.hootsuite.com/instagram-reels-ideas/",
+     "pattern": "Count it down · «top three»"
+    },
+    {
+     "title": "Mega Digital — TikTok ideas",
+     "url": "https://megadigital.ai/en/blog/tiktok-video-ideas/",
+     "pattern": "«절대 안 하는 3가지»"
+    }
+   ]
+  },
+  "T10": {
+   "name": "단계별 따라 하기",
+   "kinds": [
+    "설명·교육",
+    "앱·서비스 소개"
+   ],
+   "why": "완성 결과를 먼저 보이고 단계마다 번호를 붙여 따라 하게 한다",
+   "code": "A9-B5-C3-F1-H5-J5-K2-L14",
+   "length": 40,
+   "skeleton": [
+    {
+     "type": "image",
+     "role": "훅 — 완성 결과 먼저",
+     "layout": "결과 사진 + «이렇게 만든다»",
+     "sec": 3
+    },
+    {
+     "type": "timeline",
+     "role": "단계 한눈에(1/3 · 2/3 · 3/3)",
+     "layout": "번호 단계",
+     "sec": 6
+    },
+    {
+     "type": "image",
+     "role": "핵심 단계(천천히)",
+     "layout": "손·화면 클로즈업 + 단계 자막",
+     "sec": 8
+    },
+    {
+     "type": "image",
+     "role": "완성 화면 다시",
+     "layout": "결과 꽉 채움",
+     "sec": 5
+    },
+    {
+     "type": "outro",
+     "role": "저장·팔로우",
+     "layout": "팔로우·저장",
+     "sec": 3
+    }
+   ],
+   "refs": [
+    {
+     "title": "Socialync — Hook·Body·Payoff",
+     "url": "https://www.socialync.io/blog/short-form-video-structure-guide-2026",
+     "pattern": "결과 먼저 · 단계 진행 표시 · 쉬운 단계 빨리"
+    },
+    {
+     "title": "TikTok — What is ad creative",
+     "url": "https://ads.tiktok.com/business/en/guides/what-is-ad-creative-guide",
+     "pattern": "단계 강조 자막"
+    },
+    {
+     "title": "Sovran — Video ad examples",
+     "url": "https://sovran.ai/blog/video-ads-examples",
+     "pattern": "단계마다 이름 자막"
+    },
+    {
+     "title": "Social Media Today — Instagram 릴스 가이드",
+     "url": "https://www.socialmediatoday.com/news/instagram-shares-reels-creation-tips-in-new-guide/831551/",
+     "pattern": "튜토리얼 15–60초"
+    }
+   ]
+  },
+  "T11": {
+   "name": "질문에 답하기",
+   "kinds": [
+    "설명·교육",
+    "앱·서비스 소개"
+   ],
+   "why": "자주 받는 질문·흔한 오해를 화면에 띄우고 답과 증거를 보인다",
+   "code": "A1-B2-C3-F1-H5-J1-K2-L14",
+   "length": 30,
+   "skeleton": [
+    {
+     "type": "kinetic",
+     "role": "훅 — 질문·흔한 오해",
+     "layout": "큰 글",
+     "sec": 3
+    },
+    {
+     "type": "image",
+     "role": "답",
+     "layout": "사진 + 한 줄",
+     "sec": 7
+    },
+    {
+     "type": "image",
+     "role": "증거 장면",
+     "layout": "보조 사진·화면",
+     "sec": 6
+    },
+    {
+     "type": "list",
+     "role": "한 줄 정리",
+     "layout": "목록 2–3줄",
+     "sec": 5
+    },
+    {
+     "type": "outro",
+     "role": "다음 질문은 댓글로",
+     "layout": "팔로우·저장",
+     "sec": 3
+    }
+   ],
+   "refs": [
+    {
+     "title": "Sked Social — 숏폼 스타일 11",
+     "url": "https://skedsocial.com/blog/short-form-video-styles.md",
+     "pattern": "질의응답·통념 깨기"
+    },
+    {
+     "title": "Sprout Social — 댓글에 영상 답장",
+     "url": "https://sproutsocial.com/insights/tiktok-comments/",
+     "pattern": "댓글 질문에 영상으로 답"
+    },
+    {
+     "title": "Socialync — Hook·Body·Payoff",
+     "url": "https://www.socialync.io/blog/short-form-video-structure-guide-2026",
+     "pattern": "통념 뒤집기 훅"
+    }
+   ]
+  },
+  "T12": {
+   "name": "POV 상황극",
+   "kinds": [
+    "이야기·감성·브이로그",
+    "홍보·광고"
+   ],
+   "why": "«POV: …» 한 줄로 상황을 정하고 반응에서 바로 끊는다",
+   "code": "A2-B16-C3-F2-H3-J14-K3-L4",
+   "length": 12,
+   "skeleton": [
+    {
+     "type": "title",
+     "role": "훅 — POV 한 줄",
+     "layout": "흰 큰 글 3–4줄",
+     "sec": 3
+    },
+    {
+     "type": "image",
+     "role": "평범한 행동",
+     "layout": "사진 꽉 채움",
+     "sec": 4
+    },
+    {
+     "type": "image",
+     "role": "반응 — 여기서 끊는다",
+     "layout": "사진 꽉 채움",
+     "sec": 4
+    }
+   ],
+   "refs": [
+    {
+     "title": "Async — 5 Reels formats",
+     "url": "https://async.com/blog/instagram-reels-formats/",
+     "pattern": "POV 글 3–4줄 · 반응에서 끊기 · 끝인사 없음"
+    },
+    {
+     "title": "Nord Studio — SaaS 영상 광고",
+     "url": "https://findyourquirk.com/blogs/top-video-ad-formats-for-consumer-saas-brands-on-meta-youtube-and-tiktok",
+     "pattern": "POV 앱 광고"
+    },
+    {
+     "title": "Kompozy — viral formats",
+     "url": "https://kompozy.io/guides/viral-instagram-formats",
+     "pattern": "POV 형식"
+    },
+    {
+     "title": "Podcastvideos — repeatable formats",
+     "url": "https://www.podcastvideos.com/instagram-reels-2026-repeatable-formats/",
+     "pattern": "농담을 설명하지 않는다"
+    }
+   ]
+  },
+  "T13": {
+   "name": "하루 브이로그",
+   "kinds": [
+    "이야기·감성·브이로그"
+   ],
+   "why": "시간 순서로 하루를 넓게·가까이 섞어 보이고, 컷마다 짧은 시각 글을 붙인다",
+   "code": "A14-B18-C7-F2-H8-J1-K13-L8",
+   "length": 40,
+   "skeleton": [
+    {
+     "type": "image",
+     "role": "그날 분위기 첫 컷",
+     "layout": "사진 꽉 채움",
+     "sec": 4
+    },
+    {
+     "type": "image",
+     "role": "오전",
+     "layout": "넓게 + «오전 7시»",
+     "sec": 5
+    },
+    {
+     "type": "collage",
+     "role": "낮",
+     "layout": "가까이 모음",
+     "sec": 6
+    },
+    {
+     "type": "image",
+     "role": "저녁",
+     "layout": "중간 + 시각 글",
+     "sec": 5
+    },
+    {
+     "type": "quote",
+     "role": "하루 정리 한 줄",
+     "layout": "큰 한마디",
+     "sec": 4
+    },
+    {
+     "type": "outro",
+     "role": "여운",
+     "layout": "한마디 + 로고",
+     "sec": 3
+    }
+   ],
+   "refs": [
+    {
+     "title": "Sked Social — 숏폼 스타일 11",
+     "url": "https://skedsocial.com/blog/short-form-video-styles.md",
+     "pattern": "하루 일상"
+    },
+    {
+     "title": "Kontentino — Day in the Life",
+     "url": "https://www.kontentino.com/social-media-urban-dictionary/day-in-the-life/",
+     "pattern": "클립당 5–15초"
+    },
+    {
+     "title": "PlayPlay — Day-in-the-life",
+     "url": "https://playplay.com/blog/day-in-the-life-video-ideas/",
+     "pattern": "시간 순서"
+    },
+    {
+     "title": "Nemovideo — Day-in-the-life",
+     "url": "https://www.nemovideo.com/ja-JP/templates/day-in-the-life-tiktok-template",
+     "pattern": "시각 글 · 넓게·중간·근접 섞기"
+    }
+   ]
+  },
+  "T14": {
+   "name": "감성 무드",
+   "kinds": [
+    "이야기·감성·브이로그",
+    "홍보·광고"
+   ],
+   "why": "색을 맞춘 장면을 음악 박자에 맞춰 잇고 한 줄 글로 여운을 남긴다",
+   "code": "A14-B18-C20-F2-H3-J6-K4-L4",
+   "length": 15,
+   "skeleton": [
+    {
+     "type": "image",
+     "role": "시선을 끄는 첫 컷",
+     "layout": "사진 꽉 채움",
+     "sec": 3
+    },
+    {
+     "type": "collage",
+     "role": "색을 맞춘 장면 모음",
+     "layout": "모음",
+     "sec": 5
+    },
+    {
+     "type": "image",
+     "role": "한 장 더",
+     "layout": "사진 꽉 채움",
+     "sec": 3
+    },
+    {
+     "type": "quote",
+     "role": "한 줄 문구",
+     "layout": "큰 한마디",
+     "sec": 4
+    }
+   ],
+   "refs": [
+    {
+     "title": "Sked Social — 숏폼 스타일 11",
+     "url": "https://skedsocial.com/blog/short-form-video-styles.md",
+     "pattern": "해설 + 보조 화면"
+    },
+    {
+     "title": "Vidpros — vlog editing",
+     "url": "https://vidpros.com/7-editing-styles-that-make-vlogs-stand-out/",
+     "pattern": "박자 맞춘 편집"
+    },
+    {
+     "title": "Picsart — 뷰티 릴스 전환",
+     "url": "https://picsart.com/tutorials/create-beauty-product-reels-with-polished-transitions-and-pacing/",
+     "pattern": "고급은 느린 전환"
+    },
+    {
+     "title": "Promptspace — 릴스 프롬프트",
+     "url": "https://www.promptspace.in/blog/ai-video-prompts-instagram-reels-viral-2026",
+     "pattern": "감성 루프 5–12초"
+    },
+    {
+     "title": "JoinBrands — Reel ideas",
+     "url": "https://joinbrands.com/blog/instagram-reel-ideas/",
+     "pattern": "사진에 움직임 + 박자 맞춘 전환"
+    },
+    {
+     "title": "Splice — cinematic b-roll",
+     "url": "https://spliceapp.com/blog/mastering-cinematic-b-roll-for-aviation-instagram-reels/",
+     "pattern": "컷당 3~5초 · 음악 분위기"
+    },
+    {
+     "title": "Later — Reels ideas",
+     "url": "https://later.com/blog/instagram-reels-ideas/",
+     "pattern": "사진 + 음악 릴스"
+    }
+   ]
+  },
+  "T15": {
+   "name": "출시 예고 → 공개",
+   "kinds": [
+    "앱·서비스 소개",
+    "홍보·광고"
+   ],
+   "why": "가린 화면·남은 날 수로 궁금하게 만든 뒤 정체를 공개하고 출시일로 끝낸다",
+   "code": "A21-B17-C3-F2-H5-J16-K8-L3",
+   "length": 18,
+   "skeleton": [
+    {
+     "type": "kinetic",
+     "role": "훅 — «곧 바뀝니다» 같은 궁금증",
+     "layout": "검은 바탕에 낱말 하나씩",
+     "sec": 3
+    },
+    {
+     "type": "image",
+     "role": "가린 일부만",
+     "layout": "흐림 처리한 사진 + «무엇일까요?»",
+     "sec": 3
+    },
+    {
+     "type": "stat",
+     "role": "남은 날 수",
+     "layout": "가운데 큰 «D-3»",
+     "sec": 2
+    },
+    {
+     "type": "screen",
+     "role": "공개 — 정체 드러냄",
+     "layout": "폰 화면이 확대되며 등장",
+     "sec": 5
+    },
+    {
+     "type": "list",
+     "role": "새로 생긴 점 2~3",
+     "layout": "짧은 줄",
+     "sec": 3
+    },
+    {
+     "type": "outro",
+     "role": "출시일·사전 알림",
+     "layout": "날짜 + 단추",
+     "sec": 2
+    }
+   ],
+   "refs": [
+    {
+     "title": "Sked Social — 숏폼 스타일 11",
+     "url": "https://skedsocial.com/blog/short-form-video-styles",
+     "pattern": "티저: 빠른 훅 → 핵심 장점 → 넘기기 전에 끝"
+    },
+    {
+     "title": "LocalIQ — Shorts ideas",
+     "url": "https://localiq.com/blog/youtube-shorts-ideas/",
+     "pattern": "다가올 할인 예고 · 15초 예고편"
+    },
+    {
+     "title": "LYFE Marketing — TikTok ideas",
+     "url": "https://www.lyfemarketing.com/blog/tiktok-ideas-for-businesses/",
+     "pattern": "출시 전 일부 미리 보기"
+    },
+    {
+     "title": "Soku AI — TikTok 크리에이티브",
+     "url": "https://soku.ai/blog/ai-creative-guide-tiktok-ads",
+     "pattern": "«Wait for it» 하고 끈 뒤 공개"
+    },
+    {
+     "title": "JoinBrands — Reel ideas",
+     "url": "https://joinbrands.com/blog/instagram-reel-ideas/",
+     "pattern": "긴장 → 세부 공개"
+    }
+   ]
+  },
+  "T16": {
+   "name": "길거리 인터뷰",
+   "kinds": [
+    "앱·서비스 소개"
+   ],
+   "why": "낯선 사람에게 짧게 묻고 솔직한 답을 받은 뒤, 앱·제품을 보여 주고 반응으로 끝낸다",
+   "code": "A15-B6-C3-F1-H5-J14-K3-L5",
+   "length": 25,
+   "needsClip": true,
+   "skeleton": [
+    {
+     "type": "clip",
+     "role": "훅 — 거리에서 질문",
+     "layout": "마이크 든 실사 + 큰 자막 질문",
+     "sec": 3
+    },
+    {
+     "type": "clip",
+     "role": "2~3명의 솔직한 답",
+     "layout": "인터뷰 컷 빠르게",
+     "sec": 7
+    },
+    {
+     "type": "screen",
+     "role": "앱을 보여 줌",
+     "layout": "폰 화면 확대",
+     "sec": 6
+    },
+    {
+     "type": "clip",
+     "role": "반응 — 놀람·감탄",
+     "layout": "표정 클로즈업 + 반응 자막",
+     "sec": 5
+    },
+    {
+     "type": "outro",
+     "role": "다운로드",
+     "layout": "로고 + 단추",
+     "sec": 4
+    }
+   ],
+   "refs": [
+    {
+     "title": "Sked Social — 숏폼 스타일 11",
+     "url": "https://skedsocial.com/blog/short-form-video-styles",
+     "pattern": "장소 → 간단한 질문 → 즉석 답"
+    },
+    {
+     "title": "RevenueCat — UGC Ads for Apps",
+     "url": "https://www.revenuecat.com/blog/growth/ugc-ads-apps",
+     "pattern": "실력 자평 → 앱 화면 → 감탄 반응"
+    },
+    {
+     "title": "PlayPlay — Shorts ideas",
+     "url": "https://playplay.com/blog/youtube-shorts-ideas/",
+     "pattern": "고객·팔로워 짧은 인터뷰"
+    },
+    {
+     "title": "Shootsta — hype reel",
+     "url": "https://shootsta.com/blog/how-to-create-a-hype-reel",
+     "pattern": "짧은 즉석 인터뷰(보조)"
+    }
+   ]
+  },
+  "T17": {
+   "name": "숨은 기능 하나",
+   "kinds": [
+    "앱·서비스 소개",
+    "설명·교육"
+   ],
+   "why": "«이거 아셨어요?»로 꺼내 기능 딱 하나를 화면으로 보이고 줄어든 시간으로 끝낸다",
+   "code": "A13-B17-C3-F1-H5-J2-K7-L14",
+   "length": 15,
+   "skeleton": [
+    {
+     "type": "kinetic",
+     "role": "훅 — 아는 사람 거의 없는 기능",
+     "layout": "큰 글자",
+     "sec": 2
+    },
+    {
+     "type": "image",
+     "role": "평소의 귀찮은 상황",
+     "layout": "사진 + 한 줄",
+     "sec": 3
+    },
+    {
+     "type": "screen",
+     "role": "기능 위치 → 한 번 누르기",
+     "layout": "폰 화면 + 터치 표시",
+     "sec": 6
+    },
+    {
+     "type": "stat",
+     "role": "효과 — 줄어든 시간",
+     "layout": "«5분 → 10초»",
+     "sec": 2
+    },
+    {
+     "type": "outro",
+     "role": "저장·앱 열기",
+     "layout": "팔로우·저장",
+     "sec": 2
+    }
+   ],
+   "refs": [
+    {
+     "title": "LocalIQ — Shorts ideas",
+     "url": "https://localiq.com/blog/youtube-shorts-ideas/",
+     "pattern": "자주 쓰는 도구의 지름길 하나"
+    },
+    {
+     "title": "PlayPlay — Shorts ideas",
+     "url": "https://playplay.com/blog/youtube-shorts-ideas/",
+     "pattern": "작업 지름길 하나"
+    },
+    {
+     "title": "Mega Digital — TikTok ideas",
+     "url": "https://megadigital.ai/en/blog/tiktok-video-ideas/",
+     "pattern": "발견처럼 꺼내 시연 · 귀찮음 → 빠른 해결"
+    },
+    {
+     "title": "TikTok for Business — high engagement",
+     "url": "https://ads.tiktok.com/business/en/blog/tiktok-short-video-best-practice",
+     "pattern": "Tips and Hacks 형식"
+    }
+   ]
+  },
+  "T18": {
+   "name": "비유로 쉽게 설명",
+   "kinds": [
+    "설명·교육",
+    "앱·서비스 소개"
+   ],
+   "why": "문제를 그림으로 보이고 비유 하나로 원리를 푼 뒤 화면·숫자로 근거를 댄다",
+   "code": "A6-B15-C3-F1-H5-J1-K2-L3",
+   "length": 30,
+   "skeleton": [
+    {
+     "type": "character",
+     "role": "훅 — 문제를 겪는 캐릭터",
+     "layout": "캐릭터 + 말풍선",
+     "sec": 4
+    },
+    {
+     "type": "image",
+     "role": "비유 — ○○는 △△와 같다",
+     "layout": "비유 그림 + 머리글",
+     "sec": 7
+    },
+    {
+     "type": "timeline",
+     "role": "원리 3단계",
+     "layout": "번호 단계",
+     "sec": 8
+    },
+    {
+     "type": "stat",
+     "role": "근거 — 실제 수치",
+     "layout": "큰 숫자",
+     "sec": 6
+    },
+    {
+     "type": "outro",
+     "role": "행동 유도",
+     "layout": "큰 단추 글",
+     "sec": 5
+    }
+   ],
+   "refs": [
+    {
+     "title": "Sovran — Video ad examples",
+     "url": "https://sovran.ai/blog/video-ads-examples",
+     "pattern": "문제 그림 + 비유 → 끝화면 · 화면·수치로 근거"
+    },
+    {
+     "title": "Sprout Social — Reel ideas",
+     "url": "https://sproutsocial.com/insights/instagram-reel-ideas/",
+     "pattern": "새 기능을 쉬운 애니메이션으로"
+    },
+    {
+     "title": "The Social Cat — Explainer video",
+     "url": "https://thesocialcat.com/glossary/explainer-video",
+     "pattern": "첫 5초 고민 → 해결 → 요청"
+    },
+    {
+     "title": "JustAnimations — short animated",
+     "url": "https://justanimations.com/short-animated-videos/",
+     "pattern": "한 가지를 분명히"
+    }
+   ]
+  },
+  "T19": {
+   "name": "놀라운 숫자 하나",
+   "kinds": [
+    "설명·교육"
+   ],
+   "why": "의외의 통계 하나로 시작해 이유를 풀고 «그래서 당신은»으로 끝낸다",
+   "code": "A11-B3-C3-F1-H5-J3-K2-L14",
+   "length": 20,
+   "skeleton": [
+    {
+     "type": "stat",
+     "role": "훅 — 의외의 숫자",
+     "layout": "화면 가득 큰 숫자",
+     "sec": 3
+    },
+    {
+     "type": "chart",
+     "role": "맥락 — 비교 막대",
+     "layout": "막대 2~4",
+     "sec": 5
+    },
+    {
+     "type": "list",
+     "role": "이유 2~3",
+     "layout": "목록",
+     "sec": 7
+    },
+    {
+     "type": "quote",
+     "role": "그래서 당신은",
+     "layout": "한 문장 강조",
+     "sec": 3
+    },
+    {
+     "type": "outro",
+     "role": "출처 + 팔로우",
+     "layout": "팔로우·저장",
+     "sec": 2
+    }
+   ],
+   "refs": [
+    {
+     "title": "PlayPlay — Shorts ideas",
+     "url": "https://playplay.com/blog/youtube-shorts-ideas/",
+     "pattern": "검증된 통계 하나로 답"
+    },
+    {
+     "title": "Sprout Social — Reel ideas",
+     "url": "https://sproutsocial.com/insights/instagram-reel-ideas/",
+     "pattern": "사실 하나로 통념 깨기"
+    },
+    {
+     "title": "Eklipse — strong hook",
+     "url": "https://blog.eklipse.gg/social-media/how-to-create-a-strong-hook-for-short-form-video-content.html",
+     "pattern": "첫머리 놀라운 통계 · 정확하게"
+    },
+    {
+     "title": "Clipspeed — hook formulas",
+     "url": "https://www.clipspeed.ai/blog/viral-hook-formulas-shorts-tiktok.html",
+     "pattern": "구체적 숫자로 생각 뒤집기"
+    }
+   ]
+  },
+  "T20": {
+   "name": "맞혀 보세요 퀴즈",
+   "kinds": [
+    "설명·교육"
+   ],
+   "why": "문제와 보기를 내고 생각할 3초를 준 뒤 정답과 한 줄 해설로 끝낸다",
+   "code": "A1-B16-C3-F1-H5-J14-K3-L14",
+   "length": 15,
+   "skeleton": [
+    {
+     "type": "title",
+     "role": "훅 — 맞혀 보세요",
+     "layout": "큰 제목",
+     "sec": 2
+    },
+    {
+     "type": "list",
+     "role": "문제 + 보기 2~4",
+     "layout": "보기 목록",
+     "sec": 4
+    },
+    {
+     "type": "kinetic",
+     "role": "생각 시간 3·2·1",
+     "layout": "큰 숫자 차례로",
+     "sec": 3
+    },
+    {
+     "type": "title",
+     "role": "정답 공개",
+     "layout": "정답 강조",
+     "sec": 3
+    },
+    {
+     "type": "outro",
+     "role": "해설 + «댓글로 몇 번?»",
+     "layout": "팔로우·저장",
+     "sec": 3
+    }
+   ],
+   "refs": [
+    {
+     "title": "Typito — Quiz reels",
+     "url": "https://typito.com/blog/quiz-reels-trend-report-boost-engagement/",
+     "pattern": "질문 → 약 3초 멈춤 → 끝 공개 · 15~20초"
+    },
+    {
+     "title": "Nowbam — Instagram quizzes",
+     "url": "https://nowbam.com/ig-reveals-new-feature-how-agents-can-use-instagram-quizzes-with-their-reels/",
+     "pattern": "질문 → 추측 → 같은 릴스에서 공개"
+    },
+    {
+     "title": "틸노트 — 퀴즈 쇼츠",
+     "url": "https://tilnote.io/pages/688dbb1ec4bf40599c761ae5",
+     "pattern": "보기 4개 + 타이머 + 정답"
+    }
+   ]
+  },
+  "T21": {
+   "name": "자료 띄워 놓고 해설",
+   "kinds": [
+    "설명·교육"
+   ],
+   "why": "기사 제목·캡처·그래프를 보이고 말하는 사람이 짚어 준 뒤 자기 의견으로 끝낸다",
+   "code": "A15-B5-C3-F1-H5-J2-K2-L14",
+   "length": 30,
+   "needsClip": true,
+   "skeleton": [
+    {
+     "type": "image",
+     "role": "훅 — 화제의 기사·캡처",
+     "layout": "캡처 + 머리글",
+     "sec": 3
+    },
+    {
+     "type": "clip",
+     "role": "무슨 일인지 요약",
+     "layout": "말하는 사람(실사·AI 아바타)",
+     "sec": 8
+    },
+    {
+     "type": "chart",
+     "role": "근거 — 그래프",
+     "layout": "막대",
+     "sec": 9
+    },
+    {
+     "type": "quote",
+     "role": "내 의견 한마디",
+     "layout": "큰 한마디",
+     "sec": 5
+    },
+    {
+     "type": "outro",
+     "role": "«어떻게 생각하세요?»",
+     "layout": "팔로우·저장",
+     "sec": 5
+    }
+   ],
+   "refs": [
+    {
+     "title": "Lilach Bullock — green screen",
+     "url": "https://www.lilachbullock.com/how-to-use-green-screen-on-tiktok/",
+     "pattern": "뉴스·캡처 앞에서 짚어 주기"
+    },
+    {
+     "title": "Neal Schaffer — green screen",
+     "url": "https://nealschaffer.com/tiktok-green-screen/",
+     "pattern": "차트 앞에서 요점 설명"
+    },
+    {
+     "title": "LocalIQ — Shorts ideas",
+     "url": "https://localiq.com/blog/youtube-shorts-ideas/",
+     "pattern": "업계 뉴스·트렌드 해설"
+    },
+    {
+     "title": "Mega Digital — TikTok ideas",
+     "url": "https://megadigital.ai/en/blog/tiktok-video-ideas/",
+     "pattern": "유행의 이유 풀이"
+    }
+   ]
+  },
+  "T22": {
+   "name": "연재물 한 편",
+   "kinds": [
+    "설명·교육"
+   ],
+   "why": "«1편» 표시로 시작해 한 가지만 다루고 다음 편 예고로 끝낸다 — 매 편이 혼자 봐도 이해된다",
+   "code": "A1-B4-C3-F1-H5-J1-K2-L12",
+   "length": 35,
+   "skeleton": [
+    {
+     "type": "title",
+     "role": "훅 — 시리즈명 + 회차",
+     "layout": "○○ 1편 — 오늘은 △△",
+     "sec": 3
+    },
+    {
+     "type": "kinetic",
+     "role": "이번 편에서 얻을 것",
+     "layout": "큰 글",
+     "sec": 3
+    },
+    {
+     "type": "timeline",
+     "role": "본문 세 단계",
+     "layout": "번호 단계",
+     "sec": 18
+    },
+    {
+     "type": "kinetic",
+     "role": "다음 편 예고 — 남은 질문",
+     "layout": "큰 글",
+     "sec": 6
+    },
+    {
+     "type": "outro",
+     "role": "팔로우해서 다음 편",
+     "layout": "다음 편 예고",
+     "sec": 5
+    }
+   ],
+   "refs": [
+    {
+     "title": "Hooked — content idea formats",
+     "url": "https://www.hooked.so/blog/social-media-content-idea",
+     "pattern": "좁은 문제 → 약속 → 세 단계 → 다음 편 질문"
+    },
+    {
+     "title": "JoinBrands — Reel ideas",
+     "url": "https://joinbrands.com/blog/instagram-reel-ideas/",
+     "pattern": "이어지는 회차 · 끝에 다음 편 훅"
+    },
+    {
+     "title": "LYFE Marketing — TikTok ideas",
+     "url": "https://www.lyfemarketing.com/blog/tiktok-ideas-for-businesses/",
+     "pattern": "이야기를 여러 편으로"
+    },
+    {
+     "title": "Sprout Social — Reel ideas",
+     "url": "https://sproutsocial.com/insights/instagram-reel-ideas/",
+     "pattern": "같은 진행자의 정기 팁 연재"
+    }
+   ]
+  },
+  "T23": {
+   "name": "썰 풀기",
+   "kinds": [
+    "이야기·감성·브이로그"
+   ],
+   "why": "«그날 있었던 일» 한 줄로 끌고 들어가 상황 → 반전 → 한마디로 끝낸다",
+   "code": "A3-B17-C3-F2-H5-J1-K6-L12",
+   "length": 30,
+   "skeleton": [
+    {
+     "type": "kinetic",
+     "role": "훅 — 첫 줄",
+     "layout": "큰 글",
+     "sec": 2
+    },
+    {
+     "type": "image",
+     "role": "상황 — 언제·어디서",
+     "layout": "사진 + 자막",
+     "sec": 8
+    },
+    {
+     "type": "image",
+     "role": "전개·반전",
+     "layout": "다음 사진 + 자막",
+     "sec": 10
+    },
+    {
+     "type": "quote",
+     "role": "결말 한마디",
+     "layout": "큰 한마디",
+     "sec": 5
+    },
+    {
+     "type": "outro",
+     "role": "다음 썰 예고",
+     "layout": "다음 편 예고",
+     "sec": 5
+    }
+   ],
+   "refs": [
+    {
+     "title": "LYFE Marketing — TikTok ideas",
+     "url": "https://www.lyfemarketing.com/blog/tiktok-ideas-for-businesses/",
+     "pattern": "웃기거나 놀라운 사업 이야기"
+    },
+    {
+     "title": "Mega Digital — TikTok ideas",
+     "url": "https://megadigital.ai/en/blog/tiktok-video-ideas/",
+     "pattern": "물건·결정의 뒷이야기"
+    },
+    {
+     "title": "Epos Now — business reel ideas",
+     "url": "https://www.eposnow.com/uk/resources/business-reel-ideas",
+     "pattern": "탄생 이야기·회고"
+    },
+    {
+     "title": "AMPM — 어떤 숏폼으로 광고",
+     "url": "https://inside.ampm.co.kr/insight/3479",
+     "pattern": "스토리텔링형 숏폼"
+    }
+   ]
+  },
+  "T24": {
+   "name": "실수에서 배운 것",
+   "kinds": [
+    "이야기·감성·브이로그"
+   ],
+   "why": "«제가 했던 실수»로 시작해 대가 → 깨달음 → 시청자가 쓸 교훈으로 끝낸다",
+   "code": "A1-B17-C3-F1-H5-J2-K2-L14",
+   "length": 30,
+   "skeleton": [
+    {
+     "type": "kinetic",
+     "role": "훅 — 가장 큰 실수",
+     "layout": "큰 글",
+     "sec": 2
+    },
+    {
+     "type": "image",
+     "role": "무엇을 했나",
+     "layout": "사진 + 자막",
+     "sec": 8
+    },
+    {
+     "type": "stat",
+     "role": "대가 — 잃은 돈·시간",
+     "layout": "큰 숫자",
+     "sec": 4
+    },
+    {
+     "type": "quote",
+     "role": "깨달음 한 문장",
+     "layout": "큰 한마디",
+     "sec": 6
+    },
+    {
+     "type": "list",
+     "role": "지금이라면 2~3줄",
+     "layout": "목록",
+     "sec": 6
+    },
+    {
+     "type": "outro",
+     "role": "팔로우·저장",
+     "layout": "팔로우·저장",
+     "sec": 4
+    }
+   ],
+   "refs": [
+    {
+     "title": "Hootsuite — Reels ideas",
+     "url": "https://blog.hootsuite.com/instagram-reels-ideas/",
+     "pattern": "«어렵게 배운 세 가지» 회고"
+    },
+    {
+     "title": "LYFE Marketing — TikTok ideas",
+     "url": "https://www.lyfemarketing.com/blog/tiktok-ideas-for-businesses/",
+     "pattern": "실수에서 얻은 교훈"
+    },
+    {
+     "title": "Mega Digital — TikTok ideas",
+     "url": "https://megadigital.ai/en/blog/tiktok-video-ideas/",
+     "pattern": "실수 → 대가 → 바꿀 점"
+    },
+    {
+     "title": "Hooked — content idea formats",
+     "url": "https://www.hooked.so/blog/social-media-content-idea",
+     "pattern": "좌절 → 전환점 → 교훈"
+    }
+   ]
+  },
+  "T25": {
+   "name": "기대 vs 현실",
+   "kinds": [
+    "이야기·감성·브이로그"
+   ],
+   "why": "번듯한 기대 장면 뒤에 실제를 붙여 웃음과 솔직함으로 «그래도 이게 우리»를 보인다",
+   "code": "A12-B16-C3-F2-H5-J14-K3-L2",
+   "length": 15,
+   "skeleton": [
+    {
+     "type": "title",
+     "role": "훅 — «기대»",
+     "layout": "큰 제목",
+     "sec": 2
+    },
+    {
+     "type": "image",
+     "role": "기대 — 깔끔한 연출",
+     "layout": "사진 꽉 채움",
+     "sec": 4
+    },
+    {
+     "type": "image",
+     "role": "현실 — 같은 장면의 실제",
+     "layout": "사진 꽉 채움",
+     "sec": 4
+    },
+    {
+     "type": "compare",
+     "role": "좌우 나란히",
+     "layout": "전·후 분할",
+     "sec": 3
+    },
+    {
+     "type": "outro",
+     "role": "로고",
+     "layout": "로고만",
+     "sec": 2
+    }
+   ],
+   "refs": [
+    {
+     "title": "Hootsuite — Reels ideas",
+     "url": "https://blog.hootsuite.com/instagram-reels-ideas/",
+     "pattern": "Reel vs. reality"
+    },
+    {
+     "title": "Epos Now — business reel ideas",
+     "url": "https://www.eposnow.com/uk/resources/business-reel-ideas",
+     "pattern": "다듬은 결과와 현실 나란히"
+    },
+    {
+     "title": "LYFE Marketing — TikTok ideas",
+     "url": "https://www.lyfemarketing.com/blog/tiktok-ideas-for-businesses/",
+     "pattern": "기대와 실제 짝짓기"
+    },
+    {
+     "title": "Mega Digital — TikTok ideas",
+     "url": "https://megadigital.ai/en/blog/tiktok-video-ideas/",
+     "pattern": "두 상황 나란히(보조)"
+    }
+   ]
+  },
+  "T26": {
+   "name": "행사·한 달 결산",
+   "kinds": [
+    "이야기·감성·브이로그"
+   ],
+   "why": "가장 좋은 순간을 시간 순으로 압축하고 숫자로 성과를 보인 뒤 다음 행사 예고로 끝낸다",
+   "code": "A2-B21-C3-F2-H5-J4-K7-L12",
+   "length": 30,
+   "skeleton": [
+    {
+     "type": "title",
+     "role": "훅 — ○○ 30초 요약",
+     "layout": "날짜·장소 먼저",
+     "sec": 2
+    },
+    {
+     "type": "collage",
+     "role": "현장 분위기",
+     "layout": "사진 모음",
+     "sec": 6
+    },
+    {
+     "type": "clip",
+     "role": "핵심 순간 — 무대·반응",
+     "layout": "실사",
+     "sec": 10
+    },
+    {
+     "type": "stat",
+     "role": "성과 — 참가자 수",
+     "layout": "큰 숫자",
+     "sec": 4
+    },
+    {
+     "type": "quote",
+     "role": "참가자 한마디",
+     "layout": "인용",
+     "sec": 4
+    },
+    {
+     "type": "outro",
+     "role": "다음 행사 예고",
+     "layout": "다음 편 예고",
+     "sec": 4
+    }
+   ],
+   "refs": [
+    {
+     "title": "PlayPlay — Shorts ideas",
+     "url": "https://playplay.com/blog/youtube-shorts-ideas/",
+     "pattern": "음악에 맞춘 빠른 하이라이트"
+    },
+    {
+     "title": "Shootsta — hype reel",
+     "url": "https://shootsta.com/blog/how-to-create-a-hype-reel",
+     "pattern": "연설·반응·분위기 → 다음 행사"
+    },
+    {
+     "title": "Sprout Social — Reel ideas",
+     "url": "https://sproutsocial.com/insights/instagram-reel-ideas/",
+     "pattern": "행사 결산으로 다음 관심"
+    },
+    {
+     "title": "Tagembed — Reels ideas",
+     "url": "https://tagembed.com/blog/instagram-reels-idea/",
+     "pattern": "행사·월간 결산"
+    }
+   ]
+  },
+  "T27": {
+   "name": "글자로만 말하기",
+   "kinds": [
+    "이야기·감성·브이로그"
+   ],
+   "why": "얼굴도 말소리도 없이 음악 박자에 맞춘 글로 이야기하고 강한 마지막 한 줄로 끝낸다",
+   "code": "A1-B17-C3-F2-H5-J1-K13-L4",
+   "length": 15,
+   "skeleton": [
+    {
+     "type": "kinetic",
+     "role": "훅 — 첫 문장",
+     "layout": "단색 위 큰 글",
+     "sec": 3
+    },
+    {
+     "type": "kinetic",
+     "role": "전개 2~3문장",
+     "layout": "박자마다 낱말",
+     "sec": 6
+    },
+    {
+     "type": "image",
+     "role": "반전 장면 한 장",
+     "layout": "사진 + 자막",
+     "sec": 3
+    },
+    {
+     "type": "quote",
+     "role": "마지막 한 줄",
+     "layout": "큰 한마디",
+     "sec": 3
+    }
+   ],
+   "refs": [
+    {
+     "title": "JoinBrands — Reel ideas",
+     "url": "https://joinbrands.com/blog/instagram-reel-ideas/",
+     "pattern": "음악에 맞춘 글 자막 이야기 · 강한 마지막 줄"
+    },
+    {
+     "title": "Mega Digital — TikTok ideas",
+     "url": "https://megadigital.ai/en/blog/tiktok-video-ideas/",
+     "pattern": "말·얼굴 없이 글 + 음악"
+    },
+    {
+     "title": "Epos Now — business reel ideas",
+     "url": "https://www.eposnow.com/uk/resources/business-reel-ideas",
+     "pattern": "배경 영상 + 음악 + 화면 글"
+    }
+   ]
+  },
+  "T28": {
+   "name": "한 사람 조명",
+   "kinds": [
+    "이야기·감성·브이로그"
+   ],
+   "why": "한 사람의 일과 사연을 소개해 브랜드를 사람으로 느끼게 하고 본인 한마디로 끝낸다",
+   "code": "A15-B16-C3-F2-H5-J1-K6-L8",
+   "length": 30,
+   "needsClip": true,
+   "skeleton": [
+    {
+     "type": "title",
+     "role": "훅 — ○○를 지키는 사람",
+     "layout": "이름 + 역할",
+     "sec": 2
+    },
+    {
+     "type": "clip",
+     "role": "일하는 모습",
+     "layout": "손·표정 클로즈업",
+     "sec": 8
+    },
+    {
+     "type": "image",
+     "role": "사연 — 언제부터·왜",
+     "layout": "사진 + 자막",
+     "sec": 8
+    },
+    {
+     "type": "stat",
+     "role": "경력 ○년",
+     "layout": "큰 숫자",
+     "sec": 3
+    },
+    {
+     "type": "quote",
+     "role": "본인 한마디",
+     "layout": "인용",
+     "sec": 5
+    },
+    {
+     "type": "outro",
+     "role": "여운",
+     "layout": "큰 한마디 + 로고",
+     "sec": 4
+    }
+   ],
+   "refs": [
+    {
+     "title": "LocalIQ — Shorts ideas",
+     "url": "https://localiq.com/blog/youtube-shorts-ideas/",
+     "pattern": "운영하는 사람들 조명"
+    },
+    {
+     "title": "LYFE Marketing — TikTok ideas",
+     "url": "https://www.lyfemarketing.com/blog/tiktok-ideas-for-businesses/",
+     "pattern": "팀 한 명씩 시리즈"
+    },
+    {
+     "title": "Sprout Social — Reel ideas",
+     "url": "https://sproutsocial.com/insights/instagram-reel-ideas/",
+     "pattern": "다큐 풍 인물 이야기 · 직원 조명"
+    }
+   ]
+  },
+  "T29": {
+   "name": "처음부터 완성까지",
+   "kinds": [
+    "이야기·감성·브이로그"
+   ],
+   "why": "빈 상태에서 시작해 과정을 빨리 감아 쌓고, 끝에서 완성품과 반응으로 터뜨린다",
+   "code": "A2-B6-C3-F2-H5-J14-K10-L3",
+   "length": 20,
+   "needsClip": true,
+   "skeleton": [
+    {
+     "type": "clip",
+     "role": "훅 — 출발 상태 + «이게 이렇게 됩니다»",
+     "layout": "실사",
+     "sec": 2
+    },
+    {
+     "type": "clip",
+     "role": "과정 빨리 감기 3~4컷",
+     "layout": "실사",
+     "sec": 10
+    },
+    {
+     "type": "image",
+     "role": "완성 공개",
+     "layout": "결과 꽉 채움",
+     "sec": 4
+    },
+    {
+     "type": "quote",
+     "role": "손님 반응",
+     "layout": "인용",
+     "sec": 2
+    },
+    {
+     "type": "outro",
+     "role": "행동 유도",
+     "layout": "큰 단추 글",
+     "sec": 2
+    }
+   ],
+   "refs": [
+    {
+     "title": "Sked Social — 숏폼 스타일 11",
+     "url": "https://skedsocial.com/blog/short-form-video-styles",
+     "pattern": "시작 → 빨리 감은 과정 → 완성 공개"
+    },
+    {
+     "title": "LocalIQ — Shorts ideas",
+     "url": "https://localiq.com/blog/youtube-shorts-ideas/",
+     "pattern": "작업 타임랩스"
+    },
+    {
+     "title": "Mega Digital — TikTok ideas",
+     "url": "https://megadigital.ai/en/blog/tiktok-video-ideas/",
+     "pattern": "처음부터 끝까지 과정 영상"
+    },
+    {
+     "title": "Sprout Social — Reel ideas",
+     "url": "https://sproutsocial.com/insights/instagram-reel-ideas/",
+     "pattern": "과정 → 만족한 손님"
+    },
+    {
+     "title": "Tagembed — Reels ideas",
+     "url": "https://tagembed.com/blog/instagram-reels-idea/",
+     "pattern": "타임랩스"
+    }
+   ]
+  }
+ },
+ "_notes": [
+  "영상 길이·훅 시점·세이프 존 수치는 출처마다 엇갈린다 — 템플릿 length 는 기본값일 뿐 1단계 길이 답이 앞선다.",
+  "브랜드를 언제 드러낼지, 행동 유도를 넣을지도 엇갈린다 — 홍보 템플릿은 끝화면 고정, 감성 템플릿(T12·T14)은 끝화면 없음(L4) · 반복 마무리.",
+  "분할 화면·손 클로즈업·얼굴 PIP 의 성과 수치는 업체 자체 수치뿐 — weak 표시.",
+  "출처 대부분은 마케팅 업체 블로그다 — 플랫폼 공식은 TikTok for Business 뿐이다(2026-10-29 조사). Epos Now 는 Hootsuite 파생 글이라 Epos 를 빼도 세 곳이 남는 것만 넣었다.",
+  "T14 감성 무드는 출처 세 곳이 «형식»보다 «만드는 법»에 가깝다 — 가장 약한 근거다.",
+  "탈락(세 곳 미달·겹침): 긴 영상 하이라이트(예비 · 상한)·반응 영상(T11 겹침 · 권리)·탄생 이야기·팟캐스트 클립·7일 도전·티어 리스트·밈 패러디·사용 장면 시연·챌린지."
+ ]
+}

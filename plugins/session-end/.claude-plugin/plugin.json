@@ -1,0 +1,8 @@
+{
+  "name": "session-end",
+  "description": "세션을 기록하고 다음 세션에 붙여 넣을 인계 메모를 만듭니다.",
+  "author": {
+    "name": "earthquakeham"
+  },
+  "license": "MIT"
+}

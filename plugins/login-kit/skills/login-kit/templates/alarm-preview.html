@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>__TITLE__</title>
+<style>
+  :root { --canvas:#f3f3f3; --panel:#fff; --ink:#111; --mute:#666; --line:#ddd; --accent:#2563eb; --on:#fff; --danger:#c00;
+          --ok:#15803d; --bad:#b91c1c; --unk:#a16207; }
+  body { margin:0; background:var(--canvas); color:var(--ink); font:15px/1.5 -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+  .wrap { max-width:1100px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { font-size:22px; margin:0 0 4px; } .lede { color:var(--mute); margin:0 0 16px; }
+  h2 { font-size:17px; margin:28px 0 8px; }
+  .bar { display:flex; gap:8px; margin:0 0 8px; }
+  .bar button { border:1px solid var(--line); background:var(--panel); color:var(--ink); border-radius:999px; padding:6px 14px; font:inherit; cursor:pointer; }
+  .bar button[aria-pressed=true] { background:var(--accent); color:var(--on); border-color:var(--accent); }
+  .scroll { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border-radius:12px; overflow:hidden; font-size:14px; }
+  td, th { border-bottom:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  th, .nw { white-space:nowrap; } /* 짧은 한글 칸이 좁은 폭에서 한 글자씩 꺾이지 않게 */
+  .chip { display:inline-block; border-radius:999px; padding:1px 9px; font-size:12px; border:1px solid var(--line); color:var(--mute); white-space:nowrap; }
+  .chip.hot { background:var(--danger); border-color:var(--danger); color:#fff; }
+  .chip.on { background:var(--accent); border-color:var(--accent); color:var(--on); }
+  .lock { display:flex; flex-wrap:wrap; gap:16px; }
+  .screen { flex:0 1 300px; min-width:260px; border:8px solid #222; border-radius:32px; background:linear-gradient(160deg,#1d2b38,#0b1218); padding:28px 12px 18px; color:#fff; }
+  .clock { text-align:center; font-size:40px; font-weight:300; margin-bottom:14px; }
+  .note { background:rgba(255,255,255,.14); border-radius:16px; padding:10px 12px; margin-bottom:8px; font-size:13px; }
+  .note .app { opacity:.75; font-size:11px; } .note b { display:block; margin:2px 0; }
+  .note.alarm { background:rgba(217,45,32,.85); }
+  .note .hidden { opacity:.75; font-style:italic; }
+  .mark { text-align:center; font-weight:700; }
+  .pass { color:var(--ok); font-weight:700; } .fail { color:var(--bad); font-weight:700; } .unknown { color:var(--unk); font-weight:700; }
+  .small { color:var(--mute); font-size:13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="h"></h1><p class="lede" id="lede"></p>
+  <div class="bar" id="themes"></div>
+
+  <h2>경보 단계 — 단계마다 소리·진동·화면</h2>
+  <div class="scroll"><table id="levels"><thead><tr><th>단계</th><th>예</th><th>소리</th><th>진동</th><th>화면</th></tr></thead><tbody></tbody></table></div>
+
+  <h2>잠금화면에서 어떻게 보이나 (채널마다)</h2>
+  <div class="lock" id="lock"></div>
+  <p class="small" id="chnote"></p>
+
+  <h2>준비 항목 — 어디서 시키나 (alarm.md §4)</h2>
+  <div class="scroll"><table id="prep"><thead><tr><th>항목</th><th>기계가 읽나</th><th>온보딩</th><th>설정</th><th>출발 전</th></tr></thead><tbody></tbody></table></div>
+
+  <h2>하한선 (alarm.md §7) — 설정으로 잰 것</h2>
+  <div class="scroll"><table id="floor"><thead><tr><th>줄</th><th>내용</th><th>판정</th><th>까닭</th></tr></thead><tbody></tbody></table></div>
+  <p class="small">코드에서만 보이는 것(채널을 실제로 만드는가 · 서버가 그 ID 를 싣는가)은 프로젝트 계약이 판정한다 — floor-report.mjs.</p>
+</div>
+<script>
+const CFG = /*__CONFIG__*/null;
+const esc = (x) => String(x ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let theme = 'light';
+function paint() {
+  const p = theme === 'dark' ? { ...CFG.palette, ...CFG.palette.dark } : CFG.palette;
+  const r = document.documentElement.style;
+  for (const [k, v] of [['canvas', p.canvas], ['panel', p.panel], ['ink', p.ink], ['mute', p.mute], ['line', p.line], ['accent', p.accent], ['on', p.onAccent || '#fff'], ['danger', p.danger]]) r.setProperty(`--${k}`, v);
+}
+const W = { on: '소리', off: '없음', short: '짧게', long: '길게', list: '목록만', banner: '알림창', full: '전체 화면' };
+function render() {
+  paint();
+  document.querySelector('#levels tbody').innerHTML = CFG.levels.map((l) => {
+    const hot = l.sound === 'on' || l.screen === 'full';
+    return `<tr><td class="nw"><span class="chip ${hot ? 'hot' : ''}">${esc(l.id)}</span> ${esc(l.label)}</td><td>${esc(l.example || '')}</td><td class="nw">${W[l.sound]}</td><td class="nw">${W[l.vibrate]}</td><td class="nw">${W[l.screen]}</td></tr>`;
+  }).join('');
+  const hot = CFG.levels.filter((l) => l.sound === 'on').at(-1) || CFG.levels.at(-1);
+  const calm = CFG.levels.find((l) => l.screen === 'banner') || CFG.levels[0];
+  document.getElementById('lock').innerHTML = (CFG.channels || []).map((c) => {
+    const lv = c.kind === 'alarm' ? hot : calm;
+    const body = c.lockscreen === 'public' ? `<b>${esc(lv.label)} — ${esc(lv.example || '')}</b>` : '<span class="hidden">내용이 숨겨짐 — 폰을 열어야 안다</span>';
+    const tags = [c.importance.toUpperCase(), c.sound ? `소리 ${c.sound}` : '무음', c.vibration ? `진동 ${c.vibration.join('·')}` : '진동 없음', c.bypassDnd ? '방해금지 넘음' : '방해금지 따름'];
+    return `<div class="screen"><div class="clock">9:41</div><div class="note ${c.kind === 'alarm' ? 'alarm' : ''}"><div class="app">${esc(CFG.app)} · ${esc(c.name)}</div>${body}<div class="app">${c.kind === 'alarm' && CFG.dismiss ? `해제: ${esc(CFG.dismiss.primary)}` : '눌러서 열기'}</div></div><div class="small" style="color:#cbd5e1">${esc(c.id)}<br>${tags.map(esc).join(' · ')}</div></div>`;
+  }).join('') || '<p class="small">채널이 없다(웹만 · iOS 만).</p>';
+  document.getElementById('chnote').textContent = `서버가 싣는 channelId: ${(CFG.serverChannelIds || []).join(', ') || '없음'} · 무음을 넘는 길: 사이렌 ${CFG.companion?.siren ? '○' : '×'} 음성 ${CFG.companion?.voice ? '○' : '×'}${CFG.ios && !CFG.ios.criticalAlert ? ' · iOS: critical alert 없음 — 무음이면 못 듣는다고 출발 전에 알린다' : ''}${CFG.web ? ` · 웹: ${CFG.web.alarm === 'show' ? '표시만' : '소리(첫 누름 뒤)'}` : ''}`;
+  const R = { yes: '예', android: '안드로이드만', no: '아니오(사람이 확인)' }, D = { block: '막는다', once: '첫 출발 전 한 번', no: '—' };
+  document.querySelector('#prep tbody').innerHTML = (CFG.prep || []).map((p) => `<tr><td>${esc(p.label)}${p.platforms ? ` <span class="chip">${p.platforms.join('·')}만</span>` : ''}${p.test ? ' <span class="chip">시험</span>' : ''}${!p.userAction ? ' <span class="chip">관찰값</span>' : ''}</td><td>${R[p.readable]}${p.humanConfirmSaved ? ' · 확인 저장' : ''}</td><td class="mark">${p.onboarding ? '●' : ''}</td><td class="mark">${p.settings ? '●' : ''}</td><td>${D[p.departure]}</td></tr>`).join('');
+  document.querySelector('#floor tbody').innerHTML = CFG._floor.map((f) => `<tr><td>${f.n}</td><td>${esc(f.text)}</td><td class="${f.state} nw">${{ pass: '통과', fail: '실패', unknown: '모름' }[f.state]}</td><td>${esc(f.why)}</td></tr>`).join('');
+  const bar = document.getElementById('themes'); bar.innerHTML = '';
+  for (const [v, label] of [['light', '밝게'], ['dark', '어둡게']]) {
+    const b = document.createElement('button'); b.textContent = label; b.setAttribute('aria-pressed', String(theme === v));
+    b.onclick = () => { theme = v; render(); }; bar.appendChild(b);
+  }
+}
+document.getElementById('h').textContent = CFG.title;
+document.getElementById('lede').textContent = `${CFG.lede || ''} · 앱 방식: ${CFG.stack}`;
+render();
+</script>
+</body>
+</html>

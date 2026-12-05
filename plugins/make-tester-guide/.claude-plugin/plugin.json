@@ -1,0 +1,8 @@
+{
+  "name": "make-tester-guide",
+  "description": "내부 테스터용 참여·설치 안내서 PDF를 안드로이드·아이폰 두 벌로 만듭니다.",
+  "author": {
+    "name": "earthquakeham"
+  },
+  "license": "MIT"
+}

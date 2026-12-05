@@ -1,0 +1,8 @@
+{
+  "name": "design",
+  "description": "웹 화면의 디자인 방향을 정하고, 부품으로 굳히고, 지켜지는지 잽니다.",
+  "author": {
+    "name": "earthquakeham"
+  },
+  "license": "MIT"
+}
