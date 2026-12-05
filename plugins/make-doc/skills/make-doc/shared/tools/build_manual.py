@@ -3,12 +3,12 @@
 
 `/manual` 커맨드가 호출한다. 사람이 직접 실행할 일은 없다.
 
-    python3 ~/.agents/tools/build_manual.py <spec.json>
+    python3 ${CLAUDE_SKILL_DIR}/shared/tools/build_manual.py <spec.json>
 
 **산출은 PPTX 하나뿐이다.** 스크린샷은 슬라이드에 내장되므로 원본 이미지를 지워도
 문서는 온전하다 — 이 성질이 "사용한 사진의 흔적을 남기지 않는다"는 요구를 성립시킨다.
 
-## 템플릿 사정 (2026-08-09 실측 — `~/coding/assets/reference_manual.pptx`)
+## 템플릿 사정 (2026-08-09 실측 — `<작업 폴더>/assets/reference_manual.pptx`)
 
 레이아웃에 **플레이스홀더가 하나도 없다.** 전부 배경 그림·장식선·`Confidential`
 표식 같은 도형뿐이라, 텍스트는 빈 자리에 직접 얹어야 한다. 그래서 좌표를 상수로
@@ -47,7 +47,7 @@ PPT는 넘친 글이 다음 장으로 흘러가지 않으므로 **미리 재서*
     {
       "project": "MyCompany", "manual_version": "v1.2",
       "author": "MyCompany", "date": "2026-08-09",
-      "template": "<선택 — 기본 ~/coding/assets/reference_manual.pptx>",
+      "template": "<선택 — 기본 <작업 폴더>/assets/reference_manual.pptx>",
       "out_dir": "<abs>", "shots_dir": "<abs>",        # <shots_dir>/<lang>/<file>
       "components": [{"name": "웹", "repo": "Web_Example", "version": "v0.8.0"}],
       "revisions": [{"manual": "v1.2", "versions": {"웹": "v0.8.0"},

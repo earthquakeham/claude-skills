@@ -26,8 +26,21 @@
 import argparse, json, os, re, sys, tempfile, shutil
 from collections import Counter
 
-ROOT = os.environ.get('ANALYSIS_NOTE_ROOT') or os.path.expanduser(
-    '~/Library/Mobile Documents/iCloud~md~obsidian/Documents/3.Development')
+def _notes_root():
+    """세션 노트의 3.Development 폴더 — 환경 변수 → ~/.config/claude-skills/session-notes.json 의 root → 운영체제별 기본 자리."""
+    env = os.environ.get('SESSION_NOTES_ROOT') or os.environ.get('ANALYSIS_NOTE_ROOT')
+    if env:
+        return env
+    try:
+        return os.path.expanduser(json.load(open(os.path.expanduser('~/.config/claude-skills/session-notes.json')))['root'])
+    except (OSError, ValueError, KeyError):
+        pass
+    if sys.platform == 'darwin':  # 맥: iCloud 의 옵시디언 볼트
+        return os.path.expanduser('~/Library/Mobile Documents/iCloud~md~obsidian/Documents/3.Development')
+    return os.path.expanduser('~/Notes/3.Development')  # 맥이 아니면: 설정 파일로 정하기 전의 자리(없으면 «모름»)
+
+
+ROOT = _notes_root()
 AREAS = ('design', 'security', 'db', 'usability', 'process', 'docs', 'release', 'claude')
 STATUSES = ('candidate', 'confirmed', 'guarded', 'rejected', 'unsure', 'retired')
 REQUIRED = ('id', 'text', 'area', 'pattern', 'status')
@@ -303,7 +316,7 @@ def cmd_selftest(_):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--root', default=None, help='3.Development 폴더(기본: 옵시디언)')
+    ap.add_argument('--root', default=None, help='3.Development 폴더(기본: SESSION_NOTES_ROOT → 설정 파일 → 맥이면 iCloud 옵시디언)')
     sub = ap.add_subparsers(dest='cmd', required=True)
     for n in ('extract', 'stats', 'mark', 'recount', 'verify', 'selftest'):
         sub.add_parser(n)

@@ -31,7 +31,7 @@ v3.3까지는 패턴 매칭만 했고, 패턴에 안 걸린 파일은 검토 없
 절대 경로 확정 · git 저장소 판별. 작업 파일은 **대상 폴더 밖**에 만든다 — `WORK="${TMPDIR:-/tmp}/optimize-space-$(date +%s)"`.
 > ⚠️ **여기만 정본과 다르다(의도).** 정본(Claude Code)은 `${TMPDIR}` 를 금지하고 세션 스크래치패드를 쓴다 — 그쪽 하네스의 산출물 배치 게이트(`artifact_placement_gate.py`)가 `${TMPDIR}` 를 「자리가 정해지지 않은 문서」로 보고 **첫 명령부터 막기** 때문이다(2026-09-28 실측). Antigravity 에는 그 훅이 없으므로 `${TMPDIR}` 로 둔다. **규칙 차이가 아니라 환경 차이다.**
 
-**루트 보호 — 프로젝트 컨테이너 절대 제외 (게이트·MUST).** 대상이 워크스페이스 최상위(`~/coding`)·홈(`~`)이면 **`projects/` 전체를 분석·후보·삭제 대상에서 철저히 제외**하고, 루트 소유분(`design/`·`learning/`·`docs/`·`scripts/`·`assets/`·`config/`·루트 파일)만 조사한다.
+**루트 보호 — 프로젝트 컨테이너 절대 제외 (게이트·MUST).** 대상이 워크스페이스 최상위(`<작업 폴더>`)·홈(`~`)이면 **`projects/` 전체를 분석·후보·삭제 대상에서 철저히 제외**하고, 루트 소유분(`design/`·`learning/`·`docs/`·`scripts/`·`assets/`·`config/`·루트 파일)만 조사한다.
 
 | 무엇을 | 어떻게 |
 | :--- | :--- |
@@ -149,7 +149,7 @@ dry-run 표 + **대사 결과(총 N / 후보 A / 보존 B / 미분류 0)** 를 �
 
 ### 5) 실행
 ① git 추적 → `git rm`/`git mv` ② 그 외 → **휴지통 이동 우선**(영구 삭제 금지) ③ 🔵 구조 교정 → 생성·이동·개명 후 **참조 갱신까지 완료·재grep 확인** ④ ⑥ 불일치 → `git rm -r --cached` + 규칙 ⑤ `.gitignore` 갱신.
-- **휴지통 검증**: `osascript` 반환값(`document file … of item .Trash of …`)을 버리지 않는다(`>/dev/null` 금지) — **이것이 유일한 실증**이다. ⚠ `ls ~/.Trash` 로 확인하지 않는다 — macOS 보안(TCC)이 막아 항목이 있어도 0건/`Operation not permitted` 를 돌려주므로 **「복구 불가로 지웠다」는 거짓 보고**로 이어진다(실측).
+- **휴지통 검증**(운영체제별 — 이동 명령은 command.md: macOS osascript · Linux gio trash · Windows 휴지통 API): macOS 는 `osascript` 반환값(`document file … of item .Trash of …`)을 버리지 않는다(`>/dev/null` 금지) — **이것이 유일한 실증**이다. ⚠ `ls ~/.Trash` 로 확인하지 않는다 — macOS 보안(TCC)이 막아 항목이 있어도 0건/`Operation not permitted` 를 돌려주므로 **「복구 불가로 지웠다」는 거짓 보고**로 이어진다(실측).
 
 ### 6) 검증·수렴
 빌드/참조 확인(구조 이동이 있었으면 **빌드 시도 필수**) · **재생성 함정 점검**(생성 스크립트가 다시 만드는지 — 그러면 잔존 사유 `R`) · **수렴 루프: 신규 후보 0까지 최대 3회**, 미수렴 시 멈추고 보고.

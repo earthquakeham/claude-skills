@@ -2,7 +2,7 @@
 # mac_care_fix.sh — /optimize-mac 의 교정기. 맥을 **바꾸는** 일은 전부 이 파일에서만 한다(스캐너는 읽기 전용).
 #
 # 원칙(설계서 docs/claude/specs/2026-10-17-mac-care-v2-design.md §2)
-#   P1 금지구역 — 홈 밖·~/coding/**·~/Documents/[1.개인]/**·경로에 「조사관련」이 든 폴더는 어떤 등급에서도 건드리지 않는다 → 종료코드 65
+#   P1 금지구역 — 홈 밖·<작업 폴더>/**·~/Documents/[1.개인]/**·경로에 「조사관련」이 든 폴더는 어떤 등급에서도 건드리지 않는다 → 종료코드 65
 #   P2 A 등급 — grade_a_targets() 에 고정된 ID 만. 목록 밖 ID 로 A 를 부르면 거부 → 종료코드 66
 #   P3 삭제 대신 보관 — mv 로 ~/.mac-care/trash/<차수>/<원경로> 에 둔다. 삭제 명령은 purge() 안에만 있다
 #   P4 도구 버전 불변 — apply 전후 fingerprint() 가 다르면                        → 종료코드 67

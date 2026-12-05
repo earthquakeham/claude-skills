@@ -4,9 +4,9 @@
 사용:  mac_care_drill.py <분류>... [--top N]
   분류: photos(사진) developer(개발자) system(시스템 데이터) documents(문서) apps(응용 프로그램) music(음악 생성)
 출력(탭):  CAT  ITEM  KB  GRADE  PATH  NOTE
-  GRADE: A 자동 · B 승인(mac_care_fix.sh 의 B 항목ID 를 NOTE 앞에 [id] 로 적는다) · C 안내 · R 보고만 · X 금지(~/Documents/[1.개인]·조사관련·~/coding)
+  GRADE: A 자동 · B 승인(mac_care_fix.sh 의 B 항목ID 를 NOTE 앞에 [id] 로 적는다) · C 안내 · R 보고만 · X 금지(~/Documents/[1.개인]·조사관련·<작업 폴더>)
 마지막 줄들: SUMMARY  <CAT>  improvable_kb=<A+B+C>  blocked_kb=<R+X>  total_kb=<합>
-원칙: 아무것도 바꾸지 않는다. 조사 관련 폴더·~/coding 은 크기만 재고 X 로 둔다(2026-10-17 사용자 지시).
+원칙: 아무것도 바꾸지 않는다. 조사 관련 폴더·<작업 폴더> 은 크기만 재고 X 로 둔다(2026-10-17 사용자 지시).
 """
 import os, sys, subprocess, re, glob, time, plistlib, unicodedata
 def nfc(t): return unicodedata.normalize("NFC", t or "")  # macOS 파일 이름은 NFD — 비교 전에 맞춘다(2026-10-18)

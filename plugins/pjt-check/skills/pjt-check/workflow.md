@@ -7,9 +7,9 @@ description: 산출물↔실물 추적성 점검·보완. MANUAL.xlsx 스키마 
 ---
 ## [Context & Connectivity]
 - **Applies to**: Antigravity
-- **Parent Rule**: [governance_principles.md](file://~/coding/docs/antigravity/manual/governance_principles.md)
+- **Parent Rule**: [governance_principles.md](file://<작업 폴더>/docs/antigravity/manual/governance_principles.md)
 - **정본**: `${CLAUDE_SKILL_DIR}/SKILL.md` (본 문서는 사본·요약)
-- **설계서**: `~/dotfiles/docs/claude/specs/2026-08-03-pjt-check-design.md`
+- **설계서**: `<설정 저장소>/docs/claude/specs/2026-08-03-pjt-check-design.md`
 - **Status**: L4 워크플로 — 추적성 게이트 (v1.0 — 신설)
 ---
 

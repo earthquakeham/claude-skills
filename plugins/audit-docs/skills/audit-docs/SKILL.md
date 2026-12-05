@@ -6,6 +6,8 @@ allowed-tools: Bash, Read, Edit, Grep
 
 > 이 스킬의 폴더는 `${CLAUDE_SKILL_DIR}` 다. 함께 든 다른 문서·스크립트에 적힌 `${CLAUDE_SKILL_DIR}` 는 이 경로로 바꿔 읽고 실행한다(그 파일들에서는 자동으로 바뀌지 않는다).
 
+> 글에 적힌 `<작업 폴더>` 는 사용자가 프로젝트들을 모아 둔 폴더다(모르면 한 번 묻는다). `<설정 저장소>` 는 사용자가 설정을 백업해 두는 저장소, `<공용 규칙 폴더>`·`<공용 도구 폴더>` 는 여러 스킬이 함께 쓰는 규칙·도구 폴더다(없으면 그 단계를 건너뛰고 알린다).
+
 # /audit-docs — 의미 감사 + 표적 교정 (3층 체계의 ③층)
 
 ## 의도
@@ -30,7 +32,7 @@ allowed-tools: Bash, Read, Edit, Grep
 ### Step 0 — 스캐너 실행·표적 확정 (구조 점검 위임)
 ```bash
 python3 ${CLAUDE_SKILL_DIR}/shared/tools/governance_scan.py
-sed -n '1,60p' ~/coding/docs/claude/governance_scan_report.md
+sed -n '1,60p' <작업 폴더>/docs/claude/governance_scan_report.md
 
 # 선언–실행 간극 — 「부른다」고 적어 놓고 실행 절차에는 없는 도구 (항목 12)
 python3 ${CLAUDE_SKILL_DIR}/shared/tools/skill_exec_gap.py
@@ -204,7 +206,7 @@ grep -lE '"prebuild"|pre-commit|\.github/workflows|CI ?에 연결|CI 양쪽' *.m
    `MANUAL.xlsx` 가 걸린 커밋에서 자동으로 돌게 하고, 위반을 주입해 커밋이 막히는 것을 실증했다).
 
 ### Step 3 — 보고
-- `~/coding/docs/claude/audit_docs_report.md`에 **최신을 맨 위로 추가**, 위반별 심각도(차단/긴급/보통/낮음)·자동 수정 가능 여부 표기.
+- `<작업 폴더>/docs/claude/audit_docs_report.md`에 **최신을 맨 위로 추가**, 위반별 심각도(차단/긴급/보통/낮음)·자동 수정 가능 여부 표기.
 - **누적 정책: 최근 3회만 유지**(초과분은 오래된 것부터 잘라냄 — 전체 이력은 git 보존). 보고 1회 = `# /audit-docs 실행 보고 — <날짜>` 헤더~다음 헤더 직전.
 
 ### Step 4 — 수정 (승인 후)
@@ -224,15 +226,15 @@ rm -f ~/.claude/hooks/state/pending_audit_<현재 세션 ID>.jsonl
 ### Step 6 — GitHub 반영 (교정이 없어도 실행)
 보고서(`audit_docs_report.md`)와 교정한 파일을 dotfiles 저장소에 커밋하고 GitHub 에 올린다. 교정 없이 보고만 했어도 보고서가 바뀌었으므로 실행한다.
 ```bash
-python3 ~/dotfiles/dot.py sync; echo "sync=$?"
+[ -f <설정 저장소>/dot.py ] && { python3 <설정 저장소>/dot.py sync; echo "sync=$?"; } || echo "sync=해당 없음(설정 저장소 도구 없음)"
 ```
 | 종료코드 | 뜻 | 할 일 |
 | :---: | :--- | :--- |
-| 0 | 반영 끝 | 보고에 커밋 제목(`git -C ~/dotfiles log -1 --format=%s`)을 적는다 |
-| 1 | 저장소에 안 들어간 거버넌스 파일이 있다(나머지는 올렸다) | 출력된 경로를 `dot.py adopt <경로> <종류>` 로 들이거나, 들이지 않을 이유를 사용자에게 알린다 |
+| 0 | 반영 끝 | 보고에 커밋 제목(`git -C <설정 저장소> log -1 --format=%s`)을 적는다 |
+| 1 | 저장소에 안 들어간 거버넌스 파일이 있다(나머지는 올렸다) | 도구가 있으면 출력된 경로를 `dot.py adopt <경로> <종류>` 로 들이거나, 들이지 않을 이유를 사용자에게 알린다 |
 | 3 | 모름 — 원격에 못 올렸다(네트워크 등) | 보고에 **「GitHub 반영: 모름」**으로 적는다. 「완료」로 적지 않는다. 10분 예약 작업이 다시 올린다 |
 
-⚠️ 범위는 `~/dotfiles` 로 이어진 파일뿐이다. 프로젝트 저장소 안의 거버넌스 파일(`<프로젝트>/.agents/` 등)은 그 프로젝트의 커밋 절차를 따른다.
+⚠️ 범위는 `<설정 저장소>` 로 이어진 파일뿐이다. 프로젝트 저장소 안의 거버넌스 파일(`<프로젝트>/.agents/` 등)은 그 프로젝트의 커밋 절차를 따른다.
 〔감시자: Stop 훅 `dotfiles_sync.py` 가 세션이 끝날 때 한 번 더 올리고, 예약 작업 `com.earthquakeham.dotfiles-sync` 가 10분마다 올린다〕
 
 ## 자동 수정

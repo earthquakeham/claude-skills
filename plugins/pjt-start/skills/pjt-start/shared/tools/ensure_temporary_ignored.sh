@@ -5,7 +5,7 @@
 #          make-video 등). 점검 스킬(optimize-space · pjt-end)은 --check 로 부른다.
 #
 # 왜 있나 — 규칙(「temporary/ 는 .gitignore 등재 필수」 · R_Project_Structure H2.3.4)은 있었는데
-#   만드는 쪽이 확인하지 않아 빠졌다. 2026-10-29 실측: ~/coding/temporary/ 에 작업 임시물 133개
+#   만드는 쪽이 확인하지 않아 빠졌다. 2026-10-29 실측: <작업 폴더>/temporary/ 에 작업 임시물 133개
 #   (141MB)가 쌓였고 VS Code 가 전부 「커밋할 변경」으로 셌다. 임시 인증 토큰이 섞이는 자리라
 #   (2026-08-23 실측 · /gitignore) 빠지면 커밋에 딸려 들어간다.
 #
@@ -41,7 +41,7 @@ fi
 
 if [ "$CHECK" = 1 ]; then
   echo "✗ temporary/ 가 git 무시 목록에 없다: $ROOT/.gitignore"
-  echo "  고치기: bash ~/.agents/tools/ensure_temporary_ignored.sh \"$ROOT\""
+  echo "  고치기: bash ${CLAUDE_SKILL_DIR}/shared/tools/ensure_temporary_ignored.sh \"$ROOT\""
   exit 1
 fi
 

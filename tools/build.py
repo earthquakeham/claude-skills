@@ -15,6 +15,7 @@ PDF 는 HTML 을 맥의 Chrome 으로 인쇄해 만든다(추가 설치 없음).
 from __future__ import annotations
 
 import html
+import hashlib
 import json
 import os
 import subprocess
@@ -69,6 +70,9 @@ section { break-inside: avoid; }
 section.flow { break-inside: auto; }
 h2 { break-after: avoid; }
 """
+
+
+ALL = False  # --all: 안내서를 전부 다시 굽는다
 
 
 def esc(s: str) -> str:
@@ -170,7 +174,7 @@ def readme(rows: list[tuple[dict, dict, str]]) -> str:
 
 def build() -> int:
     catalog = json.load(open(os.path.join(ROOT, "catalog.json"), encoding="utf8"))
-    rows, plugins, bad = [], [], 0
+    rows, plugins, bad, made = [], [], 0, []
     if not os.path.exists(CHROME):
         print("모름: Chrome 이 없어 PDF 를 만들 수 없다")
         return 3
@@ -187,7 +191,14 @@ def build() -> int:
             bad += 1
             continue
         rel = f"plugins/{n}/docs/{g['updated']}-{n}-안내_Kor.pdf"
-        pdf(page(g, c), os.path.join(ROOT, rel))
+        doc = page(g, c)
+        sig = os.path.join(ROOT, "plugins", n, "docs", ".page.sha256")
+        h = hashlib.sha256(doc.encode()).hexdigest()
+        # 안내서 내용(글·상태)이 지난번과 같고 PDF 가 있으면 다시 굽지 않는다 — --all 이면 전부
+        if ALL or not os.path.exists(os.path.join(ROOT, rel)) or not os.path.exists(sig) or open(sig).read() != h:
+            pdf(doc, os.path.join(ROOT, rel))
+            open(sig, "w").write(h)
+            made.append(n)
         rows.append((g, c, rel))
         plugins.append({"name": n, "source": f"./plugins/{n}", "description": g["one_liner"], "category": c["category"]})
     os.makedirs(os.path.join(ROOT, ".claude-plugin"), exist_ok=True)
@@ -195,7 +206,7 @@ def build() -> int:
                "description": "필요해서 만든 Claude Code 스킬 모음 — 써 보고 의견을 주세요", "plugins": plugins},
               open(os.path.join(ROOT, ".claude-plugin", "marketplace.json"), "w", encoding="utf8"), ensure_ascii=False, indent=2)
     open(os.path.join(ROOT, "README.md"), "w", encoding="utf8").write(readme(rows))
-    print(f"PDF {len(rows)}개 · README · marketplace.json" + (f" · 빠짐 {bad}" if bad else ""))
+    print(f"PDF 새로 {len(made)}개({', '.join(made) or '없음'}) · 그대로 {len(rows) - len(made)}개 · README · marketplace.json" + (f" · 빠짐 {bad}" if bad else ""))
     return 1 if bad else 0
 
 
@@ -212,4 +223,5 @@ def selftest() -> int:
 
 
 if __name__ == "__main__":
+    ALL = "--all" in sys.argv
     sys.exit(selftest() if sys.argv[1:] == ["--selftest"] else build())

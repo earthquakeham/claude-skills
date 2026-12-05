@@ -788,6 +788,10 @@ def write_report(now: str) -> None:
 
 
 def main() -> int:
+    # portable: guarded — 이 도구는 공용 규칙 폴더(~/.agents/governance)가 있는 환경을 검사한다. 없으면 «모름»으로 멈춘다
+    if not os.path.isdir(os.path.join(HOME, ".agents/governance")):
+        print("[governance_scan] 모름 — 공용 규칙 폴더(~/.agents/governance)가 없는 환경이라 검사하지 않는다")
+        return 3
     wl = load_watchlist()
     inv = build_inventory(wl)
     changed = diff_inventory(wl, inv)      # C

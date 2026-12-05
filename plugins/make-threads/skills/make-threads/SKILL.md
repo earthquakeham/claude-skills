@@ -9,9 +9,10 @@ description: Use when 쓰레드(Threads)에 올릴 글을 사용자와 주고받
 
 ## 0. 브랜드 말투 불러오기
 
-- 기본 브랜드는 **Earthquakeham**(쓰레드를 쓰는 유일한 브랜드 — 사용자 2026-11-12). 설계서:
-  `~/<내 드라이브>/Contents/production/Earthquakeham/manifests/brief.json`
-  의 `threads`(누구에게 · 약속 · 목표 · 말투)와 `voice`(어미 · 금지)를 읽는다. 2026-12-05 기준 요지:
+- 기본 브랜드와 설계서 자리는 설정 `~/.config/claude-skills/make-threads.json` 의 `brand`·`brief`(brief.json 경로)다.
+  설계서의 `threads`(누구에게 · 약속 · 목표 · 말투)와 `voice`(어미 · 금지)를 읽는다.
+  설정이 없으면 처음에 브랜드 이름과 말투(누구에게 · 어미 · 금지할 것)를 한 번 묻고, 그 답을 그 파일에 적어 다음부터 쓴다.
+- 만든 사람의 기본 브랜드는 **Earthquakeham**(2026-11-12). 2026-12-05 기준 요지:
   - 말투: 친한 친구에게 말하듯 반말(~했어·~해), 정중하게, 욕·비속어 없이. 본인 1인칭.
   - 금지: 수익·성과 과장 · 막연한 참여 부탁(«댓글로 알려줘»·«피드백 줘» 류) · 타인 브랜드 이름·자료 · 숫자 주장.
   - 허용(2026-12-05 사용자 선택카드): 마지막 글에 **글 내용에 대한 구체적인 고르는 질문 하나**(«너라면 A야, B야?»).
@@ -61,7 +62,7 @@ python3 ${CLAUDE_SKILL_DIR}/shared/tools/check_ai_tells.py <thread.md>
 
 ## 5. 올리기 카드 — «올려» 승인
 
-먼저 완성 글을 클립보드에 넣는다(`pbcopy < thread.md` — 타래 구분 줄은 빼고). 그다음 카드 하나를 AskUserQuestion 으로 보인다:
+먼저 완성 글을 클립보드에 넣는다(타래 구분 줄은 빼고 · 운영체제별: macOS `pbcopy` · Linux `xclip -selection clipboard` 또는 `wl-copy` · Windows `clip`). 그다음 카드 하나를 AskUserQuestion 으로 보인다:
 ```
 브랜드 / 계정: Earthquakeham / @earthquakeham (쓰레드)
 본문: (전문 · 타래면 번호를 붙여)

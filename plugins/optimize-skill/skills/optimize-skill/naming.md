@@ -1,6 +1,6 @@
 # 스킬 이름 규칙
 
-직접 만든 스킬(`~/dotfiles/skills`)에만 적용한다. 외부·플러그인·동기화 스킬의 이름은 원본이 정하므로 바꾸지 않는다.
+직접 만든 스킬(`<설정 저장소>/skills`)에만 적용한다. 외부·플러그인·동기화 스킬의 이름은 원본이 정하므로 바꾸지 않는다.
 2026-12-05 직접 만든 스킬 43개를 분석해 세웠다. 이름 대부분이 이미 «앞말로 묶는다»를 따르고 있어 그것을 규칙으로 굳혔다.
 
 ## 규칙
@@ -37,8 +37,8 @@
 
 단순 문자열 치환을 하지 않는다. 이름이 낱말로 다른 뜻에도 쓰이기 때문이다(예: `gitignore` 는 대부분 `.gitignore` 파일 이름이다). **스킬로 부르는 자리만** 바꾼다.
 
-1. 폴더: `git mv ~/dotfiles/skills/<분류>/<옛> ~/dotfiles/skills/<분류>/<새>` → SKILL.md 의 `name:`·제목 → `python3 ~/dotfiles/dot.py link && python3 ~/dotfiles/dot.py map`.
-2. 부르는 자리 찾기: `/<옛>`, `skills/<분류>/<옛>`, `commands/<옛>.md`, `workflows/<옛>.md`, `` `<옛>` ``, settings.json `skillOverrides` 키. 찾을 곳은 `~/dotfiles`(훅·도구·규칙·다른 스킬), `~/coding/docs`, 각 프로젝트의 `CLAUDE.md`·`AGENTS.md`·`docs/`.
+1. 폴더: `git mv <설정 저장소>/skills/<분류>/<옛> <설정 저장소>/skills/<분류>/<새>` → SKILL.md 의 `name:`·제목 → (설정 저장소 도구가 있으면) `python3 <설정 저장소>/dot.py link && python3 <설정 저장소>/dot.py map`.
+2. 부르는 자리 찾기: `/<옛>`, `skills/<분류>/<옛>`, `commands/<옛>.md`, `workflows/<옛>.md`, `` `<옛>` ``, settings.json `skillOverrides` 키. 찾을 곳은 `<설정 저장소>`(훅·도구·규칙·다른 스킬), `<작업 폴더>/docs`, 각 프로젝트의 `CLAUDE.md`·`AGENTS.md`·`docs/`.
 3. 찾은 자리를 하나씩 보고 스킬을 가리키는 것만 바꾼다. 세션 노트·커밋 기록 같은 지난 기록은 바꾸지 않는다(당시 사실이다).
-4. **옛 이름 안내 30일**: `~/dotfiles/skills/<분류>/<옛>/command.md` 에 «새 이름은 /<새> — 그것을 실행하라»만 적은 짧은 명령을 두고, `decisions.md` 에 지울 날짜를 적는다. 그날이 지나면 `/optimize-skill` 모드 1이 지울 후보로 올린다.
-5. 확인: `grep` 로 옛 이름이 스킬 자리에 남지 않았는가 · `dot.py check` 0 · `inventory.py` · 프로젝트의 CLAUDE.md 를 연 세션에서 새 이름이 불리는가.
+4. **옛 이름 안내 30일**: `<설정 저장소>/skills/<분류>/<옛>/command.md` 에 «새 이름은 /<새> — 그것을 실행하라»만 적은 짧은 명령을 두고, `decisions.md` 에 지울 날짜를 적는다. 그날이 지나면 `/optimize-skill` 모드 1이 지울 후보로 올린다.
+5. 확인: `grep` 로 옛 이름이 스킬 자리에 남지 않았는가 · `dot.py check` 0(있으면) · `inventory.py` · 프로젝트의 CLAUDE.md 를 연 세션에서 새 이름이 불리는가.

@@ -17,7 +17,7 @@ INSTALL = re.compile(r"(?:^|[;&|]\s*)(?:npx\s+(?:-y\s+)?)?(?:skills(?:@\S+)?\s+a
 HEREDOC = re.compile(r"<<-?\s*['\"]?(\w+)['\"]?.*?^\s*\1\s*$", re.S | re.M)
 HINT = ("새 스킬·플러그인을 설치했다. /optimize-skill 모드 1로 점검하라 — "
         "`python3 ~/.claude/skills/optimize-skill/tools/inventory.py` 로 같은 이름 이중 켜짐(P2)·등록 어긋남(P5)을 보고, "
-        "외부 스킬이면 ~/dotfiles/settings/external-skills.json 등록과 decisions.md 한 줄을 남긴다.")
+        "외부 스킬이면 <설정 저장소>/settings/external-skills.json 등록과 decisions.md 한 줄을 남긴다.")
 
 
 def hint_for(data: dict) -> str | None:

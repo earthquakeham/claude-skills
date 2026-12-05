@@ -129,7 +129,7 @@ fi
 
 # 중복 — 양과 위치만 보고한다. 어느 쪽을 남길지는 폴더 사정을 봐야 하므로 판단은 사용자에게 둔다.
 PRUNE_DUP=( \( -path "$HOME_DIR/Library" -o -path "$HOME_DIR/.Trash" -o -path "$HOME_DIR/.mac-care" -o -name node_modules -o -name .git -o -name '*.photoslibrary' -o -name '*.musiclibrary' \) -prune -o )
-top_dirs() {  # 경로 목록 → 홈 아래 3단계 폴더(예: ~/coding/projects/X)로 묶어 많은 순 3개
+top_dirs() {  # 경로 목록 → 홈 아래 3단계 폴더(예: <작업 폴더>/projects/X)로 묶어 많은 순 3개
   sed "s|^$HOME_DIR|~|" | awk -F/ 'NF{ if (NF>5) print $1"/"$2"/"$3"/"$4; else { sub("/[^/]*$",""); print } }' \
     | sort | uniq -c | sort -rn | head -3 | awk '{c=$1; sub(/^ *[0-9]+ /,""); printf "%s(%d) ", $0, c}'; }
 if [ $QUICK -eq 1 ]; then
@@ -604,7 +604,7 @@ else emit PASS speed startup_count "로그인 때 자동으로 뜨는 것(개수
 fi
 
 # Spotlight 제외 목록은 관리자 권한이 있어야 읽힌다 — 모름으로 둔다
-emit UNKNOWN speed spotlight_excl "Spotlight 색인 제외 목록(코드 폴더 제외 여부)" "관리자 권한 필요 — 자동 판독 안 함" "시스템 설정 > Spotlight > 검색 개인 정보 보호에 ~/coding 추가(node_modules 색인이 디스크·CPU 를 먹는다)"
+emit UNKNOWN speed spotlight_excl "Spotlight 색인 제외 목록(코드 폴더 제외 여부)" "관리자 권한 필요 — 자동 판독 안 함" "시스템 설정 > Spotlight > 검색 개인 정보 보호에 <작업 폴더> 추가(node_modules 색인이 디스크·CPU 를 먹는다)"
 
 bt=$(sysctl -n kern.boottime 2>/dev/null | sed -n 's/^{ sec = \([0-9]*\),.*/\1/p')
 if [ -z "$bt" ]; then emit UNKNOWN speed uptime_days "마지막 재시동 뒤 지난 날" "판독 실패" ""

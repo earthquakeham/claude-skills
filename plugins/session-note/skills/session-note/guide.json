@@ -44,13 +44,12 @@
   }
  ],
  "needs": [
-  "Obsidian 볼트(iCloud 안의 3.Development/1.History 폴더)",
+  "노트 폴더(옵시디언 볼트 같은 마크다운 폴더). 맥은 iCloud 옵시디언이 기본이고, 다른 자리는 처음에 묻고 ~/.config/claude-skills/session-notes.json 에 적습니다",
   "Python 3",
   "jq(과거 세션 고를 때)",
   "macOS"
  ],
  "limits": [
-  "저장 위치가 내 iCloud 옵시디언 볼트로 고정돼 있습니다. 다른 볼트나 Windows 에서는 경로를 고쳐야 합니다.",
   "커밋할 파일을 ‘이 세션 것’으로 고르는 일은 아직 Claude 의 판단에 맡깁니다(기계 검사 없음).",
   "커밋 메시지 형식이 내 개인 규칙 문서를 따르게 돼 있습니다."
  ],

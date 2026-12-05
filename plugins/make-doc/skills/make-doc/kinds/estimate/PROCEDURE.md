@@ -111,10 +111,10 @@ ls *CLAUDE.md README.md docs/pjt-start/MANUAL.xlsx 2>/dev/null  # 명세 유무 
 ls docs/reference/app-estimate.json 2>/dev/null           # 이전 스펙 → 단가·구조 재사용
 # 기존 견적·산정표 — 한글 파일명은 맥에서 NFD 로 저장돼 `find -iname '*산정*'` 이 0건을 낸다. 정규화해서 찾는다:
 python3 -I -c "import os,unicodedata as u;[print(os.path.join(r,f)) for r,_,fs in os.walk('.') if r.count(os.sep)<2 for f in fs if any(k in u.normalize('NFC',f).lower() for k in ('견적','산정','estimate','quote'))]"
-ls ~/coding/projects/*/docs/reference/app-estimate.json 2>/dev/null   # 다른 프로젝트 단가·실적
+ls <작업 폴더>/projects/*/docs/reference/app-estimate.json 2>/dev/null   # 다른 프로젝트 단가·실적
 # 실적 보정 계수 제안 — actuals.hours 가 있는 스펙만 모은다(없으면 1.0)
 python3 -I -c "import json,glob;E=A=0
-for p in glob.glob('$HOME/coding/projects/*/docs/reference/app-estimate.json'):
+for p in glob.glob('<작업 폴더>/projects/*/docs/reference/app-estimate.json'):
     d=json.load(open(p));a=(d.get('actuals') or {}).get('hours')
     if a: e=sum(w['hours'] for w in d['wbs'] if w.get('in_scope',True));E+=e;A+=a;print(p,e,a)
 print('hours_calibration =',round(A/E,2) if E else 1.0)"

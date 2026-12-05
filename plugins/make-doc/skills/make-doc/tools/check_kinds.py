@@ -37,9 +37,9 @@ def main(a):
             got = 1 if OLD.search(t) else 0; assert got == want, (t, got, want)
         print(f"자체 시험 {len(cases)}건 통과"); return 0
     bad = [f"절차·도구 없음: {x}" for x in NEED if not os.path.exists(os.path.join(DOC, x))]
-    root = os.path.expanduser("~/dotfiles")
-    if not os.path.isdir(root): print("[모름] ~/dotfiles 없음 — 옛 경로 검사 못 함"); return 3
-    bad += scan(root)
+    root = os.path.expanduser("<설정 저장소>")  # 설정 저장소가 있으면 옛 경로도 본다
+    if os.path.isdir(root): bad += scan(root)
+    else: print("옛 경로 검사: 해당 없음(설정 저장소 없음)")
     for x in bad: print("[위반]", x)
     if not bad: print("통과 — 종류별 절차 온전, 옛 경로 없음")
     return 1 if bad else 0

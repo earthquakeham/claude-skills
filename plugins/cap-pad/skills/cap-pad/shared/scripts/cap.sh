@@ -35,7 +35,7 @@ fi
 
 # ── 떨굴 자리 ───────────────────────────────────────────────────────────
 # ⚠️ git root 만 믿으면 안 된다 — 다른 저장소로 cd 한 채 부르면 그쪽에 떨어진다
-#    (2026-08-23 실측: dotfiles 로 옮겨 부르자 ~/dotfiles/temporary/shots 에 쌓였다).
+#    (2026-08-23 실측: dotfiles 로 옮겨 부르자 <설정 저장소>/temporary/shots 에 쌓였다).
 #    Claude Code 가 넘겨주는 CLAUDE_PROJECT_DIR 이 있으면 그것이 정답이다.
 if [ -n "${CLAUDE_PROJECT_DIR:-}" ] && [ -d "$CLAUDE_PROJECT_DIR" ]; then
   ROOT="$CLAUDE_PROJECT_DIR"

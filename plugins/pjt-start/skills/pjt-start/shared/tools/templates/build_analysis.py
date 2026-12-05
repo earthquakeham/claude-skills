@@ -24,7 +24,8 @@ from openpyxl.utils import get_column_letter
 
 PATH  = "docs/pjt-start/MANUAL.xlsx"
 # generic gen 도구 위치(벤더링 환경마다 다를 수 있어 자동 탐색 + 폴백)
-_CANDS = [os.path.expanduser("~/.agents/tools/gen_analysis_xlsx.py")]
+_CANDS = [os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "gen_analysis_xlsx.py"),  # 함께 든 사본(스킬 안 shared/tools)
+          os.path.expanduser("${CLAUDE_SKILL_DIR}/shared/tools/gen_analysis_xlsx.py")]
 GEN = next((p for p in _CANDS if os.path.exists(p)), _CANDS[0])
 # ⚠️ 플래그(`--verify`)는 단계가 아니다 — 2026-09-07 실측: `--verify` 가 단계명으로 읽혀
 #    서식 저장·안내 재작성까지 돌았다. 「읽기 전용」이라 적힌 명령이 엑셀을 고쳤다.

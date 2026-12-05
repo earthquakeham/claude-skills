@@ -183,7 +183,7 @@ CI 잡은 **1분 미만도 1분으로 청구**된다. 30초짜리 6개는 6분�
 표는 사람이 적는 것이라 워크플로를 고치면 **조용히 낡는다.** 그래서 기계가 본다.
 
 ```bash
-python3 ~/.agents/tools/automation_scan.py [--strict] <프로젝트 경로>
+python3 ${CLAUDE_SKILL_DIR}/shared/tools/automation_scan.py [--strict] <프로젝트 경로>
 ```
 
 - **양방향 대조** — 표에 있는데 실물이 없으면 `[유령]`, 실물이 있는데 표에 없으면 `[미등재]`.

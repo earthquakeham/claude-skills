@@ -13,11 +13,11 @@ allowed-tools: Bash, Read, Write, AskUserQuestion, Skill
 **한 세션 = 노트 1개(누적).** 같은 세션을 며칠 뒤 다시 정리하면 새 파일을 만들지 않고, 기존 노트에 **새로 늘어난 질문만 이어붙이고(append)** `updated`만 최신 날짜로 갱신한다. 세션 식별 열쇠는 **세션 ID**다(날짜·주제가 아니다).
 
 ## 고정 경로 (SSoT)
-- 저장 폴더: `~/Library/Mobile Documents/iCloud~md~obsidian/Documents/3.Development/1.History/`
+- 저장 폴더: `python3 ${CLAUDE_SKILL_DIR}/shared/tools/note_index.py where` 가 알려 주는 폴더(맥 기본: iCloud 옵시디언 볼트의 `3.Development/1.History/`). 종료 3(없음)이면 사용자에게 노트 폴더를 한 번 묻고 `~/.config/claude-skills/session-notes.json` 에 `{"root": "<3.Development 폴더>"}` 로 적는다
   (iCloud 경로 — 셸에서 반드시 따옴표로 감싼다. 폴더 없으면 `mkdir -p`로 생성.)
 - 세션 기록: `~/.claude/projects/<슬러그>/<세션ID>.jsonl`
   - 슬러그 = **작업 디렉터리 절대경로에서 영문·숫자 외 문자를 모두 `-`로 치환**: `pwd | sed 's/[^A-Za-z0-9]/-/g'`
-    (예: `.../iCloud~md~obsidian/Documents` → `-Users-earthquakeham-Library-Mobile-Documents-iCloud-md-obsidian-Documents`)
+    (예: `/Users/<이름>/notes` → `-Users-<이름>-notes`)
   - 세션ID = 그 폴더에서 가장 최근 수정된 jsonl의 basename(현재 세션이 곧 최신 파일).
 
 ## 파일명 규칙 (신규 생성 시에만)
@@ -53,7 +53,7 @@ allowed-tools: Bash, Read, Write, AskUserQuestion, Skill
 ### 2) 기존 노트 존재 확인 (세션 ID 기준)
 History 폴더에서 이 세션을 담은 노트를 공용 도구로 찾는다. `/session-summary` 가 이 세션의 노트를 다른 노트에 흡수했으면 그 **받는 노트**가 나온다(`sessions:` 목록까지 본다):
 ```bash
-HIST="~/Library/Mobile Documents/iCloud~md~obsidian/Documents/3.Development/1.History"
+HIST="$(python3 ${CLAUDE_SKILL_DIR}/shared/tools/note_index.py where)"
 NOTE=$(python3 ${CLAUDE_SKILL_DIR}/shared/tools/note_index.py session "$SID"); echo "찾기=$?"
 ```
 - **찾기=0 → 누적(append) 모드** (3-B) — `$NOTE` 에 이어 붙인다(받는 노트여도 같다).

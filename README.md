@@ -29,7 +29,7 @@ Claude Code 입력창에 한 줄씩 붙여 넣습니다.
 
 ```bash
 claude plugin marketplace add earthquakeham/claude-skills
-for s in add-service make-request make-video optimize-sns login-kit security-apply security-check seo-check setting-kit cap-all cap-mob cap-pad optimize-db optimize-mac optimize-space legal-kit pjt-check pjt-end simulation app-clone app-release git-commit git-push make-tester-guide course-correct; do claude plugin install "$s@earthquakeham-skills"; done
+for s in add-service make-request make-doc make-threads make-video optimize-sns design login-kit security-apply security-check seo-check setting-kit audit-docs optimize-skill cap-all cap-mob cap-pad optimize-db optimize-mac optimize-space legal-kit pjt-check pjt-end pjt-start simulation app-clone app-release git-commit git-push make-tester-guide course-correct session-analysis session-end session-link session-note session-summary; do claude plugin install "$s@earthquakeham-skills"; done
 ```
 
 지우기: `/plugin uninstall <스킬 이름>@earthquakeham-skills` · 목록 빼기: `/plugin marketplace remove earthquakeham-skills`
@@ -49,8 +49,8 @@ for s in add-service make-request make-video optimize-sns login-kit security-app
 
 | 스킬 | 하는 일 | 상태 | 안내서 |
 |---|---|---|---|
-| `/make-doc` 문서 만들기 | 회의록부터 견적서까지, 그림이 읽히는 문서를 만듭니다. | 참고용 | [PDF](plugins/make-doc/docs/261205-make-doc-안내_Kor.pdf) |
-| `/make-threads` 쓰레드 글 쓰기 | 대화로 쓰레드 글을 다듬고, 승인 뒤 예약합니다. | 참고용 | [PDF](plugins/make-threads/docs/261205-make-threads-안내_Kor.pdf) |
+| `/make-doc` 문서 만들기 | 회의록부터 견적서까지, 그림이 읽히는 문서를 만듭니다. | 설치해 씀 | [PDF](plugins/make-doc/docs/261205-make-doc-안내_Kor.pdf) |
+| `/make-threads` 쓰레드 글 쓰기 | 대화로 쓰레드 글을 다듬고, 승인 뒤 예약합니다. | 설치해 씀 | [PDF](plugins/make-threads/docs/261205-make-threads-안내_Kor.pdf) |
 | `/make-video` 영상·카드뉴스 만들기 | 객관식 질문으로 좁혀 가며 쇼츠와 카드뉴스를 굽고 검증합니다. | 설치해 씀 | [PDF](plugins/make-video/docs/261205-make-video-안내_Kor.pdf) |
 | `/optimize-sns` SNS 계정 세팅 | 점검표대로 SNS 계정과 Metricool 설정을 읽고 고칩니다. | 설치해 씀 | [PDF](plugins/optimize-sns/docs/261205-optimize-sns-안내_Kor.pdf) |
 
@@ -58,7 +58,7 @@ for s in add-service make-request make-video optimize-sns login-kit security-app
 
 | 스킬 | 하는 일 | 상태 | 안내서 |
 |---|---|---|---|
-| `/design` 웹 디자인 정리·점검 | 웹 화면의 디자인 방향을 정하고, 부품으로 굳히고, 지켜지는지 잽니다. | 참고용 | [PDF](plugins/design/docs/261205-design-안내_Kor.pdf) |
+| `/design` 웹 디자인 정리·점검 | 웹 화면의 디자인 방향을 정하고, 부품으로 굳히고, 지켜지는지 잽니다. | 설치해 씀 | [PDF](plugins/design/docs/261205-design-안내_Kor.pdf) |
 | `/login-kit` 로그인·가입 입구 설계 | 랜딩부터 로그인, 가입 완료, 푸시 알림까지 한 흐름으로 설계합니다. | 설치해 씀 | [PDF](plugins/login-kit/docs/261205-login-kit-안내_Kor.pdf) |
 | `/security-apply` 보안 설계 세우기 | 만들기 전에 지킬 데이터와 막을 위협을 정리합니다. | 설치해 씀 | [PDF](plugins/security-apply/docs/261205-security-apply-안내_Kor.pdf) |
 | `/security-check` 보안 점검 | 다 만든 웹·앱의 보안을 항목별로 점검합니다. | 설치해 씀 | [PDF](plugins/security-check/docs/261205-security-check-안내_Kor.pdf) |
@@ -69,8 +69,8 @@ for s in add-service make-request make-video optimize-sns login-kit security-app
 
 | 스킬 | 하는 일 | 상태 | 안내서 |
 |---|---|---|---|
-| `/audit-docs` 규칙 문서 감사 | 규칙·스킬 문서가 서로, 그리고 실물과 맞는지 감사합니다. | 참고용 | [PDF](plugins/audit-docs/docs/261205-audit-docs-안내_Kor.pdf) |
-| `/optimize-skill` 스킬 정리 | 흩어진 스킬을 점검하고, 외부 스킬을 들일지 판단합니다. | 참고용 | [PDF](plugins/optimize-skill/docs/261205-optimize-skill-안내_Kor.pdf) |
+| `/audit-docs` 규칙 문서 감사 | 규칙·스킬 문서가 서로, 그리고 실물과 맞는지 감사합니다. | 설치해 씀 | [PDF](plugins/audit-docs/docs/261205-audit-docs-안내_Kor.pdf) |
+| `/optimize-skill` 스킬 정리 | 흩어진 스킬을 점검하고, 외부 스킬을 들일지 판단하고, 내 스킬을 누구나 쓸 수 있게 다듬어 내보냅니다. | 설치해 씀 | [PDF](plugins/optimize-skill/docs/261205-optimize-skill-안내_Kor.pdf) |
 
 ## 기기·컴퓨터
 
@@ -90,7 +90,7 @@ for s in add-service make-request make-video optimize-sns login-kit security-app
 | `/legal-kit` 법 항목 챙기기 | 내 앱이 지켜야 할 법 항목을 뽑고, 반영하고, 테스트로 지킵니다. | 설치해 씀 | [PDF](plugins/legal-kit/docs/261205-legal-kit-안내_Kor.pdf) |
 | `/pjt-check` 문서와 실물 대조 | 설계 문서·DB·코드·테스트가 서로 어긋났는지 양방향으로 찾습니다. | 설치해 씀 | [PDF](plugins/pjt-check/docs/261205-pjt-check-안내_Kor.pdf) |
 | `/pjt-end` 프로젝트 종료 판정 | 프로젝트를 끝내도 되는지 증거로 판정합니다. | 설치해 씀 | [PDF](plugins/pjt-end/docs/261205-pjt-end-안내_Kor.pdf) |
-| `/pjt-start` 새 프로젝트 시작 | 코딩 전에 할 일·순서·산출물·완성 기준을 먼저 정합니다. | 참고용 | [PDF](plugins/pjt-start/docs/261205-pjt-start-안내_Kor.pdf) |
+| `/pjt-start` 새 프로젝트 시작 | 코딩 전에 할 일·순서·산출물·완성 기준을 먼저 정합니다. | 설치해 씀 | [PDF](plugins/pjt-start/docs/261205-pjt-start-안내_Kor.pdf) |
 | `/simulation` 실규모 사용 시뮬레이션 | 가상 조직을 실제 규모로 만들고, 처음부터 끝까지 직접 눌러 봅니다. | 설치해 씀 | [PDF](plugins/simulation/docs/261205-simulation-안내_Kor.pdf) |
 
 ## 출시·배포
@@ -108,11 +108,11 @@ for s in add-service make-request make-video optimize-sns login-kit security-app
 | 스킬 | 하는 일 | 상태 | 안내서 |
 |---|---|---|---|
 | `/course-correct` 어긋난 자리 되짚기 | Claude 와 방향이 어긋났을 때 왜 그렇게 됐는지 거꾸로 짚어 봅니다. | 설치해 씀 | [PDF](plugins/course-correct/docs/261205-course-correct-안내_Kor.pdf) |
-| `/session-analysis` 내 작업 성향 원장 | 쌓인 세션 노트에서 내가 되풀이한 요구를 근거 달린 원칙으로 모읍니다. | 참고용 | [PDF](plugins/session-analysis/docs/261205-session-analysis-안내_Kor.pdf) |
-| `/session-end` 세션 마무리 인계 | 세션을 기록하고 다음 세션에 붙여 넣을 인계 메모를 만듭니다. | 참고용 | [PDF](plugins/session-end/docs/261205-session-end-안내_Kor.pdf) |
-| `/session-link` 지난 세션 이어받기 | 이 프로젝트의 지난 세션을 목록으로 보고 골라서 이어받습니다. | 참고용 | [PDF](plugins/session-link/docs/261205-session-link-안내_Kor.pdf) |
-| `/session-note` 세션 기록 남기기 | 세션에서 묻고 정한 것을 질문·결론 쌍으로 옵시디언에 남깁니다. | 참고용 | [PDF](plugins/session-note/docs/261205-session-note-안내_Kor.pdf) |
-| `/session-summary` 세션 노트 합치기 | 흩어진 비슷한 세션 노트를 주제별로 한 노트에 모읍니다. | 참고용 | [PDF](plugins/session-summary/docs/261205-session-summary-안내_Kor.pdf) |
+| `/session-analysis` 내 작업 성향 원장 | 쌓인 세션 노트에서 내가 되풀이한 요구를 근거 달린 원칙으로 모읍니다. | 설치해 씀 | [PDF](plugins/session-analysis/docs/261205-session-analysis-안내_Kor.pdf) |
+| `/session-end` 세션 마무리 인계 | 세션을 기록하고 다음 세션에 붙여 넣을 인계 메모를 만듭니다. | 설치해 씀 | [PDF](plugins/session-end/docs/261205-session-end-안내_Kor.pdf) |
+| `/session-link` 지난 세션 이어받기 | 이 프로젝트의 지난 세션을 목록으로 보고 골라서 이어받습니다. | 설치해 씀 | [PDF](plugins/session-link/docs/261205-session-link-안내_Kor.pdf) |
+| `/session-note` 세션 기록 남기기 | 세션에서 묻고 정한 것을 질문·결론 쌍으로 옵시디언에 남깁니다. | 설치해 씀 | [PDF](plugins/session-note/docs/261205-session-note-안내_Kor.pdf) |
+| `/session-summary` 세션 노트 합치기 | 흩어진 비슷한 세션 노트를 주제별로 한 노트에 모읍니다. | 설치해 씀 | [PDF](plugins/session-summary/docs/261205-session-summary-안내_Kor.pdf) |
 
 ## 보안
 

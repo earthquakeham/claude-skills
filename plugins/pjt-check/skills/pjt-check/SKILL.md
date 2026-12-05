@@ -7,6 +7,8 @@ allowed-tools: Bash, Read, Write, Edit, Grep, Glob, AskUserQuestion
 
 > 이 스킬의 폴더는 `${CLAUDE_SKILL_DIR}` 다. 함께 든 다른 문서·스크립트에 적힌 `${CLAUDE_SKILL_DIR}` 는 이 경로로 바꿔 읽고 실행한다(그 파일들에서는 자동으로 바뀌지 않는다).
 
+> 글에 적힌 `<작업 폴더>` 는 사용자가 프로젝트들을 모아 둔 폴더다(모르면 한 번 묻는다). `<설정 저장소>` 는 사용자가 설정을 백업해 두는 저장소, `<공용 규칙 폴더>`·`<공용 도구 폴더>` 는 여러 스킬이 함께 쓰는 규칙·도구 폴더다(없으면 그 단계를 건너뛰고 알린다).
+
 # /pjt-check — 산출물↔실물 추적성 게이트
 
 ## 의도
@@ -109,7 +111,7 @@ allowed-tools: Bash, Read, Write, Edit, Grep, Glob, AskUserQuestion
 ### `temporary/` 무시 등재 (H2.3.4 · 2026-10-29 신설 — CLAUDE.md 폴더 표의 「`.gitignore` 등재 필수」를 실물과 대조)
 
 CLAUDE.md 폴더 표는 `temporary/` 를 무시하라고 적는데, 실제 `.gitignore` 에 있는지는 아무도 보지 않았다.
-2026-10-29 실측: 그 상태로 `~/coding/temporary/` 133개(141MB)가 「커밋할 변경」으로 떠 있었고, Web_Example·dotfiles 도 빠져 있었다.
+2026-10-29 실측: 그 상태로 `<작업 폴더>/temporary/` 133개(141MB)가 「커밋할 변경」으로 떠 있었고, Web_Example·dotfiles 도 빠져 있었다.
 
 ```bash
 bash ${CLAUDE_SKILL_DIR}/shared/tools/ensure_temporary_ignored.sh "<프로젝트 경로>" --check; echo "temporary: exit=$?"

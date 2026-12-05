@@ -31,9 +31,9 @@
    다음 세션이 그 원문과 구현을 다시 대조할 수 있다 — 대화가 사라져도 남는다.
 
 사용:
-  python3 ~/.agents/tools/request_scan.py <프로젝트 경로>          # 마지막 대조 이후 노트
-  python3 ~/.agents/tools/request_scan.py <경로> --all             # 그 프로젝트 노트 전부
-  python3 ~/.agents/tools/request_scan.py <경로> --mark            # 이번 회차를 완료로 기록
+  python3 ${CLAUDE_SKILL_DIR}/shared/tools/request_scan.py <프로젝트 경로>          # 마지막 대조 이후 노트
+  python3 ${CLAUDE_SKILL_DIR}/shared/tools/request_scan.py <경로> --all             # 그 프로젝트 노트 전부
+  python3 ${CLAUDE_SKILL_DIR}/shared/tools/request_scan.py <경로> --mark            # 이번 회차를 완료로 기록
 종료 코드: 확인 필요한 것이 있으면 1, 없으면 0.
 """
 import json
@@ -45,9 +45,21 @@ from datetime import datetime
 from glob import glob
 
 # 노트 자리 — `/session-note` 의 고정 SSoT 와 «같은 값»이어야 한다.
-NOTE_DIR = os.path.expanduser(
-    "~/Library/Mobile Documents/iCloud~md~obsidian/Documents/3.Development/1.History"
-)
+def _notes_root():
+    """세션 노트의 3.Development 폴더 — 환경 변수 → ~/.config/claude-skills/session-notes.json 의 root → 운영체제별 기본 자리."""
+    env = os.environ.get('SESSION_NOTES_ROOT') or os.environ.get('ANALYSIS_NOTE_ROOT')
+    if env:
+        return env
+    try:
+        return os.path.expanduser(json.load(open(os.path.expanduser('~/.config/claude-skills/session-notes.json')))['root'])
+    except (OSError, ValueError, KeyError):
+        pass
+    if sys.platform == 'darwin':  # 맥: iCloud 의 옵시디언 볼트
+        return os.path.expanduser('~/Library/Mobile Documents/iCloud~md~obsidian/Documents/3.Development')
+    return os.path.expanduser('~/Notes/3.Development')  # 맥이 아니면: 설정 파일로 정하기 전의 자리(없으면 «모름»)
+
+
+NOTE_DIR = os.path.join(_notes_root(), '1.History')
 STATE_REL = "docs/pjt-start/REQUEST_SCAN.json"
 
 ITEM_RE = re.compile(r"^###\s+\d+\.\s*(.+?)\s*$", re.M)
@@ -144,14 +156,14 @@ def _repo_files(root: str) -> list[str]:
 
 
 # 프로젝트 밖 저장소 — 전역 도구·규칙 수정은 이쪽에 커밋된다. 노트가 그 커밋을 적어도
-# 프로젝트 저장소에는 없으므로, 여기서도 찾아본다(2026-10-24 오탐: ~/dotfiles 의 52be8e2).
-EXTRA_REPOS = [os.path.expanduser("~/dotfiles")]
+# 프로젝트 저장소에는 없으므로, 여기서도 찾아본다(2026-10-24 오탐: <설정 저장소> 의 52be8e2).
+EXTRA_REPOS = [p for p in [os.path.expanduser("<설정 저장소>")] if os.path.isdir(p)]  # 설정 저장소가 있으면
 UUID_RE = re.compile(r"\b([0-9a-f]{8})-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b")
 
 
 def _ancestor_repos(root: str) -> list[str]:
-    """프로젝트를 감싸는 상위 폴더의 저장소 — 작업 공간 공용 설정(`~/coding/.gitignore` 등)은 거기 커밋된다.
-    노트가 그 커밋을 적어도 프로젝트 저장소에는 없다(2026-11-11 오탐: ~/coding 의 6ddcb7f·1d9edc3)."""
+    """프로젝트를 감싸는 상위 폴더의 저장소 — 작업 공간 공용 설정(`<작업 폴더>/.gitignore` 등)은 거기 커밋된다.
+    노트가 그 커밋을 적어도 프로젝트 저장소에는 없다(2026-11-11 오탐: <작업 폴더> 의 6ddcb7f·1d9edc3)."""
     out, d = [], os.path.dirname(os.path.abspath(root))
     while d and d != os.path.dirname(d):
         if os.path.isdir(os.path.join(d, ".git")):

@@ -6,7 +6,7 @@
 ---
 ## [Context & Connectivity]
 - **Parent Rule**: [R_Project_Structure.md](file://${CLAUDE_SKILL_DIR}/shared/governance/R_Project_Structure.md)
-- **Workflow**: `/make-doc 설명서·매뉴얼` (빌더: `${CLAUDE_SKILL_DIR}/shared/tools/build_manual.py` · 템플릿: `~/coding/assets/reference_manual.pptx`)
+- **Workflow**: `/make-doc 설명서·매뉴얼` (빌더: `${CLAUDE_SKILL_DIR}/shared/tools/build_manual.py` · 템플릿: `<작업 폴더>/assets/reference_manual.pptx`)
 - **Status**: L4 커맨드 — 매뉴얼 산출 표준 (v1.2 — 2026-08-10 규격 고정·빈 장 금지·확인 후 삭제)
 ---
 
@@ -32,7 +32,7 @@
 - **읽는 사람에게 주는 산출물은 PPTX뿐이다.** 스펙 JSON·렌더 사본 같은 **생성물의 재료**는
   스크래치에 두고 지운다. 다만 **본문 원고는 재료가 아니라 원본**이라 저장소에 남긴다(6단계).
 - **사진의 흔적을 남기지 않는다.** 스크린샷은 슬라이드에 내장되므로 사본은 지운다(확인 후).
-- **양식은 템플릿이 정한다.** `~/coding/assets/reference_manual.pptx` 를 열어 쓰되 **템플릿 파일 자체는 고치지 않는다.**
+- **양식은 템플릿이 정한다.** `<작업 폴더>/assets/reference_manual.pptx` 를 열어 쓰되 **템플릿 파일 자체는 고치지 않는다.**
 - **버전은 읽는다, 만들지 않는다.** 앱은 `CHANGELOG.md`, 웹은 git tag가 정본이다.
 - **갱신은 전면 재생성이 아니다.** 사람이 다듬은 문장을 통째로 덮으면 품질이 매번 0으로 돌아간다.
 - **규격은 절마다 흔들리지 않는다.** 글자·그림 크기는 고정이고, 안 들어가면 장을 나눈다.
@@ -66,7 +66,7 @@ ls -d */ | head -20 ; ls CHANGELOG.md 2>/dev/null
 제품명이 같은 형제를 후보로 제시하고 확인받는다:
 
 ```bash
-ls -d ~/coding/projects/*_<제품명> 2>/dev/null
+ls -d <작업 폴더>/projects/*_<제품명> 2>/dev/null
 ```
 
 포함할 구성요소가 정해지면 각각의 버전을 **따로** 읽는다(다음 단계).
@@ -350,7 +350,7 @@ rm -rf docs/manual/.shots                                  # 답을 받은 뒤 �
 ## 하지 않는 것
 
 - `docs/manual/` 밖의 파일을 고치지 않는다(예외: `.gitignore` 2줄, 웹 태그 신설).
-- **템플릿 원본(`~/coding/assets/reference_manual.pptx`)을 수정하지 않는다.**
+- **템플릿 원본(`<작업 폴더>/assets/reference_manual.pptx`)을 수정하지 않는다.**
 - 버전을 올리거나 릴리스 노트를 쓰지 않는다 — `/app-release` 영역이다.
 - 실제 시크릿 값을 싣지 않는다. 키 **이름**과 형식만 적는다.
 - **결과물을 보이기 전에 지우지 않는다.** 사전에 받은 승낙은 확인이 아니다.

@@ -115,4 +115,4 @@ if (fails.length) {
   console.error(`하한선 실패 ${fails.length}건 — 미리보기는 만들었지만 설정을 고친다:\n- ${fails.map((f) => `${f.n}줄 ${f.text}: ${f.why}`).join('\n- ')}`);
   process.exitCode = 1;
 }
-if (kb > 2000) console.error('⚠ 2MB 가 넘는다 — 로고를 줄여(sips -Z 240) 다시 만든다');
+if (kb > 2000) console.error('⚠ 2MB 가 넘는다 — 로고를 줄여(운영체제별: 맥 sips -Z 240 · 그 밖 ImageMagick magick -resize 240) 다시 만든다');

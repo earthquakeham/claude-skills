@@ -79,12 +79,25 @@ def read_notes(notes_dir, names):
     return rows
 
 
+def _notes_root():
+    """세션 노트의 3.Development 폴더 — 환경 변수 → ~/.config/claude-skills/session-notes.json 의 root → 운영체제별 기본 자리."""
+    env = os.environ.get('SESSION_NOTES_ROOT') or os.environ.get('ANALYSIS_NOTE_ROOT')
+    if env:
+        return env
+    try:
+        return os.path.expanduser(json.load(open(os.path.expanduser('~/.config/claude-skills/session-notes.json')))['root'])
+    except (OSError, ValueError, KeyError):
+        pass
+    if sys.platform == 'darwin':  # 맥: iCloud 의 옵시디언 볼트
+        return os.path.expanduser('~/Library/Mobile Documents/iCloud~md~obsidian/Documents/3.Development')
+    return os.path.expanduser('~/Notes/3.Development')  # 맥이 아니면: 설정 파일로 정하기 전의 자리(없으면 «모름»)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('project')
     ap.add_argument('--alias', nargs='*', default=[], help='옛 프로젝트 이름(폴더명) — 개명 전 대화도 읽는다')
-    ap.add_argument('--notes', default=os.path.expanduser(
-        '~/Library/Mobile Documents/iCloud~md~obsidian/Documents/3.Development/1.History'))
+    ap.add_argument('--notes', default=os.path.join(_notes_root(), '1.History'))
     ap.add_argument('--themes', help='주제 정규식 JSON {이름: 정규식} — 없으면 디자인 기본')
     ap.add_argument('--gate', help='대상 거르기 정규식 — 없으면 디자인 기본(--themes 를 주면 전부)')
     ap.add_argument('--json'); ap.add_argument('--md')

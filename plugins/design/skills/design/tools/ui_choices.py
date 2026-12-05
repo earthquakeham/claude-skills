@@ -79,7 +79,7 @@ FUNCS = [
    ('two', '두 가지만', '회색 작은 글(정보) + 테두리 칩(분류) — 굵기 한 가지', '<div class=row><small class=mt>{a} · {c}</small><b class=chip3>{b}</b></div>'),
    ('chip', '모두 칩', '모든 꼬리표를 칩으로', '<div class=row><b class=chip3>{a}</b><b class=chip3>{b}</b></div>'),
    ('text', '모두 글', '칩 없이 회색 글과 · 로 잇기', '<div class=row><small class=mt>{a} · {b} · {c}</small></div>')]),
- dict(id='input', one=True, name='글 입력', of=['글 입력'], eg=['~/coding/projects/App', '', ''],
+ dict(id='input', one=True, name='글 입력', of=['글 입력'], eg=['~/projects/App', '', ''],
   what='한 줄·여러 줄 글을 쓴다.', rec='border',
   opts=[
    ('border', '테두리', '얇은 테두리 · 누르면 파란 테두리', '<span class="in bd">{a}</span>'),

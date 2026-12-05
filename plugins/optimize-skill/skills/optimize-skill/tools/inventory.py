@@ -2,7 +2,9 @@
 """보유 스킬 현황과 기계로 볼 수 있는 문제를 뽑는다 (/optimize-skill 의 공용 도구).
 
 출처 네 곳을 읽는다
-  own       ~/dotfiles/skills/<분류>/<이름>/        직접 만든 스킬·명령(SKILL.md·command.md)
+  own       직접 만든 스킬·명령 폴더 — 환경 변수 OWN_SKILLS_DIR → ~/.config/claude-skills/optimize-skill.json 의 own
+            → <설정 저장소>/skills(있으면). <분류>/<이름>/ 두 단이나 <이름>/ 한 단
+            이 폴더가 없으면 ~/.claude/skills 의 링크 아닌 폴더를 local(직접 만든 것 또는 받은 것)로 적는다
   external  ~/.claude/skills/<이름>/ (링크 아님)    npx skills 등으로 받은 남의 스킬
   synced    ~/.claude/skills/synced/*/<이름>/       claude.ai 동기화(앱 관리)
   plugin    ~/.claude/plugins (설치 기록·동기화)     플러그인 묶음(앱 관리)
@@ -20,7 +22,7 @@
   P2 같은 이름의 스킬이 둘 이상 켜져 있음(호출 충돌 위험)
   P3 skillOverrides 에 없는 스킬 이름(낡은 설정)
   P4 설명(description) 없음
-  P5 dotfiles 등록 어긋남(dot.py check 종료코드 1)
+  P5 dotfiles 등록 어긋남(dot.py check 종료코드 1 — 그 도구가 있을 때만)
   P7 직접 만든 스킬의 머리말(---) 이 YAML 로 읽히지 않음(예: 설명 안의 «: »)
   P6 옛 이름 안내의 지울 날짜가 지남(decisions.md 의 '안내 지움: YYYY-MM-DD')
   I1 디스크에만 있는 중복 묶음(꺼져 있음) · I2 꺼 둔 직접 만든 스킬
@@ -102,8 +104,9 @@ def collect(home: str) -> tuple[list[dict], list[str], dict]:
     off = {k for k, v in settings.get("skillOverrides", {}).items() if v == "off"}
     enabled_plugins = settings.get("enabledPlugins", {})
 
-    for d in sorted(glob.glob(f"{home}/dotfiles/skills/*/*/")):
-        cat, name = d.rstrip("/").split("/")[-2:]
+    own = own_root(home)
+    for d in own_dirs(own):
+        cat, name = d.rstrip("/").split("/")[-2:] if os.path.dirname(d.rstrip("/")) != own.rstrip("/") else ("-", os.path.basename(d.rstrip("/")))
         f = next((d + x for x in ("SKILL.md", "command.md", "workflow.md") if os.path.exists(d + x)), None)
         rows.append({"name": name, "source": "own", "group": cat,
                      "kind": "스킬" if os.path.exists(d + "SKILL.md") else "명령",
@@ -114,7 +117,7 @@ def collect(home: str) -> tuple[list[dict], list[str], dict]:
         name = os.path.basename(d.rstrip("/"))
         if name in ("synced", ".trash") or os.path.islink(d.rstrip("/")):
             continue
-        rows.append({"name": name, "source": "external", "group": "-", "kind": "스킬",
+        rows.append({"name": name, "source": "external" if own else "local", "group": "-", "kind": "스킬",
                      "on": name not in off, "path": d, "desc": desc_of(d + "SKILL.md")})
     for f in sorted(glob.glob(f"{sk}/synced/*/*/SKILL.md")):
         name = os.path.basename(os.path.dirname(f))
@@ -205,11 +208,37 @@ def problems(rows: list[dict], settings: dict, dot_check: int | None, expired: l
                         "fix": "설명 안의 «: »를 다른 말로 바꾸거나 설명 전체를 따옴표로 감싼다"})
     # P5 dotfiles 등록
     if dot_check == 1:
-        out.append({"code": "P5", "what": "dot.py check 가 어긋남을 보고", "fix": "python3 ~/dotfiles/dot.py check 의 안내대로"})
+        out.append({"code": "P5", "what": "dot.py check(있으면)가 어긋남을 보고", "fix": "python3 <설정 저장소>/dot.py check 의 안내대로"})
     # I2 꺼 둔 직접 만든 스킬
     for r in rows:
         if r["source"] == "own" and not r["on"]:
             out.append({"code": "I2", "what": f"직접 만든 '{r['name']}' 이 꺼져 있음", "fix": "쓰지 않으면 통합·삭제 후보"})
+    return out
+
+
+def own_root(home: str) -> str | None:
+    """직접 만든 스킬 폴더 — 환경 변수 → 설정 파일 → <설정 저장소>/skills(있으면) → 없음."""
+    env = os.environ.get("OWN_SKILLS_DIR")
+    if env:
+        return os.path.expanduser(env)
+    try:
+        return os.path.expanduser(json.load(open(f"{home}/.config/claude-skills/optimize-skill.json", encoding="utf8"))["own"])
+    except (OSError, ValueError, KeyError):
+        pass
+    d = f"{home}/dotfiles/skills"
+    return d if os.path.isdir(d) else None
+
+
+def own_dirs(root: str | None) -> list[str]:
+    """스킬 폴더 목록 — 한 단(<이름>/SKILL.md)과 두 단(<분류>/<이름>/) 둘 다."""
+    if not root or not os.path.isdir(root):
+        return []
+    out = []
+    for d in sorted(glob.glob(os.path.join(root, "*/"))):
+        if any(os.path.exists(d + x) for x in ("SKILL.md", "command.md")):
+            out.append(d)
+        else:
+            out += sorted(glob.glob(d + "*/"))
     return out
 
 
@@ -222,6 +251,11 @@ def run_dot_check(home: str) -> int | None:
 
 def selftest() -> int:
     with tempfile.TemporaryDirectory() as h:
+        w0 = lambda p, t: (os.makedirs(os.path.dirname(p), exist_ok=True), open(p, "w").write(t))
+        w0(f"{h}/my/one/SKILL.md", "---\nname: one\ndescription: 하나\n---\n")
+        w0(f"{h}/.config/claude-skills/optimize-skill.json", json.dumps({"own": f"{h}/my"}))
+        assert [r["name"] for r in collect(h)[0] if r["source"] == "own"] == ["one"]
+        os.remove(f"{h}/.config/claude-skills/optimize-skill.json")
         def w(path, text):
             os.makedirs(os.path.dirname(path), exist_ok=True)
             open(path, "w", encoding="utf8").write(text)
@@ -282,9 +316,7 @@ def main() -> int:
         return selftest()
     home = os.path.expanduser("~")
     rows, unread, settings = collect(home)
-    dot = run_dot_check(home)
-    if dot is None:
-        unread.append("dot.py")
+    dot = run_dot_check(home)  # 없으면 P5 는 해당 없음(«모름»으로 치지 않는다)
     import datetime
     ledger = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "decisions.md")
     probs = problems(rows, settings, dot, expired_redirects(ledger, datetime.date.today().isoformat()))

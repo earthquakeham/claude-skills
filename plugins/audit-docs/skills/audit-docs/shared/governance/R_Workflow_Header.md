@@ -107,7 +107,7 @@ description: "<한 줄 요약 + 트리거 조건>"
 
 측정 명령:
 ```bash
-grep -L "Context & Connectivity" ~/.agents/governance/*.md   # 누락 출력(공란이면 전부 보유)
+grep -L "Context & Connectivity" ${CLAUDE_SKILL_DIR}/shared/governance/*.md   # 누락 출력(공란이면 전부 보유)
 grep -L "^description:" ~/.claude/commands/*.md
 ```
 

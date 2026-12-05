@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""legal-kit 자체 검사 — dotfiles `dot.py check` 가 인자 없이 부른다.
+"""legal-kit 자체 검사 — 혼자 돌려도 되고, 설정 저장소 도구(dot.py check)가 있으면 그것도 인자 없이 부른다.
 
 ① 카탈로그 Q·L 번호가 1부터 빈틈없고, 항목마다 근거·종류가 있다
 ② 본문의 범위 숫자(Q1~Q13 · L1~L34 · K1~K8)가 실제 끝 번호와 같다

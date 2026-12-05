@@ -5,6 +5,8 @@ description: 회의록·보고서·제안서·설명서·매뉴얼·해설 자�
 
 > 이 스킬의 폴더는 `${CLAUDE_SKILL_DIR}` 다. 함께 든 다른 문서·스크립트에 적힌 `${CLAUDE_SKILL_DIR}` 는 이 경로로 바꿔 읽고 실행한다(그 파일들에서는 자동으로 바뀌지 않는다).
 
+> 글에 적힌 `<작업 폴더>` 는 사용자가 프로젝트들을 모아 둔 폴더다(모르면 한 번 묻는다). `<설정 저장소>` 는 사용자가 설정을 백업해 두는 저장소, `<공용 규칙 폴더>`·`<공용 도구 폴더>` 는 여러 스킬이 함께 쓰는 규칙·도구 폴더다(없으면 그 단계를 건너뛰고 알린다).
+
 # 문서 만들기 — 개념을 그림으로 읽히게
 
 ## 이 스킬이 존재하는 이유
@@ -88,7 +90,7 @@ description: 회의록·보고서·제안서·설명서·매뉴얼·해설 자�
 
 - 원본은 **HTML + 인라인 SVG** 하나로 쓴다. 다이어그램(순서도·상태도·시퀀스도)도 SVG 로 직접 그린다(이 맥에는 Mermaid·Graphviz 가 없다 — 설치하지 않는다).
   - archify 와 블라인드 비교(2026-12-05 · 같은 개념 3개 · 5개 잣대): 손 SVG 74 : archify 37, 세 개념 모두 손 SVG 승. archify 는 회색 바탕·고정폭 한글·제목 없는 SVG 내보내기·약 3pt 글씨로 문서 그림에 맞지 않았다. 문서 그림은 손 SVG 로 그린다. archify 는 눌러 보는 HTML 그림이나 코드 구조 진단이 따로 필요할 때만 `/archify` 로 쓴다.
-- pdf · png: playwright 로 원본 HTML 을 굽는다(`~/coding/.venv/bin/python` 의 playwright, PNG 는 device_scale_factor 3). 브라우저는 `chromium.launch(channel="chrome")` 로 설치된 Chrome 을 쓴다 — venv 의 playwright 판이 찾는 내장 브라우저가 없어 기본값으로는 실패한다(2026-12-05 확인 · `tools/*/render.mjs` 도 같은 방식).
+- pdf · png: playwright 로 원본 HTML 을 굽는다(`<작업 폴더>/.venv/bin/python` 의 playwright, PNG 는 device_scale_factor 3). 브라우저는 `chromium.launch(channel="chrome")` 로 설치된 Chrome 을 쓴다 — venv 의 playwright 판이 찾는 내장 브라우저가 없어 기본값으로는 실패한다(2026-12-05 확인 · `tools/*/render.mjs` 도 같은 방식).
 - docx: `docx`, pptx: `pptx`(claude.ai 동기화 판 스킬) 를 불러 만들고, 시각물은 위 PNG·SVG 를 넣는다. 확인용 PDF 는 `soffice --headless --convert-to pdf`.
 - html: 그대로 결과다. 남에게 보일 문서면 Artifact 로 게시를 제안한다.
 - 글꼴: 한글은 설치된 Gothic A1 · 나눔명조 중에서 고른다(`fc-list :lang=ko`).

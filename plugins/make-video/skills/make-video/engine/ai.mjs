@@ -24,6 +24,10 @@ import { dirname, extname, isAbsolute, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { secret, SKILL_ENV } from './env.mjs';
 import * as byteplus from './providers/byteplus.mjs';
+// 그림 형식 바꾸기 — 운영체제별: 맥은 sips, 그 밖은 ffmpeg(이 스킬의 필수 도구)
+const convertImage = (src, out, fmt) => process.platform === 'darwin'
+  ? execFileSync('sips', ['-s', 'format', fmt, src, '--out', out], { stdio: 'ignore' })
+  : execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', src, out], { stdio: 'ignore' });
 import * as elevenlabs from './providers/elevenlabs.mjs';
 import { dataUri } from './providers/http.mjs';
 
@@ -181,7 +185,7 @@ const BYTEPLUS_ADAPTERS = {
     const tmp = j.out.replace(/\.png$/, '.src.jpg');
     const res = await byteplus.image({ model: CATALOG.models[j.model].apiModel, prompt: j.prompt, size: j.size ?? SEEDREAM_SIZE[j.aspect] ?? '2K', refImages, out: tmp });
     // 결과는 JPEG — 이름(.png)과 내용이 같도록 바꾼다
-    (await import('node:child_process')).execFileSync('sips', ['-s', 'format', 'png', tmp, '--out', j.out], { stdio: 'ignore' });
+    convertImage(tmp, j.out, 'png');
     (await import('node:fs')).rmSync(tmp, { force: true });
     if (res.meta?.usage) j.usage = res.meta.usage;
   },
@@ -421,7 +425,7 @@ export function importMcp(projectFile, where, file, credits) {
   if (!j) throw new Error(`승인된 MCP 지시서에 ${where} 가 없다 — ai.mjs run 으로 먼저 지시서를 만든다`);
   if (!existsSync(file)) throw new Error('파일 없음: ' + file);
   mkdirSync(dirname(j.out), { recursive: true });
-  if (j.kind === 'image' && !/\.png$/i.test(file)) execFileSync('sips', ['-s', 'format', 'png', file, '--out', j.out], { stdio: 'ignore' }); else writeFileSync(j.out, readFileSync(file));
+  if (j.kind === 'image' && !/\.png$/i.test(file)) convertImage(file, j.out, 'png'); else writeFileSync(j.out, readFileSync(file));
   const lf = join(dirname(project), 'ai', 'ledger.json'), L = existsSync(lf) ? JSON.parse(readFileSync(lf, 'utf8')) : [];
   L.push({ at: new Date().toISOString(), code: j.code, where, kind: j.kind, model: j.model, via: 'mcp', credits: credits ?? null, usd: 0, krw: 0, out: j.out });
   writeFileSync(lf, JSON.stringify(L, null, 2)); writePending([], (x) => x.project === project && x.where === where);

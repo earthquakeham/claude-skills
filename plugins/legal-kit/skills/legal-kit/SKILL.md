@@ -17,7 +17,7 @@ ExampleB(T)에서 2026-11-30 위치정보법 준수 작업(위치기반서비스
 | `reference/exampleb.md` | 기준 사례 — T 에서 걸린 특징·항목·커밋·계약·남은 것 |
 | `templates/LEGAL.yaml` | 법 항목 장부 틀 — 프로젝트 `docs/legal/LEGAL.yaml` 로 옮긴다 |
 | `scripts/check-ledger.py` | 장부 검사 — `python3 check-ledger.py <프로젝트 루트>` · 0 맞음 / 1 어긋남 / 3 모름 |
-| `scripts/verify-kit.py` | 키트 자체 검사(범위 숫자·항목 번호·근거 칸·견본 장부) — dotfiles `dot.py check` 가 부른다 |
+| `scripts/verify-kit.py` | 키트 자체 검사(범위 숫자·항목 번호·근거 칸·견본 장부) — 설정 저장소 도구 `dot.py check` 가 있으면 그것도 부른다 |
 
 ## 지키는 선 (협상 없음)
 

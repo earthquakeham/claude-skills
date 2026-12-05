@@ -17,12 +17,26 @@
   python3 note_index.py snapshot <파일.json>       흡수 전 상태(쌍 수·세션 목록)
   python3 note_index.py check [--before <파일>]    감시자 — 0 통과 · 1 실패 · 3 모름(볼트를 못 읽음)
   python3 note_index.py selftest
---root 는 `3.Development` 폴더(기본: 옵시디언) · --links 는 대기 파일 폴더(기본 ~/.claude/session-links).
+  python3 note_index.py where                      노트 폴더(1.History) 경로를 한 줄로 (0 있음 · 3 없음 — 처음이면 사용자에게 묻고 설정 파일에 적는다)
+--root 는 `3.Development` 폴더(기본: 환경 변수 SESSION_NOTES_ROOT → ~/.config/claude-skills/session-notes.json → 맥이면 iCloud 옵시디언) · --links 는 대기 파일 폴더(기본 ~/.claude/session-links).
 """
 import argparse, json, os, re, shutil, sys, tempfile
 
-ROOT = os.environ.get('ANALYSIS_NOTE_ROOT') or os.path.expanduser(
-    '~/Library/Mobile Documents/iCloud~md~obsidian/Documents/3.Development')
+def _notes_root():
+    """세션 노트의 3.Development 폴더 — 환경 변수 → ~/.config/claude-skills/session-notes.json 의 root → 운영체제별 기본 자리."""
+    env = os.environ.get('SESSION_NOTES_ROOT') or os.environ.get('ANALYSIS_NOTE_ROOT')
+    if env:
+        return env
+    try:
+        return os.path.expanduser(json.load(open(os.path.expanduser('~/.config/claude-skills/session-notes.json')))['root'])
+    except (OSError, ValueError, KeyError):
+        pass
+    if sys.platform == 'darwin':  # 맥: iCloud 의 옵시디언 볼트
+        return os.path.expanduser('~/Library/Mobile Documents/iCloud~md~obsidian/Documents/3.Development')
+    return os.path.expanduser('~/Notes/3.Development')  # 맥이 아니면: 설정 파일로 정하기 전의 자리(없으면 «모름»)
+
+
+ROOT = _notes_root()
 LINKS = os.path.expanduser('~/.claude/session-links')
 NAME_RE = re.compile(r'^\d{4}-\d{2}-\d{2}_.+_.+\.md$')
 LINK_RE = re.compile(r'\[\[([^\]|#]+)(#[^\]|]*)?(\|[^\]]*)?\]\]')
@@ -272,8 +286,10 @@ def main():
     sub.add_parser('resolve').add_argument('name'); sub.add_parser('upgrade').add_argument('path')
     sp = sub.add_parser('redirect'); sp.add_argument('old'); sp.add_argument('new')
     sub.add_parser('snapshot').add_argument('out')
-    sub.add_parser('check').add_argument('--before'); sub.add_parser('selftest')
+    sub.add_parser('check').add_argument('--before'); sub.add_parser('selftest'); sub.add_parser('where')
     a = ap.parse_args()
+    if a.cmd == 'where':
+        print(hist(a.root)); sys.exit(0 if os.path.isdir(hist(a.root)) else 3)
     if a.cmd == 'session':
         hits = find_session(a.root, a.sid)
         print('\n'.join(hits)); sys.exit(0 if hits else 1)

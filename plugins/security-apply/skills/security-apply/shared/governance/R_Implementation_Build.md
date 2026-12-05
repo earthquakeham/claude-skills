@@ -55,7 +55,7 @@ G0 진입게이트 → G0.5 실행계획 → G0.7 사전 프로비저닝 → G1 
 어느 프로젝트가 어느 세대를 쥐고 있는지 아무도 모른다. 그래서 다음 셋을 의무로 둔다.
 
 1. **복사할 때 출처를 남긴다 [MUST]** — 파일 머리에
-   `# vendored-from: ~/.agents/tools/templates/<name> @ <YYYY-MM-DD> <sha1[:8]>` 한 줄.
+   `# vendored-from: ${CLAUDE_SKILL_DIR}/shared/tools/templates/<name> @ <YYYY-MM-DD> <sha1[:8]>` 한 줄.
    이 줄이 없으면 세대 비교가 **줄 단위 대조**로만 가능해져 사실상 아무도 안 한다.
 2. **원본이 고쳐지면 사본을 따라 올린다 [MUST]** — 감시는 `governance_scan.py` **V축**이 한다
    (원본이 사본보다 나중에 고쳐졌으면 finding). 프로젝트 특화 보정이 있어 그대로 덮을 수 없으면

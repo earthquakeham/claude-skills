@@ -5,6 +5,8 @@ argument-hint: "[brief <작업 설명>]"
 allowed-tools: Bash, Read, Write, Edit, Agent, AskUserQuestion
 ---
 
+> 글에 적힌 `<작업 폴더>` 는 사용자가 프로젝트들을 모아 둔 폴더다(모르면 한 번 묻는다). `<설정 저장소>` 는 사용자가 설정을 백업해 두는 저장소, `<공용 규칙 폴더>`·`<공용 도구 폴더>` 는 여러 스킬이 함께 쓰는 규칙·도구 폴더다(없으면 그 단계를 건너뛰고 알린다).
+
 # /session-analysis — 세션 노트로 만드는 성향 원장
 
 ## 의도
@@ -23,7 +25,7 @@ allowed-tools: Bash, Read, Write, Edit, Agent, AskUserQuestion
 ## 자리
 | 무엇 | 자리 |
 | :--- | :--- |
-| 입력 | 옵시디언 `3.Development/1.History/*.md` — `/session-note` 산출물. **원문 대화 기록은 읽지 않는다**(2026-11-17 사용자 결정). 노트는 `/session-summary` 가 흡수·개명할 수 있다 — 요청 아이디는 v2 쌍 번호(`<!-- q: … -->`)가 있으면 그것을 쓰고, 흡수 뒤에는 `recount` 가 근거 링크를 지금 노트 이름으로 다시 만든다 |
+| 입력 | 세션 노트 `3.Development/1.History/*.md`(자리: `python3 ${CLAUDE_SKILL_DIR}/shared/tools/note_index.py where` · 설정 `~/.config/claude-skills/session-notes.json` · 맥 기본은 iCloud 옵시디언) — `/session-note` 산출물. **원문 대화 기록은 읽지 않는다**(2026-11-17 사용자 결정). 노트는 `/session-summary` 가 흡수·개명할 수 있다 — 요청 아이디는 v2 쌍 번호(`<!-- q: … -->`)가 있으면 그것을 쓰고, 흡수 뒤에는 `recount` 가 근거 링크를 지금 노트 이름으로 다시 만든다 |
 | 원장 | `3.Development/2.Analysis/PROFILE.yaml` |
 | 보고서 | `3.Development/2.Analysis/YYMMDD-성향분석보고서_Kor.md` (같은 날 둘째부터 `_v2`) |
 | 캐시·분석 표시 | `3.Development/2.Analysis/_cache/` — 도구가 쓴다. 손대지 않는다 |
@@ -104,11 +106,11 @@ python3 ${CLAUDE_SKILL_DIR}/shared/tools/analysis_note.py recount; python3 ${CLA
 ### 3-1. 최적화 제안 — 원장 × 지금 가진 것 (2026-11-17 사용자 요청)
 원칙이 «무엇을 원하는가»라면, 이 절은 «그래서 지금 가진 것 중 무엇을 바꾸나»다. 먼저 가진 것을 센다:
 ```bash
-wc -l ~/.claude/CLAUDE.md; ls ~/.agents/governance                         # 룰(L1·L2)
-ls ~/dotfiles/skills/*/                                                     # 스킬
+wc -l ~/.claude/CLAUDE.md; ls <공용 규칙 폴더> 2>/dev/null || echo '공용 룰 폴더 없음'   # 룰(L1·L2) — 있으면
+ls <설정 저장소>/skills/*/                                                     # 스킬
 python3 -c "import json,os;s=json.load(open(os.path.expanduser('~/.claude/settings.json')));[print(e,h.get('command','')[:80]) for e,a in (s.get('hooks') or {}).items() for x in a for h in x.get('hooks',[])];print('plugins',list((s.get('enabledPlugins') or {})))"   # 훅·플러그인
 python3 -c "import json,os;c=json.load(open(os.path.expanduser('~/.claude.json')));print('mcp',list((c.get('mcpServers') or {})));[print(p.split('/')[-1],list(v['mcpServers'])) for p,v in (c.get('projects') or {}).items() if v.get('mcpServers')]"   # MCP(claude.ai 연결 MCP 는 이 세션의 도구 목록에서 본다)
-for d in ~/coding/projects/*/; do echo "$(basename $d) ci=$(ls $d/.github/workflows 2>/dev/null|wc -l|tr -d ' ') $(ls $d/.husky 2>/dev/null|grep -v '^_'|tr '\n' ' ')"; done   # CI·훅
+for d in <작업 폴더>/projects/*/; do echo "$(basename $d) ci=$(ls $d/.github/workflows 2>/dev/null|wc -l|tr -d ' ') $(ls $d/.husky 2>/dev/null|grep -v '^_'|tr '\n' ' ')"; done   # CI·훅
 python3 ${CLAUDE_SKILL_DIR}/shared/tools/analysis_note.py find 'Supabase|수파베이스' --limit 0   # 서비스 언급(이름을 바꿔 가며)
 ```
 제안은 여섯 갈래로 낸다 — **룰 개선 · 스킬 개선 · 새 스킬 · 훅(가드) · API→MCP 전환 · 서비스 전환·추가**.
@@ -149,7 +151,7 @@ python3 ${CLAUDE_SKILL_DIR}/shared/tools/analysis_note.py find 'Supabase|수파�
 ```bash
 python3 ${CLAUDE_SKILL_DIR}/shared/tools/analysis_note.py recount; python3 ${CLAUDE_SKILL_DIR}/shared/tools/analysis_note.py verify; echo "verify=$?"
 python3 ${CLAUDE_SKILL_DIR}/shared/tools/analysis_note.py mark      # verify=0 일 때만 — 분석한 노트를 표시한다
-python3 ~/dotfiles/dot.py sync; echo "sync=$?"     # 스킬·도구를 고쳤을 때만
+[ -f <설정 저장소>/dot.py ] && { python3 <설정 저장소>/dot.py sync; echo "sync=$?"; }     # 스킬·도구를 고쳤을 때만 · 도구가 있으면
 ```
 
 ## brief 모드 — 착수 전 브리핑

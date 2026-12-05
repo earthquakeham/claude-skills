@@ -34,7 +34,9 @@ function thumbOf(file) {
   const dir = join(tmpdir(), 'make-video-sheet'); mkdirSync(dir, { recursive: true });
   const out = join(dir, `${basename(file)}-${statSync(file).mtimeMs}.jpg`);
   if (!existsSync(out)) {
-    if (ext === '.heic') execFileSync('sips', ['-s', 'format', 'jpeg', file, '--out', out], { stdio: 'ignore' });
+    if (ext === '.heic') {  // 운영체제별: 맥은 sips, 그 밖은 ffmpeg — 못 바꾸면 원본을 그대로 쓴다
+      try { process.platform === 'darwin' ? execFileSync('sips', ['-s', 'format', 'jpeg', file, '--out', out], { stdio: 'ignore' }) : execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', file, out], { stdio: 'ignore' }); } catch { return file; }
+    }
     else execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-ss', '1', '-i', file, '-frames:v', '1', '-vf', 'scale=480:-2', out]);
   }
   return out;

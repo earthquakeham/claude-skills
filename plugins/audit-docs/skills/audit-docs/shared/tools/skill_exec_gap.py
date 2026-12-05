@@ -24,9 +24,9 @@
    그래서 심각도를 매기지 않고 목록만 낸다.
 
 사용:
-  python3 ~/.agents/tools/skill_exec_gap.py                 # 사용자 커맨드·스킬 전수
-  python3 ~/.agents/tools/skill_exec_gap.py <경로…>          # 특정 파일만
-  python3 ~/.agents/tools/skill_exec_gap.py --json          # 기계 판독용
+  python3 ${CLAUDE_SKILL_DIR}/shared/tools/skill_exec_gap.py                 # 사용자 커맨드·스킬 전수
+  python3 ${CLAUDE_SKILL_DIR}/shared/tools/skill_exec_gap.py <경로…>          # 특정 파일만
+  python3 ${CLAUDE_SKILL_DIR}/shared/tools/skill_exec_gap.py --json          # 기계 판독용
 종료 코드: 후보가 있으면 1, 없으면 0.
 """
 import json

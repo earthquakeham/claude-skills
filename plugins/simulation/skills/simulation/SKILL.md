@@ -5,6 +5,10 @@ argument-hint: "[app | web] — 비우면 둘 다"
 allowed-tools: Bash, Read, Write, Edit, Grep, Glob, AskUserQuestion, Skill, Monitor
 ---
 
+> 이 스킬의 폴더는 `${CLAUDE_SKILL_DIR}` 다. 함께 든 다른 문서·스크립트에 적힌 `${CLAUDE_SKILL_DIR}` 는 이 경로로 바꿔 읽고 실행한다(그 파일들에서는 자동으로 바뀌지 않는다).
+
+> 글에 적힌 `<작업 폴더>` 는 사용자가 프로젝트들을 모아 둔 폴더다(모르면 한 번 묻는다). `<설정 저장소>` 는 사용자가 설정을 백업해 두는 저장소, `<공용 규칙 폴더>`·`<공용 도구 폴더>` 는 여러 스킬이 함께 쓰는 규칙·도구 폴더다(없으면 그 단계를 건너뛰고 알린다).
+
 # /simulation — 실규모 실사용 시뮬레이션
 
 ## 의도

@@ -91,8 +91,8 @@ description: "프로젝트 폴더 구조·계층 표준. Type A(풀스택) / Typ
 > **왜 축을 나누는가 (2026-08-21 실측이 계기)**: 워크스페이스 28개를 전수 조사했더니 빈 것 2개를 뺀 **26개 중 10개가 기존 Type 체계에 들어가지 않았다**
 >
 > ```bash
-> # 측정일 2026-08-21 · 대상 ~/coding/projects · 재측정 명령(1차 자료)
-> cd ~/coding/projects
+> # 측정일 2026-08-21 · 대상 <작업 폴더>/projects · 재측정 명령(1차 자료)
+> cd <작업 폴더>/projects
 > for d in */; do p="${d%/}"; [ "$(ls -A "$p"|wc -l)" -eq 0 ] && continue
 >   ws=$([ -f "$p/pnpm-workspace.yaml" ] || [ -f "$p/turbo.json" ] && echo S2)
 >   echo "$p ${ws:-S1?}"; done          # → S2 4건
@@ -162,9 +162,9 @@ description: "프로젝트 폴더 구조·계층 표준. Type A(풀스택) / Typ
 <!-- RULE-CONSUMERS
 # Shape(H1.7.1~3)와 선언 의무(H1.7.5)는 이식 스킬도 소비한다 — 팔 자리가 저장소 루트냐 앱 루트냐를 가르기 때문.
 # Type D(H1.7.4)는 도구·자료 모음 판정이라 앱 이식과 무관하므로 /app-clone 은 대상이 아니다(억지로 끼우면 죽은 인용이 된다).
-H1.7.1-H1.7.3 :: ~/.claude/commands/optimize-space.md, ~/.agents/workflows/optimize-space.md, ~/.claude/commands/pjt-start.md, ~/.claude/commands/app-clone.md
-H1.7.4 :: ~/.claude/commands/optimize-space.md, ~/.agents/workflows/optimize-space.md, ~/.claude/commands/pjt-start.md
-H1.7.5 :: ~/.claude/commands/optimize-space.md, ~/.agents/workflows/optimize-space.md, ~/.claude/commands/pjt-start.md, ~/.claude/commands/app-clone.md, ~/.claude/commands/audit-docs.md
+H1.7.1-H1.7.3 :: ~/.claude/commands/optimize-space.md, <Antigravity 절차 폴더>/optimize-space.md, ~/.claude/commands/pjt-start.md, ~/.claude/commands/app-clone.md
+H1.7.4 :: ~/.claude/commands/optimize-space.md, <Antigravity 절차 폴더>/optimize-space.md, ~/.claude/commands/pjt-start.md
+H1.7.5 :: ~/.claude/commands/optimize-space.md, <Antigravity 절차 폴더>/optimize-space.md, ~/.claude/commands/pjt-start.md, ~/.claude/commands/app-clone.md, ~/.claude/commands/audit-docs.md
 -->
 
 ---
@@ -299,8 +299,8 @@ H1.7.5 :: ~/.claude/commands/optimize-space.md, ~/.agents/workflows/optimize-spa
 
 <!-- RULE-CONSUMERS
 H1.6.12 :: ~/.claude/hooks/artifact_placement_gate.py, ~/.claude/CLAUDE.md
-H1.6.1-H1.6.10 :: ~/.claude/commands/optimize-space.md, ~/.agents/workflows/optimize-space.md, ~/.claude/commands/pjt-start.md
-H1.6.11 :: ~/.claude/commands/optimize-space.md, ~/.agents/workflows/optimize-space.md, ~/.claude/commands/app-clone.md, ~/.agents/workflows/app-clone.md
+H1.6.1-H1.6.10 :: ~/.claude/commands/optimize-space.md, <Antigravity 절차 폴더>/optimize-space.md, ~/.claude/commands/pjt-start.md
+H1.6.11 :: ~/.claude/commands/optimize-space.md, <Antigravity 절차 폴더>/optimize-space.md, ~/.claude/commands/app-clone.md, <Antigravity 절차 폴더>/app-clone.md
 -->
 
 ### Type A 확장 — 플랫폼 폴더 (배포 대상에 모바일이 포함될 때 MUST)
@@ -353,7 +353,7 @@ H1.6.11 :: ~/.claude/commands/optimize-space.md, ~/.agents/workflows/optimize-sp
 **검사 주체 (H1.4.1~10 공통)** — 위 규칙의 **위반 감지는 `/optimize-space` S2**가 한다. 생성 쪽(`/pjt-start` §2-0.5)은 본 표준을 참조로 소비하므로 자동으로 따라오지만, **점검 쪽은 규칙을 「판정 방법 + 위반 시 조치」로 번역해 자기 표를 갖기 때문에 손으로 갱신해야 한다**(그래서 §5 소비 스킬 동시 갱신 의무가 있다). 아래 선언은 그 갱신을 `governance_scan.py` 가 기계적으로 대조하기 위한 것이다 — 사람의 기억에 맡기지 않는다.
 
 <!-- RULE-CONSUMERS
-H1.4.1-H1.4.10 :: ~/.claude/commands/optimize-space.md, ~/.agents/workflows/optimize-space.md
+H1.4.1-H1.4.10 :: ~/.claude/commands/optimize-space.md, <Antigravity 절차 폴더>/optimize-space.md
 -->
 
 **공용 자산의 경계** — 플랫폼 SDK·빌드 시스템에 묶인 것만 플랫폼 폴더로 내린다. 사람이 읽는 것(`docs/` · 변경 이력 · 스크립트)은 루트 공용 1벌을 유지하고 플랫폼별 사본을 만들지 않는다. 같은 내용을 두 벌로 두면 반드시 어긋난다. 스토어 자산은 심사 규격이 플랫폼마다 달라 예외적으로 분기한다(`store/android/` · `store/ios/`).
@@ -383,7 +383,7 @@ H1.4.1-H1.4.10 :: ~/.claude/commands/optimize-space.md, ~/.agents/workflows/opti
 **검사 주체 (H1.5.1~9 공통)** — 위반 감지는 `/optimize-space` S2.5 가 한다(플랫폼 폴더와 동일 구조).
 
 <!-- RULE-CONSUMERS
-H1.5.1-H1.5.9 :: ~/.claude/commands/optimize-space.md, ~/.agents/workflows/optimize-space.md
+H1.5.1-H1.5.9 :: ~/.claude/commands/optimize-space.md, <Antigravity 절차 폴더>/optimize-space.md
 -->
 
 - **[예외 스택]** Arduino IDE 스케치(`.ino` + 같은 이름 폴더 강제)·Nordic nRF Connect SDK(west 워크스페이스)·Yocto/Buildroot(레이어 구조)는 위 내부 구조를 쓰지 않는다. **그 생태계 관례를 따르고** 벗어난 사유를 `DECISIONS.yaml` 에 기록한다.
@@ -425,10 +425,10 @@ H1.5.1-H1.5.9 :: ~/.claude/commands/optimize-space.md, ~/.agents/workflows/optim
 | H2.3.1 | 폴더 깊이 최대 3~4단계 — **Type A는 앱 루트(`frontend/` 등) 기준으로 센다**(래퍼 +1 보정, 2026-08-10 확정) |
 | H2.3.2 | 모호한 폴더명(`etc`, `temp`) 금지 |
 | H2.3.3 | 프로젝트는 루트 내에서 자립. 상위·외부 경로 의존 금지 |
-| H2.3.4 | **재생성 가능한 빌드 산출물·캐시의 실체는 루트 `temporary/` 한 곳에 모은다** — 툴체인이 산출물 경로 설정을 지원하면 설정으로, 하드코딩이면 실체를 `temporary/` 에 두고 **원래 이름을 심볼릭 링크로 유지**한다(예: ESP-IDF `build/`·`managed_components/`·`.cache/` — `idf.py` 는 경로 영구 설정 불가). `temporary/` 는 `.gitignore` 등재(`temporary/*` 형식) — **`temporary/` 에 쓰는 스킬·스크립트가 쓰기 전에 확인·보충한다** 〔`~/.agents/tools/ensure_temporary_ignored.sh` · 점검은 `/optimize-space` S6·`/pjt-end` ⑸ 의 `--check`〕. 통째 삭제 안전. H2.3.2 의 `temp` 금지는 *분류 모호 폴더* 를 막는 것이라 이 폴더와 충돌하지 않는다(용도가 「재생성물 전용」으로 단일). **예외**: 배포·호스팅 플랫폼이 기본 경로를 전제하는 산출물(Next.js `.next` 등)과 패키지 저장소(`node_modules`)는 관례를 유지한다 — 옮기면 배포·도구가 깨진다 (2026-08-19 신설, Firmware_Example 실측) |
+| H2.3.4 | **재생성 가능한 빌드 산출물·캐시의 실체는 루트 `temporary/` 한 곳에 모은다** — 툴체인이 산출물 경로 설정을 지원하면 설정으로, 하드코딩이면 실체를 `temporary/` 에 두고 **원래 이름을 심볼릭 링크로 유지**한다(예: ESP-IDF `build/`·`managed_components/`·`.cache/` — `idf.py` 는 경로 영구 설정 불가). `temporary/` 는 `.gitignore` 등재(`temporary/*` 형식) — **`temporary/` 에 쓰는 스킬·스크립트가 쓰기 전에 확인·보충한다** 〔`${CLAUDE_SKILL_DIR}/shared/tools/ensure_temporary_ignored.sh` · 점검은 `/optimize-space` S6·`/pjt-end` ⑸ 의 `--check`〕. 통째 삭제 안전. H2.3.2 의 `temp` 금지는 *분류 모호 폴더* 를 막는 것이라 이 폴더와 충돌하지 않는다(용도가 「재생성물 전용」으로 단일). **예외**: 배포·호스팅 플랫폼이 기본 경로를 전제하는 산출물(Next.js `.next` 등)과 패키지 저장소(`node_modules`)는 관례를 유지한다 — 옮기면 배포·도구가 깨진다 (2026-08-19 신설, Firmware_Example 실측) |
 
 <!-- RULE-CONSUMERS
-H2.3.4 :: ~/.claude/commands/optimize-space.md, ~/.agents/workflows/optimize-space.md, ~/.claude/commands/pjt-start.md
+H2.3.4 :: ~/.claude/commands/optimize-space.md, <Antigravity 절차 폴더>/optimize-space.md, ~/.claude/commands/pjt-start.md
 -->
 
 ---
@@ -500,12 +500,12 @@ H2.3.4 :: ~/.claude/commands/optimize-space.md, ~/.agents/workflows/optimize-spa
 | H1.5.1 **강제 유지**(사용자 결정) | 실측 4/4 미준수에도 완화하지 않는다 — 미준수의 대가가 이미 다른 저장소에서 나타났다 |
 
 > **계기**: 워크스페이스 28개 전수 실측에서 빈 것 2개를 뺀 **26개 중 10개가 기존 Type 체계 밖**이었다(모노레포 4·도구모음 4·펌웨어 다변형 병렬 3, 중복 포함).
-> **실기 검증(§5 의무) — 3회차에 통과**(측정일 2026-08-21 · 대상 `~/coding/projects` 26개 + 합성 13종): 오탐 0 · 수동 분류와 **26/26 일치** · 실제 위반 3종 검출(리비전 폴더 6벌·`Etc/` 잡폴더·폴더명 공백). **1·2차는 통과하지 못했다** — 1차는 툴체인 관례 폴더(`main/`+`components/`)를, 2차는 **역할 폴더(`frontend/`+`backend/`)** 를 안 걸러 웹 7건을 전량 오판했다.
+> **실기 검증(§5 의무) — 3회차에 통과**(측정일 2026-08-21 · 대상 `<작업 폴더>/projects` 26개 + 합성 13종): 오탐 0 · 수동 분류와 **26/26 일치** · 실제 위반 3종 검출(리비전 폴더 6벌·`Etc/` 잡폴더·폴더명 공백). **1·2차는 통과하지 못했다** — 1차는 툴체인 관례 폴더(`main/`+`components/`)를, 2차는 **역할 폴더(`frontend/`+`backend/`)** 를 안 걸러 웹 7건을 전량 오판했다.
 > **교훈 셋**: ⓐ오탐은 한 번의 검증으로 다 드러나지 않는다 ⓑ「걸러낼 목록」을 열거로 쓰면 반드시 빠뜨린다 — 기준을 한 줄로 먼저 세우고(「표준이 이름을 준 폴더가 아닌 것」) 목록은 예시로 둔다 ⓒ**유형이 없는 프로젝트는 예외를 파고, 예외는 프로젝트 수만큼 늘어난다. 빈칸은 프로젝트가 아니라 표준이 메운다.**
 
 *v3.7 (2026-08-21) — `/app-clone` 연결부 정합: `shared/` 에 `rules/` 편입(6칸) · **H1.6.11 `docs/app-clone/`** 신설(`parity/*.png` 가 고아 스캔에, `PARITY.md` 가 잔재 판정에 노출돼 있었다) · `shared/` 이름 충돌 경고를 정본으로 승격. **교훈: 새 워크플로를 만들면 그 산출물 폴더를 같은 날 H1.6 에 등재한다.**
 
-**v3.6 이전 — 요약**(상세는 `git log -p ~/dotfiles/rules/governance/R_Project_Structure.md`)
+**v3.6 이전 — 요약**(상세는 `git log -p <설정 저장소>/rules/governance/R_Project_Structure.md`)
 
 | 판 | 날짜 | 신설·개정 |
 | :--- | :--- | :--- |

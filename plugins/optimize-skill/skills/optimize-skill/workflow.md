@@ -25,7 +25,7 @@ description: "보유 스킬 정리·외부 스킬 판단 — 시작할 때 세 �
 | `~/.gemini/antigravity/skills/` | 사용자 영역 — 고칠 수 있다 |
 | `~/.gemini/config/skills/` | 시스템 매니페스트 봉인 — 읽기만 |
 | `~/.gemini/config/plugins/*/skills/` | 플러그인 번들 — 읽기만 |
-| `~/.agents/workflows/` | 공용 절차(정본은 `~/dotfiles/skills/<분류>/<이름>/workflow.md`) |
+| `<Antigravity 절차 폴더>/` | 공용 절차(정본은 `<설정 저장소>/skills/<분류>/<이름>/workflow.md`) |
 
 ## 2. 모드별 할 일
 - **문제 개선**: 같은 이름이 둘 이상 켜짐, 매니페스트 등록 vs 실제 폴더 어긋남(`~/.gemini/config/skills/.datacloud_skills_manifest`), 설명 없음 → 고칠 목록을 한 번에 승인받아 적용.

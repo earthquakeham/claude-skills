@@ -110,7 +110,7 @@ for f in $(find scripts tools bin -maxdepth 2 -type f ! -name ".DS_Store" 2>/dev
 done > "$WORK/cat-13.txt"
 ```
 
-**④-5 벤더링 사본 검사(MUST — `.agents/` 를 K3 로 통째 면제하지 않는다).** `/pjt-start`·`/design apply` 등은 전역 템플릿(`~/.agents/tools/templates/*`)·표준(`~/.agents/governance/*`)을 프로젝트에 **복사해 와서 맞춰 쓰라**(벤더링·적응)고 한다. 복사만 하고 끝나면 **읽는 곳 없는 사본**이 남는데, K1(추적)·K3(`.agents/` 거버넌스)가 겹쳐 파일 단위로 한 번도 안 본다 — ④-3 의 「폴더 단위 면제 금지」와 같은 구멍이다. 2026-09-28 App_Example 실측: `guards/{api,db,test}_guard.config.md` 3개가 7-16 복사 이후 **전역과 차이 0줄 · 프로젝트 안 참조 0**(템플릿이 만들라던 `check_migrations.js` 도 없음)이었는데, 전수 점검 두 번을 통과하고 사용자가 폴더를 지목해서야 나왔다.
+**④-5 벤더링 사본 검사(MUST — `.agents/` 를 K3 로 통째 면제하지 않는다).** `/pjt-start`·`/design apply` 등은 전역 템플릿(`${CLAUDE_SKILL_DIR}/shared/tools/templates/*`)·표준(`${CLAUDE_SKILL_DIR}/shared/governance/*`)을 프로젝트에 **복사해 와서 맞춰 쓰라**(벤더링·적응)고 한다. 복사만 하고 끝나면 **읽는 곳 없는 사본**이 남는데, K1(추적)·K3(`.agents/` 거버넌스)가 겹쳐 파일 단위로 한 번도 안 본다 — ④-3 의 「폴더 단위 면제 금지」와 같은 구멍이다. 2026-09-28 App_Example 실측: `guards/{api,db,test}_guard.config.md` 3개가 7-16 복사 이후 **전역과 차이 0줄 · 프로젝트 안 참조 0**(템플릿이 만들라던 `check_migrations.js` 도 없음)이었는데, 전수 점검 두 번을 통과하고 사용자가 폴더를 지목해서야 나왔다.
 - 사본마다 **전역 원본 대비 차이**와 **프로젝트 안 참조**(코드·설정·CLAUDE.md·docs — 이력 기록 제외, ④-4 와 같은 잣대)를 함께 본다:
 
   | 원본과 | 참조 | 판정 |
@@ -127,14 +127,14 @@ done > "$WORK/cat-13.txt"
   형태**(`<stem>.config` · `{…,<short>,…}_guard.config`)만 센다. 실기 결과: 현재 저장소 오탐 0 · 복사로 끝난 3개 3/3 검출.
 ```bash
 for f in $(find .agents -type f -name "*.md" ! -path "*/governance/R_*" ! -path "*/governance/A_*"); do
-  b=$(basename "$f"); g=$(ls ~/.agents/tools/templates/"$b" ~/.agents/governance/"$b" 2>/dev/null | head -1)
+  b=$(basename "$f"); g=$(ls ${CLAUDE_SKILL_DIR}/shared/tools/templates/"$b" ${CLAUDE_SKILL_DIR}/shared/governance/"$b" 2>/dev/null | head -1)
   [ -n "$g" ] || continue
   d=$(diff "$f" "$g" | grep -c '^[<>]')
   stem=${b%%.*}; short=${stem%%_*}   # arch_guard.config.md → arch_guard · arch
   r=$(grep -rlE "${stem}\.config|[{,]${short}[,}][^ ]*_guard\.config" . --exclude-dir=node_modules --exclude-dir=.git 2>/dev/null | grep -v -x "./$f" | grep -vE 'DECISIONS.yaml|WALKTHROUGH.md|STATE.yaml' | wc -l | tr -d ' ')
   [ "$d" = 0 ] && [ "$r" = 0 ] && echo "적응 안 된 벤더링 사본(참조 0): $f"
 done > "$WORK/cat-14.txt"
-for f in .agents/governance/R_*.md .agents/governance/A_*.md; do g=~/.agents/governance/$(basename "$f")
+for f in .agents/governance/R_*.md .agents/governance/A_*.md; do g=${CLAUDE_SKILL_DIR}/shared/governance/$(basename "$f")
   [ -f "$g" ] && ! diff -q "$f" "$g" >/dev/null && echo "거버넌스 사본이 전역과 다름: $f"; done >> "$WORK/cat-14.txt"
 ```
 
@@ -297,5 +297,5 @@ done >> "$WORK/cat-11.txt"
 
 ```bash
 # 게이트 — 파이프 뒤에서 읽지 않는다(`| tail` 을 붙이면 tail 의 0 을 읽는다 · 같은 실행에서 실패를 통과로 읽었다)
-python3 ~/.agents/tools/optimize_space_trace.py need "$WORK"; echo "need=$?"     # 0 통과 · 1 실패 · 3 검사 못 함
+python3 ${CLAUDE_SKILL_DIR}/shared/tools/optimize_space_trace.py need "$WORK"; echo "need=$?"     # 0 통과 · 1 실패 · 3 검사 못 함
 ```

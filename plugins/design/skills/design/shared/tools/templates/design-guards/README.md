@@ -37,7 +37,7 @@ Web_Example 의 `responsive-guard.mjs`·`design-runtime-guard.mjs`·`bundle-budg
    워크플로가 필요한 경우는 **브라우저·에뮬레이터가 있어야만 되는 검사**(반응형 기하 회귀·터치 타겟 실측·
    대비 측정)를 함께 돌릴 때뿐이며, 그때도 **정적 검사는 CI 잡에서 뺀다.**
 6. 배치를 프로젝트 `CLAUDE.md` 「자동화 배치」 표에 적고 **대조한다**:
-   `python3 ~/.agents/tools/automation_scan.py --strict <프로젝트 경로>` → 중복·미등재면 `exit 1`.
+   `python3 ${CLAUDE_SKILL_DIR}/shared/tools/automation_scan.py --strict <프로젝트 경로>` → 중복·미등재면 `exit 1`.
    > ★ 2026-08-29 실측 — 이 템플릿의 옛 5단계가 CI 설치를 의무화한 결과, 세 프로젝트
    > (Web_Example·App_Example·App_Example)에서 **같은 검사가 빌드·CI·로컬 훅 3곳**에 있었다.
    > 규칙은 처음부터 옳았고(§6-1), 이 템플릿이 그 규칙과 반대로 지시하고 있었다.

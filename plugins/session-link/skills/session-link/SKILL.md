@@ -15,7 +15,7 @@ allowed-tools: Bash, Read, Edit, Write, AskUserQuestion
 남기는 것은 ⓐ 과거 노트 끝의 「이어짐」 한 줄과 ⓑ 링크 대기 파일뿐이다.
 
 ## 고정 경로 (SSoT — `/session-note` 와 같은 자리를 본다)
-- 세션 노트: `~/Library/Mobile Documents/iCloud~md~obsidian/Documents/3.Development/1.History/`
+- 세션 노트: `python3 ${CLAUDE_SKILL_DIR}/shared/tools/note_index.py where` 가 알려 주는 폴더(맥 기본: iCloud 옵시디언 볼트의 `3.Development/1.History/`). 종료 3(없음)이면 사용자에게 노트 폴더를 한 번 묻고 `~/.config/claude-skills/session-notes.json` 에 `{"root": "<3.Development 폴더>"}` 로 적는다
   (iCloud 경로 — 셸에서 반드시 따옴표로 감싼다.)
 - 대화 기록: `~/.claude/projects/<슬러그>/<세션ID>.jsonl`
 - 링크 대기: `~/.claude/session-links/<세션ID>.md` (`/session-note` 가 `## 관련` 에 병합하고 **소비 표시**를 남긴다 — 지우지 않는다)
@@ -36,7 +36,7 @@ PROJ=$(basename "$(pwd)")                              # 예: App_Example
 KEY=$(echo "$PROJ" | sed 's/.*[_-]//' | tr 'A-Z' 'a-z')  # 예: exampleb — 프로젝트가 이사했을 때를 위한 핵심어
 SLUG=$(pwd | sed 's/[^A-Za-z0-9]/-/g')
 SID=$(basename "$(ls -t ~/.claude/projects/"$SLUG"/*.jsonl 2>/dev/null | head -1)" .jsonl)
-HIST="~/Library/Mobile Documents/iCloud~md~obsidian/Documents/3.Development/1.History"
+HIST="$(python3 ${CLAUDE_SKILL_DIR}/shared/tools/note_index.py where)"
 ```
 - **`$SID` 는 현재 세션이다. 후보에서 반드시 뺀다** — 자기 자신을 이어받을 수는 없다.
 - 시작 시 **소비되지 않은 대기 파일**이 있으면 그 사실을 한 줄로 알린다
@@ -46,7 +46,7 @@ HIST="~/Library/Mobile Documents/iCloud~md~obsidian/Documents/3.Development/1.Hi
   ```
 
 ### 2) 후보 모으기 — 두 갈래를 합친다
-⚠️ **History 경로에는 공백이 있다**(`Library/Mobile Documents`). `grep -l ... | xargs ls -t` 는 공백에서
+⚠️ **History 경로에는 공백이 있을 수 있다**(맥 기본 자리는 `Library/Mobile Documents`). `grep -l ... | xargs ls -t` 는 공백에서
 쪼개져 **한 건도 못 찾는다** — 실측으로 걸렸다. 반드시 `tr '\n' '\0' | xargs -0` 을 쓴다.
 
 **ⓐ 정리된 세션(옵시디언 노트)**

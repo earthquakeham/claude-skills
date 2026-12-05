@@ -7,6 +7,8 @@ allowed-tools: Bash, Read, Edit, AskUserQuestion
 
 > 이 스킬의 폴더는 `${CLAUDE_SKILL_DIR}` 다. 함께 든 다른 문서·스크립트에 적힌 `${CLAUDE_SKILL_DIR}` 는 이 경로로 바꿔 읽고 실행한다(그 파일들에서는 자동으로 바뀌지 않는다).
 
+> 글에 적힌 `<작업 폴더>` 는 사용자가 프로젝트들을 모아 둔 폴더다(모르면 한 번 묻는다). `<설정 저장소>` 는 사용자가 설정을 백업해 두는 저장소, `<공용 규칙 폴더>`·`<공용 도구 폴더>` 는 여러 스킬이 함께 쓰는 규칙·도구 폴더다(없으면 그 단계를 건너뛰고 알린다).
+
 # /optimize-space — 폴더 정리·구조 준수·최적화 게이트
 
 ## 의도
@@ -44,7 +46,7 @@ allowed-tools: Bash, Read, Edit, AskUserQuestion
 
 ### 0) 범위·안전 확정 (Path & Safety)
 - 대상 폴더를 절대 경로로 확정하고 사용자에게 한 줄로 확인한다.
-- **루트 보호 — 프로젝트 컨테이너 절대 제외 (게이트·MUST)**: 대상이 워크스페이스 최상위(`~/coding`) 또는 홈(`~`)이면, **프로젝트 컨테이너(`projects/`) 전체를 분석·후보·삭제 대상에서 철저히 제외한다.** 루트가 소유한 나머지(`design/`·`learning/`·`docs/`·`scripts/`·`assets/`·`config/`·루트 파일)만 전수 조사한다. 그 외 대상은 지정 폴더와 모든 하위를 전수 조사한다.
+- **루트 보호 — 프로젝트 컨테이너 절대 제외 (게이트·MUST)**: 대상이 워크스페이스 최상위(`<작업 폴더>`) 또는 홈(`~`)이면, **프로젝트 컨테이너(`projects/`) 전체를 분석·후보·삭제 대상에서 철저히 제외한다.** 루트가 소유한 나머지(`design/`·`learning/`·`docs/`·`scripts/`·`assets/`·`config/`·루트 파일)만 전수 조사한다. 그 외 대상은 지정 폴더와 모든 하위를 전수 조사한다.
 
   | 무엇을 | 어떻게 |
   | :--- | :--- |
@@ -203,7 +205,7 @@ ls pnpm-workspace.yaml turbo.json 2>/dev/null; grep -l '"workspaces"' package.js
 # S3 판정 — 툴체인 관례·표준·산출물 폴더를 먼저 걷어낸 뒤 남은 형제를 센다(안 걸러내면 정상 단일이 S3 오탐)
 ls -d */ 2>/dev/null | sed 's|/$||' | grep -vxE '(frontend|backend|app|android|ios|apps|packages|firmware|hardware|supabase|shared|store|main|components|managed_components|src|lib|include|Core|Drivers|Middlewares|boards|test|tests|gradle|docs|doc|scripts|assets|dist|device|config|temporary|public|build|out|node_modules|__pycache__|\..*)'
 ```
-- ⚠️ **판정 기준 한 줄**: S3 형제 = **표준이 이름을 정해 준 폴더가 아닌, 프로젝트가 스스로 이름 붙인 독립 빌드 단위**. 역할 폴더(`frontend`·`backend`·`android`…)는 *역할*이지 *변형*이 아니다 — 안 빼면 **정상 웹 프로젝트 7건이 전량 S3 오탐**이었다(실기 2차 · 측정일 2026-08-21 · 대상 `~/coding/projects` 26개 · 재측정은 위 `ls -d */ | grep -vxE …` 를 제외목록 없이 돌려 대조).
+- ⚠️ **판정 기준 한 줄**: S3 형제 = **표준이 이름을 정해 준 폴더가 아닌, 프로젝트가 스스로 이름 붙인 독립 빌드 단위**. 역할 폴더(`frontend`·`backend`·`android`…)는 *역할*이지 *변형*이 아니다 — 안 빼면 **정상 웹 프로젝트 7건이 전량 S3 오탐**이었다(실기 2차 · 측정일 2026-08-21 · 대상 `<작업 폴더>/projects` 26개 · 재측정은 위 `ls -d */ | grep -vxE …` 를 제외목록 없이 돌려 대조).
 - ⚠️ **오탐 방지(2026-08-21 실기 검증에서 4건 발견)**: ⓐ`main/`+`components/` 는 ESP-IDF 관례라 S3 형제가 아니다 ⓑ루트에 스크립트 몇 개뿐이면 **D 가 아니라 B** 다(D 는 독립 실행체가 폴더로 2개 이상) ⓒ**펌웨어 판정을 `sdkconfig`·`prj.conf`·`platformio.ini`·`*.ioc` 넷으로만 하지 않는다** — `firmware/` 폴더 존재 자체 · `*.xn`·`*.xc`(XMOS) · `*.ino` · `west.yml` · `Kconfig*` 도 C 신호이고, 벤더 SDK 는 깊이 3 밖에 있다.
 - **S2(모노레포)면 이하 전 검사의 기준점이 바뀐다** — 플랫폼 폴더 위치(H1.4.2)와 폴더 깊이(H2.3.1)를 **저장소 루트가 아니라 앱 루트(`apps/<앱>/`) 기준**으로 판정한다. 이 보정을 빼면 정상 모노레포가 전부 위반으로 잡힌다.
 - **S2 고유 검사 (H1.7.2)**: ⓐ산출물이 `apps/`·공유 패키지가 `packages/` 이름을 쓰는가(다른 이름이면 개명 제안 — 실측: 웹+앱2+공유를 담은 폴더 이름이 `frontend/` 였다) ⓑ`docs/`·`scripts/`·`.agents/`·루트 문서가 **루트 공용 1벌**인가(앱별 사본이면 위반) ⓒH1.4.9 공용 원본이 `packages/` 아래인가(루트 `shared/` 는 워크스페이스 패키지와 충돌).
@@ -316,7 +318,7 @@ grep -rn "\.\./\.\./" --include="*.py" --include="*.ts" --include="*.tsx" --incl
 **S6. 재생성물 위치 (H2.3.4 — 2026-08-19 신설)**
 - ★ **먼저 `temporary/` 무시 등재를 기계로 본다** — `bash ${CLAUDE_SKILL_DIR}/shared/tools/ensure_temporary_ignored.sh <저장소> --check`.
   종료코드 1 이면 위반(승인표에 「`.gitignore` 등재」를 올린다), 3 이면 「검사 못 함」 칸에 적는다.
-  ⚠️ 2026-10-29 실측: 규칙은 있었는데 만드는 쪽이 확인하지 않아 `~/coding/temporary/` 133개가 「커밋할 변경」으로 떠 있었다.
+  ⚠️ 2026-10-29 실측: 규칙은 있었는데 만드는 쪽이 확인하지 않아 `<작업 폴더>/temporary/` 133개가 「커밋할 변경」으로 떠 있었다.
 - ★★ **`temporary/` 에는 두 갈래가 온다**(pjt-start H2.3.4 · 2026-08-23 확장):
   ㈎ **재생성물**(빌드 산출물·의존성 캐시 — 도구가 다시 만든다) · ㈏ **작업 임시물**(캡처·녹화·
   중간 산출물·스크래치 — 확인이 끝나면 쓸모없다). 아래 재배치는 ㈎ 이야기지만, **자리는 같다.**
@@ -487,7 +489,11 @@ PY
 승인된 항목만 다음 우선순위로 처리:
 1. **git 추적 파일** → `git rm` / `git mv` (이력 보존). 로컬 수정으로 거부되면 후보가 정식본과 동일함을 `diff`로 재확인한 뒤에만 `git rm -f`.
 2. **그 외 파일** → 영구 삭제 금지, **휴지통 이동 우선**:
-   - `osascript -e 'tell application "Finder" to delete (POSIX file "<절대경로>")'` (복구 가능, Finder 휴지통에 표시)
+   - 운영체제별 휴지통 이동(`uname` 으로 고른다):
+     - macOS: `osascript -e 'tell application "Finder" to delete (POSIX file "<절대경로>")'` (복구 가능, Finder 휴지통에 표시)
+     - Linux: `gio trash "<절대경로>"` (없으면 `trash-put`) — 검증은 종료코드 0 + 원래 자리에 없음
+     - Windows(Git Bash): `powershell -NoProfile -Command "Add-Type -AssemblyName Microsoft.VisualBasic; [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteFile('<절대경로>','OnlyErrorDialogs','SendToRecycleBin')"` — 폴더는 DeleteDirectory
+     - 아래 반환값 검증은 macOS 의 것이다.
    - **반환값을 버리지 않는다(`>/dev/null` 금지).** 성공하면 `document file <이름> of item .Trash of folder <사용자> ...` 를 출력하는데, **이것이 휴지통 이동의 유일한 실증**이다.
    - ⚠ **`ls ~/.Trash` 로 검증하지 않는다.** macOS 보안(TCC)이 Finder 아닌 프로세스의 읽기를 막아 `Operation not permitted` 또는 0건을 돌려준다 — 2026-08-08 실측에서 항목 12개가 있는 휴지통을 "비었다"고 오판해 *복구 불가로 지웠다*고 잘못 보고할 뻔했다. 검증은 위 반환값으로 한다.
    - 위 방법 불가 시에만 사용자에게 영구 삭제 여부를 재확인.

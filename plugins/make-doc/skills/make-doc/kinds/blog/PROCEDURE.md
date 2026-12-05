@@ -162,7 +162,7 @@ AskUserQuestion 으로 **한 번에** 묻는다. 답을 받으면 이후로는 �
 - 계산에 넣은 조건 값은 **「예시」임을 명시**한다
 - 특정 기업·제품 실명을 공정 조건과 함께 쓰지 않는다
 - **문헌의 문장을 그대로 옮기지 않는다** — 값과 결론만 가져와 내 문장으로. 공개 자료라도 베끼면 저작권 다툼이 된다(content-standards §8)
-- 문체는 R_Writing_Style(`~/.agents/governance/`)을 따른다(번역투·상투어·줄표·낫표 한도) 〔6단계 9번 check_ai_tells.py 종료코드〕
+- 문체는 R_Writing_Style(`${CLAUDE_SKILL_DIR}/shared/governance/`)을 따른다(번역투·상투어·줄표·낫표 한도) 〔6단계 9번 check_ai_tells.py 종료코드〕
 
 ### 5 · 도해
 

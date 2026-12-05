@@ -17,7 +17,7 @@ allowed-tools: Bash, Read, Write, Edit, AskUserQuestion
 - **원본은 검사가 통과한 뒤에만, 동의받은 것만 지운다**(2026-11-19 사용자 결정 — 보관하지 않고 삭제). iCloud 노트는 git 이 아니어서 지우면 되돌릴 수 없다.
 
 ## 고정 경로
-- 노트: `~/Library/Mobile Documents/iCloud~md~obsidian/Documents/3.Development/1.History/` (공백 경로 — 따옴표 필수)
+- 노트: `python3 ${CLAUDE_SKILL_DIR}/shared/tools/note_index.py where` 가 알려 주는 폴더(맥 기본: iCloud 옵시디언 볼트의 `3.Development/1.History/`). 종료 3(없음)이면 사용자에게 노트 폴더를 한 번 묻고 `~/.config/claude-skills/session-notes.json` 에 `{"root": "<3.Development 폴더>"}` 로 적는다 (공백이 있을 수 있다 — 따옴표 필수)
 - 공용 도구: `python3 ${CLAUDE_SKILL_DIR}/shared/tools/note_index.py` — 노트 형식 v2·명령·종료코드의 정본은 이 파일 머리 설명이다.
 - 이름 대응표: `1.History/_redirects.json` (옛 이름 → 지금 이름. 도구가 쓴다)
 
@@ -25,7 +25,7 @@ allowed-tools: Bash, Read, Write, Edit, AskUserQuestion
 
 ### 0) 대상과 기준선
 ```bash
-HIST="~/Library/Mobile Documents/iCloud~md~obsidian/Documents/3.Development/1.History"
+HIST="$(python3 ${CLAUDE_SKILL_DIR}/shared/tools/note_index.py where)"
 PROJ="${ARGUMENTS:-$(basename "$(pwd)")}"
 { grep -l "^project: $PROJ\$" "$HIST"/*.md; ls "$HIST"/*_"$PROJ"_*.md; } 2>/dev/null | sort -u
 python3 ${CLAUDE_SKILL_DIR}/shared/tools/note_index.py check; echo "check=$?"
@@ -86,7 +86,7 @@ python3 ${CLAUDE_SKILL_DIR}/shared/tools/note_index.py check --before "$SNAP"; e
 ### 7) 뒤처리
 ```bash
 python3 ${CLAUDE_SKILL_DIR}/shared/tools/analysis_note.py recount; python3 ${CLAUDE_SKILL_DIR}/shared/tools/analysis_note.py verify; echo "verify=$?"
-cd "~/Library/Mobile Documents/iCloud~md~obsidian/Documents" && python3 ".claude/skills/project-hubs/scripts/generate_hubs.py"
+V="$(dirname "$(dirname "$HIST")")"; [ -f "$V/.claude/skills/project-hubs/scripts/generate_hubs.py" ] && (cd "$V" && python3 ".claude/skills/project-hubs/scripts/generate_hubs.py")   # 볼트에 허브 생성기가 있으면
 python3 ${CLAUDE_SKILL_DIR}/shared/tools/note_index.py check; echo "check=$?"
 ```
 - `recount` 는 근거 링크를 지금 노트 이름으로 다시 만든다. `verify` 가 1 이면 보고한다(원칙 정리는 `/session-analysis` 몫).

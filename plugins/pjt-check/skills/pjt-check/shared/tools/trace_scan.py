@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """산출물↔실물 추적성 스캐너 — `/pjt-check` 의 결정적 판정층.
 
-설계서: ~/dotfiles/docs/claude/specs/2026-08-03-pjt-check-design.md
+설계서: <설정 저장소>/docs/claude/specs/2026-08-03-pjt-check-design.md
 
 무엇을 보나 (기계가 판정 가능한 것만):
   축 A  스키마 — 표·컬럼은 이름이 곧 식별자라 별도 추적 ID 없이 검사된다.

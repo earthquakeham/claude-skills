@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """/simulation 전수 대조 — «전체 목록»의 모든 줄에 판정과 증거가 붙었는가.
 
-쓰임   python3 ~/.agents/tools/sim_coverage.py <coverage.json>      # 대조 + 항목별 요약
-       python3 ~/.agents/tools/sim_coverage.py --selftest
+쓰임   python3 ${CLAUDE_SKILL_DIR}/shared/tools/sim_coverage.py <coverage.json>      # 대조 + 항목별 요약
+       python3 ${CLAUDE_SKILL_DIR}/shared/tools/sim_coverage.py --selftest
 
 종료코드  0 통과 · 1 실패(빈 줄·증거 없음·등록 안 된 모름) · 3 모름(파일 없음·고른 항목의 목록이 비었음)
 

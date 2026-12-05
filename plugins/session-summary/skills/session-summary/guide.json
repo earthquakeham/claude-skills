@@ -44,7 +44,7 @@
   }
  ],
  "needs": [
-  "Obsidian 볼트(iCloud 안의 3.Development/1.History 폴더)",
+  "노트 폴더(옵시디언 볼트 같은 마크다운 폴더). 맥은 iCloud 옵시디언이 기본이고, 다른 자리는 처음에 묻고 ~/.config/claude-skills/session-notes.json 에 적습니다",
   "Python 3(뒤처리 도구는 PyYAML 도 씁니다)",
   "macOS"
  ],

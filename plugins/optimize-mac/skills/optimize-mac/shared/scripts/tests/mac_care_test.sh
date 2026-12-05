@@ -59,7 +59,7 @@ want_kb=$(du -sk "$R$H_C/.Trash/a.bin" | awk '{print $1}')
 t_true "마지막 줄 TOTAL_KB 일치" '[ "$(tail -1 "$OUT")" = "TOTAL_KB=$want_kb" ]'
 
 echo "# T2 금지구역 → 65, 아무것도 안 옮김"
-t_rc "B user_caches 로 ~/coding 하위 → 65" 65 "$FIX" apply --grade B user_caches "$H/coding/foo/node_modules"
+t_rc "B user_caches 로 <작업 폴더> 하위 → 65" 65 "$FIX" apply --grade B user_caches "$H/coding/foo/node_modules"
 t_true "node_modules 그대로" '[ -f "$H/coding/foo/node_modules/m.js" ]'
 t_rc "B dot_cache 로 홈 밖(/usr) → 65" 65 "$FIX" apply --grade B dot_cache /usr/share
 t_rc "B user_caches 로 다른 루트(.cache) → 65" 65 "$FIX" apply --grade B user_caches "$H/.cache/uv"

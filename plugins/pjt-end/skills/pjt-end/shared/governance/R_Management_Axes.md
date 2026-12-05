@@ -29,7 +29,7 @@ description: "7축 관리 모델 — 7개 관리축 × 5단계 절차의 단일 
 | ⑥ | 보안 | `security` | `/security-apply`(STRIDE) | `security_guard` | `/security-check`·§2.7 | **완전(①~⑤)** |
 | ⑦ | 테스트 | `testing` | (테스트 계획 — 미배정★) | `test_guard` | pjt_end §2.7 | 3단계(③④) |
 
-- **가드 템플릿 정본**: `~/.agents/tools/templates/<axis>_guard.config.md` (full 수준에서 build/CI 연결·작동 검증 필수).
+- **가드 템플릿 정본**: `${CLAUDE_SKILL_DIR}/shared/tools/templates/<axis>_guard.config.md` (full 수준에서 build/CI 연결·작동 검증 필수).
 - **전용 스킬**: 디자인·보안 2축만(`*_apply`/`*_check`). 나머지는 가드 템플릿 + pjt 흡수("값 하는 곳에만" 원칙).
 
 ## rigor 수준 → 5단계 적용

@@ -101,4 +101,4 @@ description: "프로젝트 완료 및 품질 점검 (기준 문서 기반 최종
 ---
 
 ## 🧹 Cleanup
-- `rm -f "~/coding/pjt_end_plan.md"`
+- `rm -f "<작업 폴더>/pjt_end_plan.md"`

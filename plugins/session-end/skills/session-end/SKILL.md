@@ -9,6 +9,7 @@ allowed-tools: Skill, Read, Edit, Bash, AskUserQuestion
 
 ## 의도
 세션을 닫기 전, (1) `/session-note`로 이번 세션을 옵시디언 히스토리에 남기고 (2) 다음 세션이 처음부터 다시 설명 들을 필요 없이 곧바로 이어받을 수 있도록 **인계 메모**를 작성한다. 인계 메모는 사용자가 다음 세션 시작 메시지에 그대로 붙여넣어 쓰는 것을 전제로 한다.
+노트 폴더는 `/session-note` 와 같다(`python3 ${CLAUDE_SKILL_DIR}/shared/tools/note_index.py where` · 설정 `~/.config/claude-skills/session-notes.json`). 노트 앱이 없어도 인계 메모는 쓴다.
 
 ## 실행 절차
 ### 1) 세션 기록 저장 — session-note 실행
