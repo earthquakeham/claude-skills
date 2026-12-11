@@ -1,0 +1,28 @@
+# docs/rigor.yaml — 7축 관리 수준 (rigor matrix)
+# 생성: /pjt-start §1-1.5 (스마트 제안→사용자 확정) · 소비: /pjt-end (감사 깊이) · 재조정: 게이트·트리거
+#
+# 수준(level) — 5절차(①의도파악 ②생성 ③진행중강제 ④검사 ⑤보완)에 대한 적용 깊이:
+#   off       : 해당 없음 — 전 절차 생략
+#   light     : ④검사만 (종료 시 1회 감사). 생성·강제 없음.
+#   standard  : ①②④⑤ (의도→생성→검사→보완). 기계 강제(③) 없음.
+#   full      : 전 5절차 + ③ 진행중 강제(가드를 build/CI에 연결해 위반 자동 차단).
+#
+# 프리셋(preset) — 매트릭스 기본값을 한 번에 채운 뒤 항목별 override:
+#   prototype  : 대부분 off/light (빠른 학습 우선, 과설계 금지)
+#   mvp        : 핵심 축 standard, 위험 축(보안 등) full
+#   production : 적용 축 전부 full
+
+preset: mvp        # prototype | mvp | production | custom
+
+units:
+  ia_ux:        { level: light,    reason: "" }   # ① 정보구조·User Flow
+  design:       { level: standard, reason: "" }   # ② UI (design_apply/design check)
+  data_db:      { level: standard, reason: "" }   # ③ ERD·스키마 (db_guard)
+  architecture: { level: light,    reason: "" }   # ④ 시스템 구성 (arch_guard)
+  api_contract: { level: standard, reason: "" }   # ⑤ API 명세·계약 (api_guard)
+  security:     { level: standard, reason: "" }   # ⑥ 위협모델·통제 (security_apply/check)
+  testing:      { level: standard, reason: "" }   # ⑦ 테스트·품질 (test_guard)
+
+# 재조정 이력 — 게이트·트리거 시점에만 변경, 사유 기록(추적성)
+changelog:
+  # - { at: gate1, unit: security, from: standard, to: full, why: "결제 모듈 추가(PCI 노출)" }

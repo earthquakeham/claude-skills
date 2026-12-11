@@ -1,0 +1,8 @@
+{
+  "name": "optimize-mac",
+  "description": "맥을 다섯 축으로 진단하고, 지우지 않고 보관소로 옮겨 정리합니다.",
+  "author": {
+    "name": "earthquakeham"
+  },
+  "license": "MIT"
+}

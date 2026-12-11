@@ -1,0 +1,483 @@
+<title>__PROJECT__ 입구 여정</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* 배치: 위에 요약 띠 → 축 고르기 → 줄 카드 목록 → 아래 고정 실행 막대. 표 대신 카드라 폰 폭에서도 세 칸(기준·웹·앱)이 접힌다. */
+:root {
+  --bg: #f4f5f7; --surface: #ffffff; --ink: #1d2330; --muted: #5d6677; --line: #dde1e8;
+  --accent: #2f4a7a; --accent-ink: #ffffff; --accent-soft: #e6ecf6;
+  --ok: #2f7a4f; --ok-soft: #e3f2e9; --warn: #9a6200; --warn-soft: #fbf0d9; --bad: #a33a3a; --bad-soft: #f8e3e3;
+  --f-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --r: 10px; --gap: 12px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12151b; --surface: #1b2029; --ink: #e7eaf0; --muted: #9aa3b4; --line: #2c3340;
+  --accent: #8fb0e8; --accent-ink: #0f1520; --accent-soft: #1f2b40;
+  --ok: #7cc79a; --ok-soft: #173024; --warn: #e2b25a; --warn-soft: #33270f; --bad: #ec8f8f; --bad-soft: #3a1c1c; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12151b; --surface: #1b2029; --ink: #e7eaf0; --muted: #9aa3b4; --line: #2c3340;
+  --accent: #8fb0e8; --accent-ink: #0f1520; --accent-soft: #1f2b40;
+  --ok: #7cc79a; --ok-soft: #173024; --warn: #e2b25a; --warn-soft: #33270f; --bad: #ec8f8f; --bad-soft: #3a1c1c; color-scheme: dark }
+* { box-sizing: border-box }
+html { font-size: 18px }
+body { background: var(--bg); color: var(--ink); font: 1rem/1.6 var(--f-body); }
+.wrap { width: 100%; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 140px; display: grid; gap: 20px }
+h1 { font-size: 2rem; line-height: 1.3; margin: 0; text-wrap: balance }
+.sub { color: var(--muted); margin: 4px 0 0 }
+.mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums }
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--gap) }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px }
+.tile b { display: block; font-size: 1.5rem; font-variant-numeric: tabular-nums }
+.tile span { color: var(--muted); font-size: .85rem }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.chipbtn { font: inherit; font-size: .9rem; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 6px 14px; cursor: pointer }
+.chipbtn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent) }
+.chipbtn:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+label.toggle { display: inline-flex; gap: 6px; align-items: center; font-size: .9rem; color: var(--muted); margin-left: auto }
+.list { display: grid; gap: var(--gap) }
+.row { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; display: grid; gap: 10px; min-width: 0 }
+.head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.head h3 { margin: 0; font-size: 1.05rem; flex: 1 1 200px; min-width: 0 }
+.id { font-family: var(--f-mono); font-size: .8rem; color: var(--muted) }
+.no { font: 700 1rem var(--f-mono); color: var(--accent); min-width: 1.6em }
+.pill { font-size: .78rem; font-weight: 600; border-radius: 999px; padding: 2px 10px; white-space: nowrap }
+.v-있음 { background: var(--ok-soft); color: var(--ok) } .v-다름 { background: var(--warn-soft); color: var(--warn) } .v-없음 { background: var(--bad-soft); color: var(--bad) }
+.s { background: var(--accent-soft); color: var(--accent) }
+.cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px }
+@media (max-width: 720px) { .cols { grid-template-columns: 1fr } }
+.col { min-width: 0 } .col h4 { margin: 0 0 2px; font-size: .75rem; letter-spacing: .04em; color: var(--muted); font-weight: 600 }
+.col p { margin: 0; overflow-wrap: anywhere }
+.txt summary { cursor: pointer; color: var(--muted); font-size: .85rem }
+.basis, .action { margin: 0; font-size: .92rem; overflow-wrap: anywhere }
+.basis b, .action b { color: var(--muted); font-weight: 600; margin-right: 6px }
+.plat { justify-self: start; display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; align-self: start }
+.plat button { font: inherit; font-size: .85rem; font-weight: 600; padding: 4px 14px; border: 0; background: var(--surface); color: var(--muted); cursor: pointer }
+.plat button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink) }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px }
+@media (max-width: 720px) { .pair { grid-template-columns: 1fr } }
+/* 가로로 긴 사진(웹)은 위아래로 — 좌우로 두면 둘 다 작아진다(2026-11-16 사용자 지시 «상황에 따라 최적화») */
+.pair.stack { grid-template-columns: 1fr }
+.pair.stack .shots.web img { width: 440px }
+.pair .none { margin: 0; font-size: .85rem; color: var(--muted) }
+/* 비교 묶음의 경계 — 상자 하나 = 한 앱(2026-11-16 사용자 지시 «경계와 그룹이 명확하지 않다») */
+.grp { min-width: 0; background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--muted); border-radius: var(--r); padding: 10px 12px }
+.grp.mine { border-left-color: var(--accent) }
+.grp h4 { margin: 0 0 8px; font-size: .9rem; color: var(--ink); font-weight: 700 }
+.grp h4 small { margin-left: 6px; font-weight: 400; color: var(--muted) }
+.shots { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px }
+.shots button { border: 1px solid var(--line); border-radius: 6px; padding: 0; background: none; cursor: zoom-in; flex: 0 0 auto }
+.shots img { display: block; width: 150px; height: auto; border-radius: 6px }
+.shots.web img { width: 320px }
+.shots small { display: block; font-size: .7rem; color: var(--muted); text-align: center }
+.blk { border-top: 1px solid var(--line); padding-top: 10px; display: grid; gap: 8px }
+.blk > h4 { margin: 0; font-size: .95rem; font-weight: 700; color: var(--ink) }
+.blk .ok { margin: 0; color: var(--muted) }
+.op { font: inherit; width: 100%; min-height: 64px; resize: vertical; box-sizing: border-box; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--bg); color: var(--ink) }
+.op:focus { outline: 2px solid var(--accent); outline-offset: 1px }
+.row.has-op { border-color: var(--accent) }
+.pt { margin: 4px 0 0; font-weight: 700; display: flex; flex-wrap: wrap; gap: 6px; align-items: center }
+.iss { display: grid; gap: 4px }
+.iss + .iss { border-top: 1px dashed var(--line); padding-top: 8px }
+.row.folded > .blk { display: none }
+.row.folded:not(.has-op) { opacity: .7 }
+.row .head { cursor: pointer }
+.foldmark { font-size: .8rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px }
+.foldmark.on { color: var(--accent-ink); background: var(--accent); border-color: var(--accent) }
+.dock { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--line);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-top: 10px; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 5 }
+.dock .in { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.dock .count { color: var(--muted); font-size: .9rem; flex: 1 1 160px }
+.btn { font: inherit; font-weight: 600; border-radius: 8px; padding: 9px 16px; cursor: pointer; border: 1px solid var(--accent); background: var(--surface); color: var(--accent) }
+.btn.primary { background: var(--accent); color: var(--accent-ink) }
+.btn:disabled { opacity: .45; cursor: not-allowed }
+/* 눌렀는지 보이게 — 누르는 순간 눌림, 복사되면 초록 «✓ 복사했습니다», 못 하면 빨강(2026-11-16 사용자 지시) */
+.btn:active:not(:disabled) { transform: translateY(1px) scale(.98) }
+.btn.done { background: var(--ok); border-color: var(--ok); color: var(--surface) }
+.btn.fail { background: var(--bad); border-color: var(--bad); color: var(--surface) }
+dialog { border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); max-width: min(560px, calc(100vw - 32px)); padding: 18px }
+dialog::backdrop { background: rgb(0 0 0 / .5) }
+dialog pre { white-space: pre-wrap; font: .85rem/1.55 var(--f-mono); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px; max-height: 50vh; overflow: auto }
+dialog .acts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end }
+.state { font-size: .9rem; color: var(--muted); margin: 8px 0 }
+.big img { max-width: 100%; max-height: 75vh; display: block; margin: 0 auto }
+.card4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--gap) }
+.card4 .tile ul { margin: 6px 0 0; padding-left: 18px; font-size: .9rem }
+.card4 .tile li { margin-bottom: 8px }
+.card4 .why { display: block; color: var(--muted); font-size: .85rem; overflow-wrap: anywhere }
+@media (prefers-reduced-motion: no-preference) { .row { transition: border-color .15s } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1 id="title"></h1>
+    <p class="sub" id="sub"></p>
+  </header>
+
+  <section class="summary" id="summary" aria-label="요약"></section>
+
+  <section aria-label="확정 카드">
+    <h2 style="font-size:1.05rem;margin:0 0 8px">한눈에 보기 — 칸마다 중요한 순서로 4개까지</h2>
+    <div class="card4" id="card4"></div>
+  </section>
+
+  <div class="bar" role="toolbar" aria-label="축 고르기" id="axes"></div>
+
+  <div class="list" id="list"></div>
+</div>
+
+<div class="dock" role="region" aria-label="실행">
+  <div class="in">
+    <span class="count"><span id="count"></span> · <span id="saved">저장 확인 중…</span></span>
+    <button class="btn primary" id="runAll" type="button" aria-live="polite">의견 복사</button>
+  </div>
+  <div class="in" id="cleanAsk" hidden role="group" aria-labelledby="cleanQ">
+    <span class="count" id="cleanQ"></span>
+    <button class="btn" id="cleanKeep" type="button">남기고 복사</button>
+    <button class="btn primary" id="cleanDel" type="button">지우고 복사</button>
+  </div>
+</div>
+
+<dialog id="send" aria-labelledby="sendTitle">
+  <h2 id="sendTitle" style="margin:0 0 6px;font-size:1.1rem"></h2>
+  <p class="state" id="sendState"></p>
+  <pre id="sendText"></pre>
+  <div class="acts">
+    <button class="btn" id="sendClose" type="button">닫기</button>
+    <button class="btn" id="sendCopy" type="button">글 복사</button>
+    <button class="btn primary" id="sendGo" type="button">Claude 에게 보내기</button>
+  </div>
+</dialog>
+
+<dialog id="zoom" class="big" aria-label="캡처 크게 보기">
+  <img id="zoomImg" alt="">
+  <div class="acts" style="margin-top:10px"><button class="btn" id="zoomClose" type="button">닫기</button></div>
+</dialog>
+
+<script>
+const DATA = /*__DATA__*/null;
+const OPS_KEY = `journey-ops:${DATA?.project}:${DATA?.date}`;
+const ops = new Map((() => { try { return JSON.parse(localStorage.getItem(OPS_KEY) || '[]'); } catch { return []; } })());
+// 제목 줄을 누르면 접고 편다 — 접힌 카드는 의견이 있는지 없는지만 보인다(2026-11-16 사용자 지시)
+const shut = new Set((() => { try { return JSON.parse(localStorage.getItem(OPS_KEY + ':shut') || '[]'); } catch { return []; } })());
+const folded = (id) => shut.has(id);
+const hasOp = (id) => !!(ops.get(id) ?? '').trim();
+// 카드가 합쳐지기 전에 적은 의견(묶인 줄 id)은 대표 카드 의견으로 옮긴다 — 적은 글을 잃지 않게
+function foldOps() {
+  let moved = false;
+  for (const r of DATA.rows) if (r.group && (ops.get(r.id) ?? '').trim()) {
+    const lead = (ops.get(r.group) ?? '').trim();
+    ops.set(r.group, lead ? `${lead}\n[${r.point ?? r.title}] ${ops.get(r.id).trim()}` : `[${r.point ?? r.title}] ${ops.get(r.id).trim()}`);
+    ops.delete(r.id); moved = true;
+  }
+  return moved;
+}
+foldOps();
+const SPLIT_LABEL = { a: '앱을 고친다', b: '스킬이 배운다', c: '그대로 둔다', unknown: '정해 주세요' };
+const AXES = [['all', '전체'], ['step', '단계'], ['method', '로그인 방식'], ['notify', '알람·푸시'], ['extra', '우리 앱에만']];
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const isDiff = (r) => r.verdict !== '있음' || r.axis === 'extra';
+/** 전체 실행에 드는 줄 — 고칠 것·스킬·재검토 + 모름 중 추천이 ⓐ 인 것 */
+
+let axis = 'all';
+let onlyDiff = false; // 처음엔 여정 전체를 순서대로 — 같은 줄이 숨으면 «왜 없지?»가 된다(2026-11-16)
+
+$('title').textContent = `${DATA.project} 입구 여정`;
+$('sub').textContent = `${DATA.date} · 시작 로고부터 온보딩 완료까지 · 웹·앱 · 가입 순서·로그인 방법·알림을 ExampleB(기준 앱)와 견줌${DATA.tInfo ? ' · ExampleB 사진: ' + DATA.tInfo : ''}${DATA.note ? ' · ' + DATA.note : ''}`;
+
+function summary() {
+  const by = (pred) => DATA.rows.filter(pred).length;
+  const tiles = [
+    [by((r) => r.axis !== 'extra' && r.verdict === '있음'), 'ExampleB와 같음'],
+    [by((r) => r.axis !== 'extra' && r.verdict === '다름'), 'ExampleB와 다름'],
+    [by((r) => r.axis !== 'extra' && r.verdict === '없음'), '우리 앱엔 없음'],
+    [by((r) => r.axis === 'extra'), '우리 앱에만 있음'],
+    [by((r) => isDiff(r) && r.split === 'a'), '앱을 고칠 것'],
+    [by((r) => isDiff(r) && r.split === 'b'), '스킬이 배울 것'],
+  ];
+  $('summary').innerHTML = tiles.map(([n, l]) => `<div class="tile"><b>${n}</b><span>${l}</span></div>`).join('');
+  const byId = Object.fromEntries(DATA.rows.map((r) => [r.id, r]));
+  const name = { fix: '1. 앱에서 고칠 것', skill: '2. 스킬이 배울 것', revisit: '3. 예전 결정 다시 보기', unknown: '4. 정해 주셔야 할 것' };
+  $('card4').innerHTML = Object.entries(DATA.card).map(([k, v]) => `<div class="tile"><span>${name[k]}</span>${
+    v.top.length ? `<ul>${v.top.map((id) => `<li><b>${esc(byId[id].title)}</b> <span class="id">${byId[id].no}</span><span class="why">${esc(byId[id].action || byId[id].basis)}</span></li>`).join('')}</ul>` : '<p class="state">없음</p>'
+  }${v.overflow.length ? `<p class="state">그 밖에 ${v.overflow.length}건 — 아래 목록에서 고른다</p>` : ''}</div>`).join('');
+}
+
+function axesBar() {
+  $('axes').innerHTML = AXES.map(([k, l]) => `<button class="chipbtn" type="button" data-axis="${k}" aria-pressed="${axis === k}">${l}</button>`).join('')
+    + `<label class="toggle"><input type="checkbox" id="onlyDiff" ${onlyDiff ? 'checked' : ''}> 다른 것만 보기</label>`;
+}
+
+const plat = new Map(); // 줄마다 앱/웹 — 사진이 있는 쪽을 먼저(2026-11-16 사용자 지시 «카드별로 앱과 웹을 선택»)
+const has = (r, p) => (r.tshots?.[p]?.length ?? 0) + (r.shots?.[p]?.length ?? 0) > 0;
+const platOf = (r) => r.only ?? plat.get(r.id) ?? (has(r, 'app') || !has(r, 'web') ? 'app' : 'web');
+function strip(list, who, p) {
+  return list.length
+    ? `<div class="shots ${p === '웹' ? 'web' : ''}">${list.map((s) => `<button type="button" data-zoom="${esc(s.src)}" aria-label="${who} ${p} 화면 크게 보기"><img src="${s.src}" alt="${who} ${p} ${esc(s.name)}"></button>`).join('')}</div>`
+    : '';
+}
+// 그 갈래 사진이 양쪽 다 있으면 설명 글은 접는다 — 그림이 말하는 것을 되풀이하지 않는다(2026-11-16 사용자 지시)
+const pictured = (r) => { const p = platOf(r); return (r.tshots?.[p]?.length ?? 0) > 0 && (r.shots?.[p]?.length ?? 0) > 0; };
+function shotsHtml(r) {
+  if (!has(r, 'app') && !has(r, 'web') && !r.tnote) return '';
+  const p = platOf(r); const pl = p === 'app' ? '앱' : '웹';
+  const t = r.tshots?.[p] ?? []; const mine = r.shots?.[p] ?? [];
+  return `<div class="plat" role="group" aria-label="사진 갈래">${[['app', '앱'], ['web', '웹']].filter(([k]) => !r.only || r.only === k).map(([k, l]) => `<button type="button" data-plat="${k}" data-row="${r.id}" aria-pressed="${p === k}">${l}</button>`).join('')}</div>
+    <div class="pair${p === 'web' || Math.max(t.length, mine.length) > 4 ? ' stack' : ''}">
+      <div class="grp"><h4>ExampleB ${pl}${t.length ? `<small>${t.length}장</small>` : ''}</h4>${strip(t, 'ExampleB', pl) || `<p class="none">${esc(r.tnote || '사진 없음')}</p>`}</div>
+      <div class="grp mine"><h4>${esc(DATA.project)} ${pl}${mine.length ? `<small>${mine.length}장</small>` : ''}</h4>${strip(mine, DATA.project, pl) || `<p class="none">${esc(r[p] && r[p] !== '—' ? r[p] : '사진 없음')}</p>`}</div>
+    </div>`;
+}
+
+const VORDER = ['있음', '다름', '없음'];
+const membersOf = (r) => [r, ...DATA.rows.filter((x) => x.group === r.id)];
+const pillsOf = (r) => `<span class="pill v-${esc(r.verdict)}">${esc(r.verdict)}</span>
+        ${isDiff(r) ? `<span class="pill s">${SPLIT_LABEL[r.split]}${r.revisit ? ' · 예전 결정 ' + esc(r.revisit) + ' 다시 보기' : ''}${r.split === 'unknown' ? ' · 추천: ' + (r.suggest === 'a' ? '고치기' : '그대로') : ''}</span>` : ''}
+        ${r.impact && isDiff(r) ? `<span class="pill" style="border:1px solid var(--line)">${esc(r.impact)}</span>` : ''}`;
+function cols(r, label) {
+  return `${label ? `<p class="pt">${esc(label)}</p>` : ''}<div class="cols">
+        <div class="col"><h4>ExampleB (기준)</h4><p>${esc(r.base)}</p></div>
+        ${r.only === 'app' ? '' : `<div class="col"><h4>${esc(DATA.project)} 웹</h4><p>${esc(r.web)}</p></div>`}
+        ${r.only === 'web' ? '' : `<div class="col"><h4>${esc(DATA.project)} 앱</h4><p>${esc(r.app)}</p></div>`}
+      </div>`;
+}
+function issue(r, label) {
+  return `<div class="iss">${label ? `<p class="pt">${esc(label)} ${pillsOf(r)}</p>` : ''}
+      ${r.basis ? `<p class="basis"><b>문제</b>${esc(r.basis)}</p>` : '<p class="ok">문제 없음</p>'}
+      ${r.action ? `<p class="action"><b>제안</b>${esc(r.action)}</p>` : ''}</div>`;
+}
+function list() {
+  const cards = DATA.rows.filter((r) => !r.group).filter((r) => membersOf(r).some((m) => (axis === 'all' || m.axis === axis) && (!onlyDiff || isDiff(m))));
+  $('list').innerHTML = cards.map((r) => {
+    const ms = membersOf(r); const many = ms.length > 1;
+    const worst = ms.reduce((w, m) => VORDER.indexOf(m.verdict) > VORDER.indexOf(w.verdict) ? m : w, r);
+    return `
+    <article class="row ${hasOp(r.id) ? 'has-op' : ''} ${folded(r.id) ? 'folded' : ''}" data-id="${r.id}">
+      <div class="head">
+        <span class="no">${r.no}</span>${r.only ? `<span class="pill" style="border:1px solid var(--line)">${r.only === 'app' ? '앱만' : '웹만'}</span>` : ''}
+        <h3>${esc(r.title)}</h3>${folded(r.id) ? `<span class="foldmark ${hasOp(r.id) ? 'on' : ''}">${hasOp(r.id) ? '의견 있음' : '의견 없음'}</span>` : ''}
+        ${many ? `<span class="pill v-${esc(worst.verdict)}">${esc(worst.verdict)}</span><span class="pill" style="border:1px solid var(--line)">보는 점 ${ms.length}개</span>` : pillsOf(r)}
+      </div>
+      <section class="blk"><h4>1. 비교</h4>
+      ${shotsHtml(r)}
+      ${pictured(r) ? '<details class="txt"><summary>글로 보기</summary>' : ''}${ms.map((m) => cols(m, many ? m.point : '')).join('')}${pictured(r) ? '</details>' : ''}</section>
+      <section class="blk"><h4>2. 문제</h4>
+      ${ms.map((m) => issue(m, many ? m.point : '')).join('')}</section>
+      <section class="blk"><h4><label for="op-${r.id}">3. 의견</label></h4>
+      <textarea class="op" id="op-${r.id}" data-op="${r.id}" placeholder="이 항목에 대한 의견 — 비워 두면 반영할 의견이 없는 것으로 본다">${esc(ops.get(r.id) ?? '')}</textarea></section>
+    </article>`;
+  }).join('') || '<p class="state">이 축에는 차이가 없다.</p>';
+  dock();
+}
+
+function dock() {
+  const n = written().length;
+  $('count').textContent = `의견 ${n}개 / 전체 ${DATA.rows.filter((r) => !r.group).length}개`;
+  $('runAll').disabled = n === 0;
+}
+
+/** Claude 에게 보낼 글 — 의견을 적은 항목만, 항목 id·비교·문제를 앞에 둬서 받는 쪽이 그대로 읽는다 */
+// 의견 칸이 빈 카드는 반영할 의견이 없는 것으로 본다 — 보내지 않는다
+const written = () => DATA.rows.filter((r) => !r.group && hasOp(r.id));
+/* 정리 — «의견 복사» 때 temporary/ 의 이 비교용 파일을 지울지 묻고, 답을 복사하는 글에 싣는다(2026-11-16 사용자 지시).
+   페이지는 사용자 컴퓨터의 파일을 못 지운다 — 지우는 것은 글을 받은 Claude 이고, 이 줄이 그 동의다. */
+let cleanChoice = null; // 'delete' | 'keep' | null(묻지 않음)
+const cleanLine = () => !DATA.cleanup || !cleanChoice ? ''
+  : cleanChoice === 'delete'
+    ? `정리: 사용자 동의(의견 복사 때) — 반영(J4·J5)이 끝나면 ${DATA.cleanup.abs} 폴더를 통째로 지운다(이 비교용 캡처·페이지·판정 파일 ${DATA.cleanup.files}개 · 다시 묻지 않는다). 그 전에 쓸 것(판정 파일 등)은 반영에 먼저 쓴다.`
+    : `정리: 사용자 선택 — ${DATA.cleanup.dir} 는 남긴다(지우지 않는다).`;
+function messageParts() {
+  const rs = written();
+  return [
+    `[login-kit 여정 의견] ${DATA.project} ${DATA.date} · 의견 ${rs.length}건(나머지 ${DATA.rows.filter((r) => !r.group).length - rs.length}건은 의견 없음)`,
+    // 받는 쪽이 페이지 없이도 판단하게 «무엇과 비교했나»를 함께 싣는다 — 기준(ExampleB)·지금 웹·앱·근거 자리(2026-11-16 사용자 지시)
+    ...rs.map((r) => [`■ ${r.no}. ${r.title}${r.goal ? ` — 목적: ${r.goal}` : ''}`, ...membersOf(r).map((m) => [
+      `  · ${m.point ? m.point + ' ' : ''}[${m.id}] (${m.verdict})`,
+      m.base ? `    기준(ExampleB): ${m.base}` : '',
+      m.only === 'app' ? '' : `    지금 웹: ${m.web || '—'}`,
+      m.only === 'web' ? '' : `    지금 앱: ${m.app || '—'}`,
+      m.ref ? `    기준 근거: ${m.ref}` : '',
+      m.basis ? `    문제: ${m.basis}` : '    문제: 없음',
+      m.action ? `    제안: ${m.action}` : '',
+    ].filter(Boolean).join('\n')), `  의견: ${ops.get(r.id).trim()}`].join('\n')),
+    '받는 쪽: /login-kit 여정 모드(journey.md) J4(반영)로 진행한다 — «기준 근거» 파일은 ${CLAUDE_SKILL_DIR}/reference/ 에 있다. 뜻이 둘로 읽히는 의견·예전 결정을 뒤집는 의견·서버 설정을 바꾸는 의견은 고치기 전에 한 번에 묻는다. 끝나면 J5 까지.',
+    cleanLine(),
+  ].filter(Boolean);
+}
+const message = () => messageParts().join('\n\n');
+
+/**
+ * 댓글 한 통은 UTF-8 4 KiB 까지다(넘으면 `invalid` — 2026-11-16 실측: 의견 21건이 거절됐다).
+ * 항목 경계에서 나누고, 한 항목이 그래도 크면 글자 단위로 자른다. 줄바꿈·탭 말고 제어 문자는 뺀다.
+ */
+const LIMIT = 3600; // 4096 에서 «(i/n)» 머리와 끝맺음 글 자리를 뺀다
+const bytes = (t) => new TextEncoder().encode(t).length;
+function chunks(parts) {
+  const clean = parts.map((t) => t.replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, ''));
+  const out = [];
+  let cur = '';
+  for (let t of clean) {
+    while (bytes(t) > LIMIT) {
+      let cut = t.length;
+      while (bytes(t.slice(0, cut)) > LIMIT) cut = Math.floor(cut * 0.9);
+      if (cur) { out.push(cur); cur = ''; }
+      out.push(t.slice(0, cut));
+      t = t.slice(cut);
+    }
+    const next = cur ? cur + '\n\n' + t : t;
+    if (bytes(next) > LIMIT) { out.push(cur); cur = t; } else cur = next;
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+
+let comments = null;
+let pendingText = '';
+async function openSend() {
+  pendingText = message();
+  $('sendTitle').textContent = `의견 반영 — ${written().length}건을 보냅니다`;
+  $('sendText').textContent = pendingText;
+  $('sendGo').hidden = true;
+  $('sendState').textContent = '보내는 길을 확인하는 중…';
+  $('send').showModal();
+  let can = 'off';
+  try { if (comments) can = await comments.canSendToClaude(); } catch { can = 'off'; }
+  if (can === 'available') { $('sendGo').hidden = false; $('sendState').textContent = '보내면 이 비교를 연 Claude 세션이 바로 받아 실행합니다.'; }
+  else $('sendState').textContent = ({ writers_only: '편집 권한이 있어야 Claude 에게 보낼 수 있습니다.', no_session: '지금 이 페이지를 지켜보는 Claude 세션이 없습니다.' }[can] ?? '이 화면에서는 바로 보낼 수 없습니다.') + ' 글을 복사해 Claude Code 입력창에 붙여 넣으세요.';
+}
+
+/**
+ * [2026-11-16 사용자 지시] «의견 반영» = 한 번 눌러 복사 → Claude Code 입력창에 붙여 넣는다.
+ * 댓글 보내기는 4 KiB·누른 동작 시간 제한에 걸려 두 번 실패했다 — 복사는 길이 제한이 없다.
+ * 결과는 단추 자체에 보인다(✓ 초록 / 실패 빨강). 클립보드가 막힌 화면에서만 창을 열어 글을 골라 둔다.
+ */
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch {}
+  const ta = document.createElement('textarea');
+  ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch {}
+  ta.remove();
+  return ok;
+}
+let copyTimer = 0;
+async function copyAll() {
+  const b = $('runAll');
+  const n = written().length;
+  const text = message();
+  b.classList.remove('done', 'fail');
+  b.textContent = '복사하는 중…';
+  const ok = await copyText(text);
+  b.classList.add(ok ? 'done' : 'fail');
+  b.textContent = ok ? `✓ 복사했습니다 (${n}건)` : '복사 못 함 — 창에서 직접';
+  $('saved').textContent = ok ? `의견 ${n}건 · ${text.length.toLocaleString()}자를 복사했습니다 — Claude Code 입력창에 붙여 넣으세요` : '이 화면은 클립보드를 막았습니다 — 열린 창에서 글을 복사하세요';
+  clearTimeout(copyTimer);
+  copyTimer = setTimeout(() => { b.classList.remove('done', 'fail'); b.textContent = '의견 복사'; }, 4000);
+  if (!ok) openSend();
+}
+/* 정리할 폴더가 있으면 먼저 묻는다 — 고른 단추의 누름 안에서 복사해야 클립보드가 열린다 */
+$('runAll').addEventListener('click', () => {
+  if (!DATA.cleanup) { copyAll(); return; }
+  $('cleanQ').textContent = `${DATA.cleanup.dir} 에 이 비교용 파일 ${DATA.cleanup.files}개가 있습니다 — 반영이 끝나면 지울까요?`;
+  $('cleanAsk').hidden = false;
+  $('cleanDel').focus();
+});
+const pick = (c) => () => { cleanChoice = c; $('cleanAsk').hidden = true; copyAll(); };
+$('cleanDel').addEventListener('click', pick('delete'));
+$('cleanKeep').addEventListener('click', pick('keep'));
+$('sendClose').addEventListener('click', () => $('send').close());
+$('sendCopy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(pendingText); $('sendState').textContent = '복사했습니다. Claude Code 입력창에 붙여 넣으세요.'; }
+  catch { const r = document.createRange(); r.selectNodeContents($('sendText')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $('sendState').textContent = '글을 골라 두었습니다. 복사해서 붙여 넣으세요.'; }
+});
+$('sendGo').addEventListener('click', async () => {
+  $('sendGo').disabled = true;
+  try {
+    // ⚠️ Claude 에게 보내기는 «누른 그 순간»에 먼저 부른다 — 앞에 다른 쓰기를 기다리면 동작이 식어
+    //    claude_unavailable 로 거절된다(2026-11-16 실측: 첫 통만 쓰이고 보내기가 막혔다).
+    //    그래서 첫 통을 보내 스레드를 Claude 에게 넘기고, 나머지 통은 그 스레드에 이어 붙인다.
+    const cs = chunks(messageParts());
+    const n = cs.length;
+    const tag = (i) => (n === 1 ? '' : `(${i + 1}/${n}) `);
+    const head = n === 1 ? cs[0] : `${tag(0)}${cs[0]}\n\n— 의견은 이 스레드에 ${n}통으로 이어진다. (${n}/${n})까지 다 읽은 뒤 반영한다.`;
+    const { threadId } = await comments.sendToClaude({ anchor: await comments.anchorFor($('runAll')), text: head });
+    for (let i = 1; i < n; i += 1) await comments.reply(threadId, tag(i) + cs[i]);
+    await clearOps();
+    // 보내기에 성공하면 창을 닫는다(2026-11-16 사용자 지시) — 결과는 아래 줄에 남긴다
+    $('send').close();
+    $('saved').textContent = n === 1 ? '보냈습니다 — 답은 댓글과 터미널로 옵니다' : `${n}통으로 나눠 보냈습니다 — 답은 댓글과 터미널로 옵니다`;
+  } catch (e) {
+    $('sendState').textContent = `보내지 못했습니다(${e?.code ?? '알 수 없음'}). 글을 복사해 Claude Code 입력창에 붙여 넣으세요.`;
+  } finally { $('sendGo').disabled = false; }
+});
+
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-axis]');
+  if (a) { axis = a.dataset.axis; axesBar(); list(); return; }
+  const pb = e.target.closest('[data-plat]');
+  if (pb) { plat.set(pb.dataset.row, pb.dataset.plat); list(); return; }
+  const z = e.target.closest('[data-zoom]');
+  if (z) { $('zoomImg').src = z.dataset.zoom; $('zoom').showModal(); }
+});
+$('zoomClose').addEventListener('click', () => $('zoom').close());
+document.addEventListener('change', (e) => {
+  if (e.target.id === 'onlyDiff') { onlyDiff = e.target.checked; list(); return; }
+});
+document.addEventListener('click', (e) => {
+  const h = e.target.closest('.row .head');
+  if (!h || e.target.closest('button, input, label, a')) return;
+  const id = h.closest('.row').dataset.id;
+  shut.has(id) ? shut.delete(id) : shut.add(id);
+  try { localStorage.setItem(OPS_KEY + ':shut', JSON.stringify([...shut])); } catch {}
+  list();
+});
+// 의견 — 적는 대로 모은다. 브라우저 저장은 쓰던 글을 안 잃게 하는 편의일 뿐(보내는 것은 «의견 반영»)
+document.addEventListener('input', (e) => {
+  const id = e.target.dataset?.op;
+  if (!id) return;
+  ops.set(id, e.target.value);
+  e.target.closest('.row')?.classList.toggle('has-op', !!e.target.value.trim());
+  try { localStorage.setItem(OPS_KEY, JSON.stringify([...ops])); } catch {}
+  saveOps();
+  dock();
+});
+// 의견은 «의견 반영»을 누르기 전까지 창을 닫아도 남는다 — 페이지 저장소(db)에 사람마다 한 문서(2026-11-16 사용자 지시)
+let opsDoc = null; let saveTimer = 0;
+function saveOps() {
+  if (!opsDoc) return;
+  clearTimeout(saveTimer);
+  $('saved').textContent = '저장 중…';
+  saveTimer = setTimeout(async () => {
+    try { await opsDoc.set({ ops: Object.fromEntries(ops), at: Date.now() }); $('saved').textContent = '저장됨'; }
+    catch { $('saved').textContent = '저장 못 함 — 이 브라우저에만 남는다'; }
+  }, 700);
+}
+async function clearOps() {
+  ops.clear();
+  try { localStorage.removeItem(OPS_KEY); } catch {}
+  try { if (opsDoc) await opsDoc.set({ ops: {}, at: Date.now() }); } catch {}
+  list();
+}
+(async () => {
+  try {
+    const [db, user] = await Promise.all([window.claude?.use?.('db'), window.claude?.use?.('user')]);
+    const uid = db && user ? await user.id() : null;
+    if (!uid) { $('saved').textContent = '이 브라우저에만 저장된다'; return; }
+    opsDoc = db.doc(`data/users/${uid}/journey-${String(DATA.date).replace(/[^0-9-]/g, '')}`);
+    const snap = await opsDoc.get();
+    const saved = snap.exists ? (snap.data()?.ops ?? {}) : {};
+    let changed = false;
+    for (const [k, v] of Object.entries(saved)) if (typeof v === 'string' && v && !ops.get(k)) { ops.set(k, v); changed = true; }
+    if (foldOps()) { changed = true; saveOps(); }
+    $('saved').textContent = '저장됨';
+    if (changed) list();
+  } catch { $('saved').textContent = '이 브라우저에만 저장된다'; }
+})();
+
+summary(); axesBar(); list();
+(async () => { try { comments = await window.claude?.use?.('comments'); } catch { comments = null; } })();
+</script>

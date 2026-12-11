@@ -1,0 +1,8 @@
+{
+  "name": "legal-kit",
+  "description": "내 앱이 지켜야 할 법 항목을 뽑고, 반영하고, 테스트로 지킵니다.",
+  "author": {
+    "name": "earthquakeham"
+  },
+  "license": "MIT"
+}

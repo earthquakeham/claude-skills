@@ -1,0 +1,8 @@
+{
+  "name": "app-clone",
+  "description": "안드로이드 앱을 아이폰으로(또는 반대로) 옮기고 두 앱을 계속 맞춰 둡니다.",
+  "author": {
+    "name": "earthquakeham"
+  },
+  "license": "MIT"
+}

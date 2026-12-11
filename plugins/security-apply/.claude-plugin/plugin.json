@@ -1,0 +1,8 @@
+{
+  "name": "security-apply",
+  "description": "만들기 전에 지킬 데이터와 막을 위협을 정리합니다.",
+  "author": {
+    "name": "earthquakeham"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software Estimate</title>
+<style>
+  :root{color-scheme:light;--bg:#ffffff;--surface:#fff;--surface-2:#eef3fa;--line:#dcdfe4;--ink:#0b0b0b;--ink-2:#52514e;--ink-3:#7a7974;--brand:#0b3a6e;
+    --labor:#2a78d6;--direct:#eb6834;--cont:#1baf7a;--r1:#2a78d6;--r2:#eb6834;--r3:#1baf7a;--r4:#eda100;--r5:#e87ba4;--r6:#008300;--r7:#6250d6;--r8:#e34948;--opt:#c3c2b7;--tgt:#6250d6}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Helvetica Neue",Arial,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+  .page{max-width:1040px;margin:0 auto;padding:28px 16px 64px}
+  header.doc{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end;border-bottom:3px solid var(--brand);padding-bottom:14px;margin-bottom:22px}
+  header.doc h1{margin:0;font-size:24px;letter-spacing:.02em;color:var(--brand)} header.doc .sub{color:var(--ink-2);margin-top:4px;font-size:15px}
+  .meta{display:grid;grid-template-columns:auto auto;gap:2px 12px;font-size:12.5px;color:var(--ink-2)} .meta b{color:var(--ink);font-weight:600}
+  h2{font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--brand);margin:34px 0 12px;display:flex;align-items:center;gap:10px}
+  h2 .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--brand);color:#fff;font-size:12px}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .tile .k{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)} .tile .v{font-size:24px;font-weight:700;color:var(--brand);margin-top:4px;line-height:1.15} .tile .s{font-size:12px;color:var(--ink-2);margin-top:4px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow-x:auto}
+  .flow{display:grid;grid-template-columns:repeat(7,1fr);align-items:stretch}
+  .flow .step{position:relative;padding:12px 10px 12px 14px;background:var(--surface-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .flow .step:first-child{border-left:1px solid var(--line);border-radius:10px 0 0 10px} .flow .step:last-child{border-right:1px solid var(--line);border-radius:0 10px 10px 0}
+  .flow .step+.step::before{content:"";position:absolute;left:-1px;top:50%;transform:translateY(-50%);border:9px solid transparent;border-left:10px solid var(--surface)}
+  .flow .step .k{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)} .flow .step .v{font-size:16px;font-weight:700;margin-top:2px} .flow .step .s{font-size:11.5px;color:var(--ink-2)}
+  .flow .step.total{background:var(--brand);color:#fff} .flow .step.total .k,.flow .step.total .s{color:#dbe7f7}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink-2);margin:6px 0 12px} .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  svg text{font-family:inherit;fill:var(--ink-2);font-size:12px} svg .lbl{fill:var(--ink);font-weight:600} svg .grid{stroke:var(--line);stroke-width:1} .bar-seg{stroke:var(--surface);stroke-width:2}
+  .tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 9px;border-radius:6px;font-size:12px;opacity:0;transition:opacity .08s;z-index:9;max-width:280px}
+  .two{display:grid;grid-template-columns:3fr 2fr;gap:16px} .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  table{width:100%;border-collapse:collapse;font-size:13px} th,td{padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{text-align:left;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);font-weight:600} td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr.phase td{background:var(--surface-2);font-weight:700;color:var(--brand)} tr.sub td{font-weight:600} tr.opt td{color:var(--ink-3)}
+  .pill{display:inline-block;font-size:10.5px;padding:1px 6px;border:1px solid var(--line);border-radius:10px;margin-left:6px;color:var(--ink-3)}
+  tr.total td{font-weight:700;border-top:2px solid var(--brand);border-bottom:none} .muted{color:var(--ink-2);font-size:12.5px} .small{font-size:12px;color:var(--ink-3)}
+  .timeline{position:relative;margin:26px 10px 8px;height:160px} .timeline .track{position:absolute;left:0;right:0;top:36px;height:4px;background:var(--line);border-radius:2px}
+  .timeline .ms{position:absolute;top:0;transform:translateX(-50%);text-align:center;width:230px}
+  .timeline .ms .dot{width:16px;height:16px;border-radius:50%;background:var(--brand);border:3px solid var(--surface);margin:30px auto 8px;box-shadow:0 0 0 2px var(--brand)}
+  .timeline .ms .amt{font-weight:700;color:var(--brand);font-size:15px} .timeline .ms .d{font-size:12px;color:var(--ink-2)} .timeline .ms .t{font-size:11.5px;color:var(--ink-3);margin-top:2px}
+  ul.tight{margin:6px 0 0 18px;padding:0} ul.tight li{margin:4px 0;font-size:13px}
+  .sig{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:30px} .sig div{border-top:1px solid var(--ink-2);padding-top:6px;font-size:12.5px;color:var(--ink-2)}
+  footer{margin-top:40px;font-size:11.5px;color:var(--ink-3);border-top:1px solid var(--line);padding-top:10px}
+  .toggle{font-size:12px;color:var(--ink-3);background:none;border:1px solid var(--line);border-radius:6px;padding:3px 8px;cursor:pointer}
+  @media (max-width:780px){.tiles{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr 1fr}.flow .step{border:1px solid var(--line);border-radius:8px!important}.flow .step+.step::before{display:none}
+    .two,.cols,.sig{grid-template-columns:1fr}.timeline{height:auto}.timeline .track{display:none}.timeline .ms{position:static;transform:none;width:auto;text-align:left;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-bottom:12px}.timeline .ms .dot{margin:4px 0;grid-row:span 3}}
+  @media print{body{background:#fff}.page{max-width:none;padding:0}.card,.tile{break-inside:avoid;border-color:#ccc}.toggle{display:none}h2{margin-top:22px}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="doc"><div><h1 id="title"></h1><div class="sub" id="projectName"></div></div><div class="meta" id="meta"></div></header>
+<section class="tiles" id="tiles"></section>
+<h2><span class="n">1</span> <span id="h1"></span></h2>
+<div class="flow" id="flow"></div><p class="muted" id="flowNote"></p>
+<h2><span class="n">2</span> <span id="h3"></span></h2>
+<div class="card"><div class="legend" id="phaseLegend"></div><div id="phaseChart"></div><table id="phaseTable" style="margin-top:12px"></table></div>
+<h2><span class="n">3</span> <span id="h4"></span></h2>
+<div class="two"><div class="card"><div id="roleBar"></div><table id="roleTable" style="margin-top:12px"></table></div><div class="card"><div class="small" id="rateNote" style="margin-bottom:8px"></div><div id="rateChart"></div></div></div>
+<h2><span class="n">4</span> <span id="h5"></span></h2>
+<div class="card"><div class="timeline" id="timeline"></div><ul class="tight small" id="payTerms"></ul></div>
+<h2><span class="n">5</span> <span id="h7"></span></h2>
+<div class="card"><table id="wbsTable"></table></div>
+<h2><span class="n">6</span> <span id="h8"></span></h2>
+<div class="card"><table id="directTable"></table></div>
+<h2><span class="n">7</span> <span id="h9"></span></h2>
+<div class="cols" id="terms"></div>
+<div class="sig" id="sig"></div>
+<footer id="foot"></footer>
+</div>
+<div class="tip" id="tip"></div>
+<script>
+/*__DATA__*/
+const lang=C.meta.lang, KRW=C.meta.currency==="KRW";
+const t=(ko,en)=>lang==="ko"?ko:lang==="en"?en:en+" / "+ko;
+const money=n=>n==null||n===""?"—":(KRW?"₩":"$")+Math.round(n).toLocaleString("en-US");
+const money2=n=>KRW?"₩"+Math.round(n).toLocaleString("en-US"):"$"+n.toFixed(2);
+const other=n=>(KRW?"$":"₩")+Math.round(n).toLocaleString("en-US");
+const pct=n=>(n*100).toFixed(0)+"%";
+const S=C.summary, M=C.meta, P=C.phases;
+const $=s=>document.querySelector(s);
+document.title=LBL.title; $("#title").textContent=LBL.title; $("#projectName").textContent=M.project;
+$("#meta").innerHTML=[[LBL.prepared_for,M.client],[LBL.prepared_by,M.vendor],[LBL.est_date,M.estimate_date],[LBL.valid_until,M.valid_until],[LBL.pricing_model,M.pricing_model],[LBL.est_class,t(`${pct(M.class_range[0])} ~ +${pct(M.class_range[1])} (등급 ${M.est_class})`,`Class ${M.est_class} (${pct(M.class_range[0])} / +${pct(M.class_range[1])})`)]].map(([k,v])=>`<span>${k}</span><b>${v}</b>`).join("");
+const lastPay=C.payments[C.payments.length-1];
+$("#tiles").innerHTML=`<div class="tile"><div class="k">${LBL.total_investment}</div><div class="v">${money(S.presented)}</div><div class="s">≈ ${other(S.other_currency)} @ ${M.fx.toLocaleString()} KRW/USD${S.tax_pct?` · ${t("부가세","VAT")} ${pct(S.tax_pct)} ${money(S.tax)} → ${LBL.after_tax} ${money(S.after_tax)}`:""}</div></div>
+<div class="tile"><div class="k">${LBL.range}</div><div class="v" style="font-size:18px">${money(S.low)} – ${money(S.high)}</div><div class="s">${t(`견적 정확도 ${pct(M.class_range[0])} ~ +${pct(M.class_range[1])}`,`Class ${M.est_class}: ${pct(M.class_range[0])} / +${pct(M.class_range[1])}`)}</div></div>
+<div class="tile"><div class="k">${LBL.total_hours}</div><div class="v">${S.hours.toLocaleString()} h</div><div class="s">${LBL.blended} ${money2(S.blended)}/h</div></div>
+<div class="tile"><div class="k">${LBL.duration}</div><div class="v" style="font-size:18px">${M.start_date} ~ ${lastPay.date}</div><div class="s">≈ ${lastPay.week} wk · ${LBL.maint} ${money(S.maintenance)}</div></div>`;
+$("#h1").textContent=t("가격은 이렇게 만들어진다","How the price is built");
+$("#flow").innerHTML=[[t("범위","Scope"),`${C.wbs.filter(r=>r.inScope).length} ${t("작업","tasks")}`,`${P.length} ${t("단계","phases")}`],[t("시간","Hours"),`${S.hours} h`,t("역할별","by role")],["× "+t("단가","Rate"),money2(S.blended)+"/h",t("혼합","blended")],["= "+t("인건비","Labor"),money(S.labor),pct(S.labor/S.engineB)],["+ "+t("실비","Direct"),money(S.direct),t("원가 그대로","at cost")],["+ "+t("예비비","Contingency"),money(S.contingency),pct(S.contingency_pct)+" "+t("인건비 기준","of labor")],["= "+t("산정 금액","Calculated"),money(S.engineB),t("세금 별도","excl. tax")]].map(([k,v,s],i,a)=>`<div class="step${i===a.length-1?" total":""}"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join("");
+$("#flowNote").innerHTML=[`${LBL.optional}: ${money(S.optional)}`, M.target?`${LBL.target}: ${money(M.target)} (${t("산정 대비","calculated vs target")} ${(S.engineB/M.target*100-100).toFixed(0)}%) · ${LBL.presented}: <b>${money(S.presented)}</b> (${M.present==="T"?t("목표 가격","target"):t("산정 금액","calculated")})`:"", S.calibration!==1?`${LBL.engineB_cal}: ${money(S.engineB_cal)} (×${S.calibration})`:""].filter(Boolean).join(" &nbsp;·&nbsp; ");
+// 단계
+$("#h3").textContent=LBL.where;
+$("#phaseLegend").innerHTML=`<span><i style="background:var(--labor)"></i>${LBL.labor}</span><span><i style="background:var(--direct)"></i>${LBL.direct}</span><span><i style="background:var(--cont)"></i>${LBL.contingency}</span>`;
+(function(){const W=900,rowH=38,padL=260,padR=100,H=rowH*P.length+30,max=Math.max(...P.map(p=>p.total)),sx=v=>padL+v/max*(W-padL-padR);
+ let g=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img">`; for(let k=0;k<=4;k++){const v=max/4*k;g+=`<line class="grid" x1="${sx(v)}" x2="${sx(v)}" y1="4" y2="${H-24}"/><text x="${sx(v)}" y="${H-8}" text-anchor="middle" style="font-size:11px">${money(v)}</text>`;}
+ P.forEach((p,i)=>{const y=8+i*rowH;let x=padL;g+=`<text class="lbl" x="${padL-10}" y="${y+17}" text-anchor="end">${p.name.replace(/^(P\d+|B|[A-Z]\d*) /,"")}</text>`;
+  [["labor",p.labor,LBL.labor],["direct",p.direct,LBL.direct],["cont",p.cont,LBL.contingency]].forEach(([k,v,n])=>{if(v<=0)return;const w=sx(v)-padL;g+=`<rect class="bar-seg" x="${x}" y="${y}" width="${w}" height="24" fill="var(--${k})" data-tip="${p.name} · ${n}: ${money(v)} (${pct(v/p.total)})"/>`;x+=w;});
+  g+=`<text class="lbl" x="${x+8}" y="${y+17}">${money(p.total)}</text>`;});
+ $("#phaseChart").innerHTML=g+"</svg>";
+ $("#phaseTable").innerHTML=`<tr><th>${LBL.phase}</th><th class="num">${LBL.hours}</th><th class="num">${LBL.labor}</th><th class="num">${LBL.direct}</th><th class="num">${LBL.contingency}</th><th class="num">${LBL.phase_total}</th><th class="num">${LBL.pct_total}</th><th class="num">${LBL.cumulative}</th></tr>`+
+  P.map((p,i)=>`<tr><td>${p.name}</td><td class="num">${p.hours}</td><td class="num">${money(p.labor)}</td><td class="num">${money(p.direct)}</td><td class="num">${money(p.cont)}</td><td class="num"><b>${money(p.total)}</b></td><td class="num">${pct(p.total/S.engineB)}</td><td class="num">${money(P.slice(0,i+1).reduce((a,q)=>a+q.total,0))}</td></tr>`).join("")+
+  `<tr class="total"><td>${LBL.total}</td><td class="num">${S.hours}</td><td class="num">${money(S.labor)}</td><td class="num">${money(S.direct)}</td><td class="num">${money(S.contingency)}</td><td class="num">${money(S.engineB)}</td><td class="num">100%</td><td></td></tr>`;})();
+// 역할
+$("#h4").textContent=t("누가 일하나 — 역할별 인건비","Who does the work — labor by role");
+(function(){const R=C.roles.map((r,i)=>({...r,slot:i+1})); const W=560;let x=0,g=`<svg viewBox="0 0 ${W} 70" width="100%">`;
+ R.filter(r=>r.cost>0).forEach(r=>{const w=r.cost/S.labor*W;g+=`<rect class="bar-seg" x="${x}" y="8" width="${w}" height="28" fill="var(--r${r.slot})" data-tip="${r.name}: ${money(r.cost)} · ${r.hours} h"/>`;if(w>58)g+=`<text x="${x+w/2}" y="58" text-anchor="middle" style="font-size:11px">${r.code} ${pct(r.cost/S.labor)}</text>`;x+=w;});
+ $("#roleBar").innerHTML=g+"</svg>";
+ $("#roleTable").innerHTML=`<tr><th></th><th>${LBL.role}</th><th class="num">${LBL.rate}</th><th class="num">${LBL.hours}</th><th class="num">${LBL.cost}</th><th class="num">%</th></tr>`+R.map(r=>`<tr><td><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--r${r.slot})"></i></td><td>${r.name}</td><td class="num">${money2(r.rate)}</td><td class="num">${r.hours}</td><td class="num">${money(r.cost)}</td><td class="num">${pct(r.cost/S.labor)}</td></tr>`).join("")+`<tr class="total"><td></td><td>${LBL.total}</td><td class="num">${money2(S.blended)}</td><td class="num">${S.hours}</td><td class="num">${money(S.labor)}</td><td class="num">100%</td></tr>`;
+ const hasB=R.some(r=>r.bench[0]!=null); $("#rateNote").textContent=hasB?t("우리 단가 vs 벤치마크 단가 (시간당)","Our rate vs benchmark band (per hour)"):t("벤치마크 자료 없음","No benchmark data");
+ if(!hasB)return; const W2=420,rowH=30,padL=70,padR=40,H=rowH*R.length+40,max=Math.max(...R.flatMap(r=>[r.rate,r.bench[1]||0]))*1.1,sx=v=>padL+v/max*(W2-padL-padR);
+ let h=`<svg viewBox="0 0 ${W2} ${H}" width="100%">`; R.forEach((r,i)=>{const y=16+i*rowH;h+=`<text x="${padL-8}" y="${y+4}" text-anchor="end" style="font-size:11.5px">${r.code}</text>`;if(r.bench[0]!=null)h+=`<rect x="${sx(r.bench[0])}" y="${y-5}" width="${sx(r.bench[1])-sx(r.bench[0])}" height="10" rx="5" fill="var(--opt)" data-tip="${r.name} · ${money(r.bench[0])}–${money(r.bench[1])}"/>`;h+=`<circle cx="${sx(r.rate)}" cy="${y}" r="6" fill="var(--labor)" stroke="var(--surface)" stroke-width="2" data-tip="${r.name} · ${money2(r.rate)}"/>`;});
+ h+=`<circle cx="${padL}" cy="${H-14}" r="5" fill="var(--labor)"/><text x="${padL+10}" y="${H-10}" style="font-size:11px">${t("우리 단가","our rate")}</text><rect x="${padL+90}" y="${H-19}" width="26" height="10" rx="5" fill="var(--opt)"/><text x="${padL+122}" y="${H-10}" style="font-size:11px">${t("벤치마크","benchmark")}</text>`;
+ $("#rateChart").innerHTML=h+"</svg>";})();
+// 결제
+$("#h5").textContent=LBL.payment+" — "+t("마일스톤 기준","tied to milestones");
+$("#timeline").innerHTML=`<div class="track"></div>`+C.payments.map(p=>`<div class="ms" style="left:${(lastPay.week?p.week/lastPay.week:0)*74+13}%"><div class="dot"></div><div class="amt">${pct(p.pct)} · ${money(p.amount)}</div><div class="d">${p.date} (wk ${p.week})</div><div class="t">${p.name}: ${p.trigger}</div></div>`).join("");
+$("#payTerms").innerHTML=C.terms.payment.map(x=>`<li>${x}</li>`).join("");
+// WBS
+$("#h7").textContent=t("작업 분해 (WBS)","Detailed work breakdown (WBS)");
+(function(){let h=`<tr><th>#</th><th>${LBL.task}</th><th>${LBL.deliverable}</th><th>${LBL.role_code}</th><th class="num">${LBL.hours}</th><th class="num">${LBL.rate}</th><th class="num">${LBL.cost}</th></tr>`;
+ const ids=[...new Set(C.wbs.map(r=>r.phase))]; ids.forEach(pid=>{const rs=C.wbs.filter(r=>r.phase===pid);const opt=C.optional_phases.includes(pid)||!rs[0].inScope;
+  h+=`<tr class="phase${opt?" opt":""}"><td colspan="7">${C.phase_names[pid]}${opt?`<span class="pill">${LBL.optional}</span>`:""}</td></tr>`;
+  rs.forEach((r,j)=>h+=`<tr class="${opt?"opt":""}"><td>${pid}.${j+1}</td><td>${r.task}</td><td class="small">${r.deliv}</td><td>${r.role}</td><td class="num">${r.hours}</td><td class="num">${money2(r.rate)}</td><td class="num">${money(r.cost)}</td></tr>`);
+  const sh=rs.reduce((a,r)=>a+r.hours,0),sc=rs.reduce((a,r)=>a+r.cost,0); h+=`<tr class="sub${opt?" opt":""}"><td></td><td colspan="3">${t("소계","Subtotal")}</td><td class="num">${sh}</td><td class="num">${money2(sh?sc/sh:0)}</td><td class="num">${money(sc)}</td></tr>`;});
+ h+=`<tr class="total"><td></td><td colspan="3">${LBL.labor_in}</td><td class="num">${S.hours}</td><td class="num">${money2(S.blended)}</td><td class="num">${money(S.labor)}</td></tr>`; $("#wbsTable").innerHTML=h;})();
+// 실비
+$("#h8").textContent=LBL.direct+" ("+t("원가 그대로","billed at cost")+")";
+$("#directTable").innerHTML=`<tr><th>${LBL.phase}</th><th>${LBL.item}</th><th class="num">${LBL.qty}</th><th class="num">${LBL.unit_cost}</th><th class="num">${LBL.amount}</th><th>${LBL.notes}</th></tr>`+C.direct.map(d=>`<tr class="${d.inScope?"":"opt"}"><td>${C.phase_names[d.phase]}</td><td>${d.item}${d.inScope?"":`<span class="pill">${LBL.optional}</span>`}</td><td class="num">${d.qty}</td><td class="num">${money(d.unit)}</td><td class="num">${money(d.amount)}</td><td class="small">${d.note}</td></tr>`).join("")+`<tr class="total"><td colspan="4">${LBL.total}</td><td class="num">${money(S.direct)}</td><td></td></tr>`;
+// 조건
+$("#h9").textContent=t("가정 · 제외 · 조건","Assumptions, exclusions & terms");
+$("#terms").innerHTML=[["assumptions",t("가정 — 이 가격의 전제","Assumptions")],["exclusions",t("제외 — 별도 견적","Exclusions")],["acceptance",t("검수 기준","Acceptance criteria")],["change",t("변경 관리","Change control")],["warranty",t("보증·지식재산·비밀유지","Warranty, IP & confidentiality")]].filter(([k])=>C.terms[k].length).map(([k,ttl])=>`<div class="card"><b>${ttl}</b><ul class="tight">${C.terms[k].map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
+$("#sig").innerHTML=`<div>${LBL.accepted_by} — ${LBL.name_title} / ${LBL.sig_date}</div><div>${LBL.submitted_by} — ${LBL.name_title} / ${LBL.sig_date}</div>`;
+$("#foot").textContent=t("같은 스펙으로 만든 엑셀 통합문서와 숫자가 같다. 세금 별도(표시된 경우 제외).","Figures match the Excel workbook built from the same spec. Prices exclude taxes unless shown.");
+const tip=$("#tip"); document.addEventListener("mousemove",e=>{const el=e.target.closest("[data-tip]");if(!el){tip.style.opacity=0;return;}tip.textContent=el.dataset.tip;tip.style.opacity=1;tip.style.left=(e.clientX+12)+"px";tip.style.top=(e.clientY+12)+"px";});
+console.log("APP_ESTIMATE presented",Math.round(S.presented),"calculated",Math.round(S.engineB),"hours",S.hours);
+</script>
+</body>
+</html>

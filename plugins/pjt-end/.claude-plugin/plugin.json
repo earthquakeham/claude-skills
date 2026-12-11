@@ -1,0 +1,8 @@
+{
+  "name": "pjt-end",
+  "description": "프로젝트를 끝내도 되는지 증거로 판정합니다.",
+  "author": {
+    "name": "earthquakeham"
+  },
+  "license": "MIT"
+}

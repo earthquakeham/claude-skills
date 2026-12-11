@@ -1,0 +1,7 @@
+{
+  "name": "make-video-engine",
+  "private": true,
+  "type": "module",
+  "description": "make-video 스킬의 렌더 엔진 — HTML 장면을 프레임마다 되감아 찍어 mp4/png 로 굽는다",
+  "dependencies": { "playwright-core": "1.62.0" }
+}

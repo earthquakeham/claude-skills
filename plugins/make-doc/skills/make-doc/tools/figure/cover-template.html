@@ -1,0 +1,25 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<!-- 표지 템플릿 — 생성기가 아래 다섯 자리를 갈아 끼운다.
+     {{SERIES}} 시리즈명(UPPERCASE) · {{NO}} 편 번호 · {{TITLE}} 제목(접두 「공정 #04 — 」류는 뗀다)
+     {{BG}} 배경으로 깔 도해 경로 · {{CRISP}} 오른쪽에 선명하게 얹을 «다른» 도해 경로
+     제목이 26자 이상이면 .fig.cover 에 long 클래스를 더한다.
+     ⚠ 이미지 경로는 이 파일이 놓인 폴더 기준 상대경로다 — 한 단계 틀리면 20장이 통째로 빈다.
+       render.mjs 의 「못 불러온 이미지」 검사가 잡지만, 처음부터 세어 넣는다. -->
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="cover.css"></head><body>
+<div class="fig cover{{LONG}}">
+  <img class="bg" src="{{BG}}" alt="">
+  <div class="veil"></div>
+  <div class="inner">
+    <div class="top">
+      <span class="series">{{SERIES}}</span>
+      <span class="no">#{{NO}}</span>
+    </div>
+    <div class="mid">
+      <div class="title"><h1>{{TITLE}}</h1></div>
+      <div class="crisp"><img src="{{CRISP}}" alt=""></div>
+    </div>
+    <div class="btm"><span class="brand">{{BRAND}}</span></div>
+  </div>
+  <div class="stripe"></div>
+</div>
+</body></html>

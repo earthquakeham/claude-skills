@@ -1,0 +1,63 @@
+{
+ "_": "화면에 엔진이 «스스로» 띄우는 글 — 언어별 단일 출처(2026-10-18 범용성 점검). 사용자가 쓴 글은 project.json 에 있고 여기 오지 않는다. 없는 언어는 Eng 를 쓴다. ★ 2026-10-19 — 언어 복수 선택에 맞춰 Jpn·Chn 을 더했다(키는 파일 이름 꼬리와 같다 · questions.json language 선택지와 apply_plan.mjs LANG 표가 같은 코드를 쓴다).",
+ "Kor": {
+  "aiNotice": "※ AI로 생성한 이미지·영상이 포함되어 있습니다",
+  "simNotice": "※ 시뮬레이션·예시 이미지입니다 · 실제와 다를 수 있습니다",
+  "qrHead": "찍으면 바로 연결돼요",
+  "cta": {
+   "dm": "DM으로 편하게 문의하세요",
+   "phone": "전화로 문의하세요",
+   "pin": "편하게 들러 주세요",
+   "web": "찍으면 바로 예약돼요",
+   "heart": "저장하고 다시 보기"
+  },
+  "whisper": "ko",
+  "next": "다음 편",
+  "follow": "팔로우하고 저장해 두세요"
+ },
+ "Eng": {
+  "aiNotice": "※ Contains AI-generated images or video",
+  "simNotice": "※ Simulated sample images · actual results may differ",
+  "qrHead": "Scan to connect",
+  "cta": {
+   "dm": "Send us a DM",
+   "phone": "Give us a call",
+   "pin": "Come visit us",
+   "web": "Scan to book",
+   "heart": "Save for later"
+  },
+  "whisper": "en",
+  "next": "Next",
+  "follow": "Follow & save"
+ },
+ "Jpn": {
+  "aiNotice": "※ AIで生成した画像・映像が含まれています",
+  "simNotice": "※ シミュレーション・例示の画像です · 実際とは異なる場合があります",
+  "qrHead": "読み取るとすぐにつながります",
+  "cta": {
+   "dm": "お気軽にDMでお問い合わせください",
+   "phone": "お電話でお問い合わせください",
+   "pin": "お気軽にお立ち寄りください",
+   "web": "読み取るとすぐに予約できます",
+   "heart": "保存してあとで見る"
+  },
+  "whisper": "ja",
+  "next": "次回",
+  "follow": "フォローして保存"
+ },
+ "Chn": {
+  "aiNotice": "※ 含有AI生成的图片或视频",
+  "simNotice": "※ 模拟示例图片 · 可能与实际不同",
+  "qrHead": "扫码即可连接",
+  "cta": {
+   "dm": "欢迎私信咨询",
+   "phone": "欢迎来电咨询",
+   "pin": "欢迎光临",
+   "web": "扫码即可预约",
+   "heart": "收藏以便再看"
+  },
+  "whisper": "zh",
+  "next": "下一集",
+  "follow": "关注并收藏"
+ }
+}

@@ -1,0 +1,177 @@
+{
+ "_about": "Earthquakeham 쓰레드 연재 «필요해서 만든 스킬» — 사용자 2026-12-05 선택카드(13+11, 화 설치형·목 과정 공유형, 07:00 KST). status: planned → drafted → scheduled → posted. 반영편(받은 의견으로 고친 것)은 월·수·금 빈 칸에 끼운다.",
+ "brand": "Earthquakeham",
+ "repo": "https://github.com/earthquakeham/claude-skills",
+ "tz": "Asia/Seoul",
+ "items": [
+  {
+   "date": "2026-12-08",
+   "time": "07:00",
+   "skill": "make-video",
+   "type": "설치형",
+   "status": "planned"
+  },
+  {
+   "date": "2026-12-10",
+   "time": "07:00",
+   "skill": "make-threads",
+   "type": "과정 공유형",
+   "status": "planned"
+  },
+  {
+   "date": "2026-12-15",
+   "time": "07:00",
+   "skill": "make-request",
+   "type": "설치형",
+   "status": "planned"
+  },
+  {
+   "date": "2026-12-17",
+   "time": "07:00",
+   "skill": "optimize-skill",
+   "type": "과정 공유형",
+   "status": "planned"
+  },
+  {
+   "date": "2026-12-22",
+   "time": "07:00",
+   "skill": "login-kit",
+   "type": "설치형",
+   "status": "planned"
+  },
+  {
+   "date": "2026-12-24",
+   "time": "07:00",
+   "skill": "session-note",
+   "type": "과정 공유형",
+   "status": "planned"
+  },
+  {
+   "date": "2026-12-29",
+   "time": "07:00",
+   "skill": "optimize-mac",
+   "type": "설치형",
+   "status": "planned"
+  },
+  {
+   "date": "2026-12-31",
+   "time": "07:00",
+   "skill": "session-link",
+   "type": "과정 공유형",
+   "status": "planned"
+  },
+  {
+   "date": "2027-01-05",
+   "time": "07:00",
+   "skill": "seo-check",
+   "type": "설치형",
+   "status": "planned"
+  },
+  {
+   "date": "2027-01-07",
+   "time": "07:00",
+   "skill": "session-end",
+   "type": "과정 공유형",
+   "status": "planned"
+  },
+  {
+   "date": "2027-01-12",
+   "time": "07:00",
+   "skill": "legal-kit",
+   "type": "설치형",
+   "status": "planned"
+  },
+  {
+   "date": "2027-01-14",
+   "time": "07:00",
+   "skill": "session-summary",
+   "type": "과정 공유형",
+   "status": "planned"
+  },
+  {
+   "date": "2027-01-19",
+   "time": "07:00",
+   "skill": "setting-kit",
+   "type": "설치형",
+   "status": "planned"
+  },
+  {
+   "date": "2027-01-21",
+   "time": "07:00",
+   "skill": "session-analysis",
+   "type": "과정 공유형",
+   "status": "planned"
+  },
+  {
+   "date": "2027-01-26",
+   "time": "07:00",
+   "skill": "simulation",
+   "type": "설치형",
+   "status": "planned"
+  },
+  {
+   "date": "2027-01-28",
+   "time": "07:00",
+   "skill": "design",
+   "type": "과정 공유형",
+   "status": "planned"
+  },
+  {
+   "date": "2027-02-02",
+   "time": "07:00",
+   "skill": "app-release",
+   "type": "설치형",
+   "status": "planned"
+  },
+  {
+   "date": "2027-02-04",
+   "time": "07:00",
+   "skill": "make-doc",
+   "type": "과정 공유형",
+   "status": "planned"
+  },
+  {
+   "date": "2027-02-09",
+   "time": "07:00",
+   "skill": "app-clone",
+   "type": "설치형",
+   "status": "planned"
+  },
+  {
+   "date": "2027-02-11",
+   "time": "07:00",
+   "skill": "audit-docs",
+   "type": "과정 공유형",
+   "status": "planned"
+  },
+  {
+   "date": "2027-02-16",
+   "time": "07:00",
+   "skill": "optimize-db",
+   "type": "설치형",
+   "status": "planned"
+  },
+  {
+   "date": "2027-02-18",
+   "time": "07:00",
+   "skill": "pjt-start",
+   "type": "과정 공유형",
+   "status": "planned"
+  },
+  {
+   "date": "2027-02-23",
+   "time": "07:00",
+   "skill": "optimize-space",
+   "type": "설치형",
+   "status": "planned"
+  },
+  {
+   "date": "2027-03-02",
+   "time": "07:00",
+   "skill": "optimize-sns",
+   "type": "설치형",
+   "status": "planned"
+  }
+ ],
+ "superseded": "2026-12-06 — Earthquakeham 은 Contents 시리즈 skill-share 가 정본(사용자: 주제별 시리즈로 다시 기획). 이 파일은 Contents 없는 환경의 본보기로만 남긴다"
+}

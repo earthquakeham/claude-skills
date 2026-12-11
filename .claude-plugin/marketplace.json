@@ -1,0 +1,225 @@
+{
+  "name": "earthquakeham-skills",
+  "owner": {
+    "name": "earthquakeham"
+  },
+  "description": "필요해서 만든 AI 에이전트 스킬 모음(Agent Skills 표준) — 써 보고 의견을 주세요",
+  "plugins": [
+    {
+      "name": "add-service",
+      "source": "./plugins/add-service",
+      "description": "가입한 외부 서비스를 즐겨찾기와 로그인 장부로 정리합니다.",
+      "category": "business"
+    },
+    {
+      "name": "make-request",
+      "source": "./plugins/make-request",
+      "description": "흩어진 요구사항을 모아 적용 현황 엑셀 대장으로 만듭니다.",
+      "category": "business"
+    },
+    {
+      "name": "make-doc",
+      "source": "./plugins/make-doc",
+      "description": "회의록부터 견적서까지, 그림이 읽히는 문서를 만듭니다.",
+      "category": "content"
+    },
+    {
+      "name": "make-threads",
+      "source": "./plugins/make-threads",
+      "description": "대화로 쓰레드 글을 다듬고, 승인 뒤 예약합니다.",
+      "category": "content"
+    },
+    {
+      "name": "make-video",
+      "source": "./plugins/make-video",
+      "description": "객관식 질문으로 좁혀 가며 쇼츠와 카드뉴스를 굽고 검증합니다.",
+      "category": "content"
+    },
+    {
+      "name": "optimize-sns",
+      "source": "./plugins/optimize-sns",
+      "description": "점검표대로 SNS 계정과 Metricool 설정을 읽고 고칩니다.",
+      "category": "content"
+    },
+    {
+      "name": "design",
+      "source": "./plugins/design",
+      "description": "웹 화면의 디자인 방향을 정하고, 부품으로 굳히고, 지켜지는지 잽니다.",
+      "category": "design"
+    },
+    {
+      "name": "login-kit",
+      "source": "./plugins/login-kit",
+      "description": "랜딩부터 로그인, 가입 완료, 푸시 알림까지 한 흐름으로 설계합니다.",
+      "category": "design"
+    },
+    {
+      "name": "security-apply",
+      "source": "./plugins/security-apply",
+      "description": "만들기 전에 지킬 데이터와 막을 위협을 정리합니다.",
+      "category": "design"
+    },
+    {
+      "name": "security-check",
+      "source": "./plugins/security-check",
+      "description": "다 만든 웹·앱의 보안을 항목별로 점검합니다.",
+      "category": "design"
+    },
+    {
+      "name": "seo-check",
+      "source": "./plugins/seo-check",
+      "description": "구글에 안 나오는 사이트의 막힌 단계 하나를 찾아 고칩니다.",
+      "category": "design"
+    },
+    {
+      "name": "setting-kit",
+      "source": "./plugins/setting-kit",
+      "description": "앱의 설정·지원·약관을 ‘더보기’ 한 목록으로 모읍니다.",
+      "category": "design"
+    },
+    {
+      "name": "audit-docs",
+      "source": "./plugins/audit-docs",
+      "description": "규칙·스킬 문서가 서로, 그리고 실물과 맞는지 감사합니다.",
+      "category": "meta"
+    },
+    {
+      "name": "optimize-skill",
+      "source": "./plugins/optimize-skill",
+      "description": "흩어진 스킬을 점검하고, 외부 스킬을 들일지 판단하고, 내 스킬을 누구나 쓸 수 있게 다듬어 내보냅니다.",
+      "category": "meta"
+    },
+    {
+      "name": "cap-all",
+      "source": "./plugins/cap-all",
+      "description": "붙어 있는 안드로이드 기기 전부의 화면을 한 번에 찍어 비교합니다.",
+      "category": "ops"
+    },
+    {
+      "name": "cap-mob",
+      "source": "./plugins/cap-mob",
+      "description": "붙어 있는 안드로이드 폰 화면을 찍어 Claude 가 바로 봅니다.",
+      "category": "ops"
+    },
+    {
+      "name": "cap-pad",
+      "source": "./plugins/cap-pad",
+      "description": "붙어 있는 안드로이드 태블릿 화면을 찍어 Claude 가 바로 봅니다.",
+      "category": "ops"
+    },
+    {
+      "name": "optimize-db",
+      "source": "./plugins/optimize-db",
+      "description": "가장 몰리는 날을 숫자로 정하고, 그날 DB 가 버티는지 점검합니다.",
+      "category": "ops"
+    },
+    {
+      "name": "optimize-mac",
+      "source": "./plugins/optimize-mac",
+      "description": "맥을 다섯 축으로 진단하고, 지우지 않고 보관소로 옮겨 정리합니다.",
+      "category": "ops"
+    },
+    {
+      "name": "optimize-space",
+      "source": "./plugins/optimize-space",
+      "description": "폴더의 모든 파일에 판정을 붙여, 기능을 깨지 않고 가볍게 정리합니다.",
+      "category": "ops"
+    },
+    {
+      "name": "legal-kit",
+      "source": "./plugins/legal-kit",
+      "description": "내 앱이 지켜야 할 법 항목을 뽑고, 반영하고, 테스트로 지킵니다.",
+      "category": "project"
+    },
+    {
+      "name": "pjt-check",
+      "source": "./plugins/pjt-check",
+      "description": "설계 문서·DB·코드·테스트가 서로 어긋났는지 양방향으로 찾습니다.",
+      "category": "project"
+    },
+    {
+      "name": "pjt-end",
+      "source": "./plugins/pjt-end",
+      "description": "프로젝트를 끝내도 되는지 증거로 판정합니다.",
+      "category": "project"
+    },
+    {
+      "name": "pjt-start",
+      "source": "./plugins/pjt-start",
+      "description": "코딩 전에 할 일·순서·산출물·완성 기준을 먼저 정합니다.",
+      "category": "project"
+    },
+    {
+      "name": "simulation",
+      "source": "./plugins/simulation",
+      "description": "가상 조직을 실제 규모로 만들고, 처음부터 끝까지 직접 눌러 봅니다.",
+      "category": "project"
+    },
+    {
+      "name": "app-clone",
+      "source": "./plugins/app-clone",
+      "description": "안드로이드 앱을 아이폰으로(또는 반대로) 옮기고 두 앱을 계속 맞춰 둡니다.",
+      "category": "release"
+    },
+    {
+      "name": "app-release",
+      "source": "./plugins/app-release",
+      "description": "버전 올리기부터 연혁 갱신까지 앱 출시를 정해진 순서로 진행합니다.",
+      "category": "release"
+    },
+    {
+      "name": "git-commit",
+      "source": "./plugins/git-commit",
+      "description": "변경을 읽고 날짜·종류가 붙은 커밋 메시지를 제안합니다.",
+      "category": "release"
+    },
+    {
+      "name": "git-push",
+      "source": "./plugins/git-push",
+      "description": "원격 저장소에 올리면서 다음 버전 번호를 제안합니다.",
+      "category": "release"
+    },
+    {
+      "name": "make-tester-guide",
+      "source": "./plugins/make-tester-guide",
+      "description": "내부 테스터용 참여·설치 안내서 PDF를 안드로이드·아이폰 두 벌로 만듭니다.",
+      "category": "release"
+    },
+    {
+      "name": "course-correct",
+      "source": "./plugins/course-correct",
+      "description": "Claude 와 방향이 어긋났을 때 왜 그렇게 됐는지 거꾸로 짚어 봅니다.",
+      "category": "session"
+    },
+    {
+      "name": "session-analysis",
+      "source": "./plugins/session-analysis",
+      "description": "쌓인 세션 노트에서 내가 되풀이한 요구를 근거 달린 원칙으로 모읍니다.",
+      "category": "session"
+    },
+    {
+      "name": "session-end",
+      "source": "./plugins/session-end",
+      "description": "세션을 기록하고 다음 세션에 붙여 넣을 인계 메모를 만듭니다.",
+      "category": "session"
+    },
+    {
+      "name": "session-link",
+      "source": "./plugins/session-link",
+      "description": "이 프로젝트의 지난 세션을 목록으로 보고 골라서 이어받습니다.",
+      "category": "session"
+    },
+    {
+      "name": "session-note",
+      "source": "./plugins/session-note",
+      "description": "세션에서 묻고 정한 것을 질문·결론 쌍으로 옵시디언에 남깁니다.",
+      "category": "session"
+    },
+    {
+      "name": "session-summary",
+      "source": "./plugins/session-summary",
+      "description": "흩어진 비슷한 세션 노트를 주제별로 한 노트에 모읍니다.",
+      "category": "session"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+# 재개 포인터 (STATE.yaml) — /pjt-start 공통 규율 「재개 포인터 [필수]」
+#
+# 세션이 끊기거나 컨텍스트가 압축돼도 "지금 어디인지"가 여기 한 곳에서 복원된다.
+# SessionStart 훅(scripts/state_banner.py)이 읽어 1줄 배너로 띄운다.
+# 다른 문서의 상태 표기는 전부 이 파일의 파생 뷰다 — 어긋나면 이 파일이 옳다.
+#
+# ⚠️ 최상위는 평면 `key: value` 로 유지한다(배너 파서가 중첩을 읽지 않는다).
+# ⚠️ 모든 단계·게이트 전환마다 갱신한다. 안 하면 배너가 옛 위치를 가리켜 더 해롭다.
+
+# ⚠️ 단계 키 이름 — 배너(`scripts/state_banner.py`)가 읽는 후보는 다음뿐이다:
+#      current.stage · stage · current_stage · current · phase · step
+#    이 밖의 이름을 쓰면 **배너에 「단계 미기재」로 나온다.** 실제로 워크스페이스에서
+#    current: 4 · current_stage: 2 · stage: 2 로 갈렸고, 그중 2개가 조용히 미기재였다
+#    (2026-08-29 실측). 새 이름을 쓰려면 배너의 후보 목록도 함께 늘릴 것.
+stage: "❶ ANALYSIS / 1-1 성격 사전질문"   # 현재 단계·게이트 (게이트 지도의 명칭 그대로)
+next_action: "요구사항정의서 작성 요청"     # 다음 행동 딱 1개
+awaiting_decision: "-"                    # 사용자 결정 대기 ref (없으면 "-")
+phase_lock: "v1"                          # 현재 제품 Phase — 잠긴 Phase 밖 작업 착수 금지
+last_gate_evidence: "-"                   # 직전 게이트 통과 증빙 (문서·커밋)
+updated: 2026-01-01                       # 갱신일 (YYYY-MM-DD) — 14일 넘으면 배너가 경고한다

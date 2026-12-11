@@ -1,0 +1,8 @@
+{
+  "name": "make-video",
+  "description": "객관식 질문으로 좁혀 가며 쇼츠와 카드뉴스를 굽고 검증합니다.",
+  "author": {
+    "name": "earthquakeham"
+  },
+  "license": "MIT"
+}

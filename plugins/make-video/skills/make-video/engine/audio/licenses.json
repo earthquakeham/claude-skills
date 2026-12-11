@@ -1,0 +1,16 @@
+{
+  "_": "엔진에 실린 소리의 출처·라이선스. 여기 없는 소리를 엔진 음원으로 쓰지 않는다(verify 가 막는다). 프로젝트가 가져온 곡은 project.json 의 music.license 에 적는다.",
+  "music-happy-times.m4a": { "title": "Happy Times", "author": "Alejandro Magaña (A. M.)", "mood": "밝음·팝", "bpm": 120, "source": "https://assets.mixkit.co/music/158/158.mp3", "license": "Mixkit Stock Music Free License", "terms": "https://mixkit.co/license/#musicFree" },
+  "music-cat-walk.m4a": { "title": "Cat Walk", "author": "Arulo", "mood": "세련·하우스", "bpm": 129, "source": "https://assets.mixkit.co/music/371/371.mp3", "license": "Mixkit Stock Music Free License", "terms": "https://mixkit.co/license/#musicFree" },
+  "music-funkee-monkeee.m4a": { "title": "Funkee Monkeee", "author": "Michael Ramir C.", "mood": "경쾌·펑크", "bpm": 120, "source": "https://assets.mixkit.co/music/1140/1140.mp3", "license": "Mixkit Stock Music Free License", "terms": "https://mixkit.co/license/#musicFree" },
+  "music-summer-fun.m4a": { "title": "Summer Fun", "author": "Ahjay Stelino", "mood": "따뜻·어쿠스틱", "bpm": 117, "source": "https://assets.mixkit.co/music/13/13.mp3", "license": "Mixkit Stock Music Free License", "terms": "https://mixkit.co/license/#musicFree" },
+  "music-just-keep-walking.m4a": { "title": "Just Keep Walking", "author": "Michael Ramir C.", "mood": "진취·인디팝", "bpm": 129, "source": "https://assets.mixkit.co/music/963/963.mp3", "license": "Mixkit Stock Music Free License", "terms": "https://mixkit.co/license/#musicFree" },
+  "bgm.m4a": { "title": "오르골 16마디", "author": "자체 합성(tools/make_audio.py)", "mood": "귀여움", "license": "자체 제작" },
+  "bgm-elegant.m4a": { "title": "느린 피아노·패드", "author": "자체 합성(tools/make_audio.py)", "mood": "차분·우아", "license": "자체 제작" },
+  "sparkle.m4a": { "title": "띠링", "license": "자체 제작" },
+  "wipe.m4a": { "title": "샤라랑", "license": "자체 제작" },
+  "page.m4a": { "title": "책장 넘김", "license": "자체 제작" },
+  "shutter.m4a": { "title": "셔터", "license": "자체 제작" },
+  "slide.m4a": { "title": "스윽", "license": "자체 제작" },
+  "air.m4a": { "title": "공기", "license": "자체 제작" }
+}

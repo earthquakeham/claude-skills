@@ -1,0 +1,8 @@
+{
+  "name": "make-doc",
+  "description": "회의록부터 견적서까지, 그림이 읽히는 문서를 만듭니다.",
+  "author": {
+    "name": "earthquakeham"
+  },
+  "license": "MIT"
+}

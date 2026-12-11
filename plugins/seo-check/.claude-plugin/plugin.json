@@ -1,0 +1,8 @@
+{
+  "name": "seo-check",
+  "description": "구글에 안 나오는 사이트의 막힌 단계 하나를 찾아 고칩니다.",
+  "author": {
+    "name": "earthquakeham"
+  },
+  "license": "MIT"
+}

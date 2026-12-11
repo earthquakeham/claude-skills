@@ -1,0 +1,8 @@
+{
+  "name": "cap-all",
+  "description": "붙어 있는 안드로이드 기기 전부의 화면을 한 번에 찍어 비교합니다.",
+  "author": {
+    "name": "earthquakeham"
+  },
+  "license": "MIT"
+}

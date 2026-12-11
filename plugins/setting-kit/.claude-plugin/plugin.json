@@ -1,0 +1,8 @@
+{
+  "name": "setting-kit",
+  "description": "앱의 설정·지원·약관을 ‘더보기’ 한 목록으로 모읍니다.",
+  "author": {
+    "name": "earthquakeham"
+  },
+  "license": "MIT"
+}

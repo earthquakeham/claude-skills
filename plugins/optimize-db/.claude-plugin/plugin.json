@@ -1,0 +1,8 @@
+{
+  "name": "optimize-db",
+  "description": "가장 몰리는 날을 숫자로 정하고, 그날 DB 가 버티는지 점검합니다.",
+  "author": {
+    "name": "earthquakeham"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,8 @@
+{
+  "name": "optimize-space",
+  "description": "폴더의 모든 파일에 판정을 붙여, 기능을 깨지 않고 가볍게 정리합니다.",
+  "author": {
+    "name": "earthquakeham"
+  },
+  "license": "MIT"
+}

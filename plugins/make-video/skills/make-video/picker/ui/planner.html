@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>영상 기획서</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<header class="l-top">
+  <div class="l-top__in"><h1 class="l-top__title" id="title"></h1><nav class="c-steps" id="steps" aria-label="단계"></nav></div>
+</header>
+<div class="l-wrap">
+  <main>
+    <section class="l-page l-stack" id="p1">
+      <p class="c-lead">미리 골라 둔 답입니다. 맞으면 <strong>모두 맞아요</strong>, 고칠 것만 눌러 여세요. <span class="c-lead__key">주황 번호</span>는 아직 확인 전 · ⓘ 는 영상에 어떻게 쓰이는지.</p>
+      <div class="l-stack" id="groups"></div>
+      <div class="c-nav"><span></span><button class="c-btn c-btn--secondary" data-go="2">모양 고르기(요약 없이 바로)</button></div>
+    </section>
+    <section class="l-page l-stack" id="p2">
+      <div class="c-tabs" id="tabs"></div>
+      <section class="c-hero" aria-label="제안">
+        <header class="c-hero__head"><span class="c-hero__eyebrow">제안</span><h2 class="c-hero__title" id="heroTitle">조사에서 고른 조합</h2><p class="c-hero__desc">하나를 누르면 아래 12항목이 한꺼번에 정해집니다 — 바꿀 것만 아래에서 다시 고르세요</p></header>
+        <div class="c-strip c-strip--props" id="proposals" tabindex="0"></div>
+      </section>
+      <nav class="c-jump" id="jump" aria-label="항목 바로 가기"></nav>
+      <div class="l-stack" id="sections"></div>
+      <div class="c-nav"><button class="c-btn c-btn--secondary" data-go="1">이전: 기획</button><button class="c-btn c-btn--next" data-look-done>모양 요약 보기 — 실제 결과물로 확인</button></div>
+    </section>
+    <section class="l-page l-stack" id="p3">
+      <p class="c-lead">이 내용으로 장면을 짭니다.</p>
+      <div class="c-blocks" id="blockers"></div>
+      <div class="c-group"><div class="c-group__body" id="summary"></div></div>
+      <div class="c-nav"><button class="c-btn c-btn--secondary" data-go="2">이전: 모양</button><span></span></div>
+    </section>
+  </main>
+</div>
+<footer class="c-bar"><div class="c-bar__in"><p class="c-bar__msg" id="msg"></p><button class="c-btn c-btn--primary" id="copy">기획 코드 복사</button></div></footer>
+<script>const D=/*__DATA__*/;const PICS=/*__PICS__*/;</script>
+<script>/*__JS__*/</script>
+</body>
+</html>

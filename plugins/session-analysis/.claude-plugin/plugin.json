@@ -1,0 +1,8 @@
+{
+  "name": "session-analysis",
+  "description": "쌓인 세션 노트에서 내가 되풀이한 요구를 근거 달린 원칙으로 모읍니다.",
+  "author": {
+    "name": "earthquakeham"
+  },
+  "license": "MIT"
+}

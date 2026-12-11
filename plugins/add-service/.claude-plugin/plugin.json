@@ -1,0 +1,8 @@
+{
+  "name": "add-service",
+  "description": "가입한 외부 서비스를 즐겨찾기와 로그인 장부로 정리합니다.",
+  "author": {
+    "name": "earthquakeham"
+  },
+  "license": "MIT"
+}

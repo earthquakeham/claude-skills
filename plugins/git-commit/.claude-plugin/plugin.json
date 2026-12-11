@@ -1,0 +1,8 @@
+{
+  "name": "git-commit",
+  "description": "변경을 읽고 날짜·종류가 붙은 커밋 메시지를 제안합니다.",
+  "author": {
+    "name": "earthquakeham"
+  },
+  "license": "MIT"
+}

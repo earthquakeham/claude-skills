@@ -1,0 +1,8 @@
+{
+  "name": "simulation",
+  "description": "가상 조직을 실제 규모로 만들고, 처음부터 끝까지 직접 눌러 봅니다.",
+  "author": {
+    "name": "earthquakeham"
+  },
+  "license": "MIT"
+}
