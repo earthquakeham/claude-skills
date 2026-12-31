@@ -33,7 +33,7 @@ description: 직접 찍은 영상을 편집한다 — 필요한 구간만 자르
 | `size` · `fps` | 결과 크기와 초당 장 수. 비율이 다른 조각은 화면을 채우고 가운데를 남긴다(양옆·위아래가 잘린다) |
 | `clips[].in` · `out` | 남길 구간(초). 없으면 처음·끝. `cutSilence`·`stabilize` 를 켰으면 **손질한 뒤의 영상** 기준이다 |
 | `clips[].cutSilence` | 0.6초 넘게 말이 없는 구간을 덜어낸다 |
-| `clips[].stabilize` | 흔들림 보정(화면이 4% 확대된다). ffmpeg 에 vidstab 필터가 있어야 한다 — 없으면 종료 3(모름)으로 알린다(2026-12-31 이 맥의 ffmpeg 에는 없다) |
+| `clips[].stabilize` | 흔들림 보정(화면이 4% 확대된다). vidstab 필터가 든 ffmpeg 가 있어야 한다(`brew install ffmpeg-full` — 기본 ffmpeg 옆에 따로 깔리고 엔진이 찾아 쓴다) — 없으면 종료 3(모름) |
 | `clips[].mute` | 그 조각의 소리를 끈다 |
 | `music` | 배경음. 영상 길이만큼 되풀이된다. `volume` 기본 0.15 |
 | `loudness` | 전체 음량(기본 -14 — 유튜브·인스타 기준) |

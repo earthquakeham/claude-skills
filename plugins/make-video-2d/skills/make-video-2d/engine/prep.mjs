@@ -75,11 +75,13 @@ export function prepClip(src, { stabilize = false, cutSilence = false } = {}) {
     }
   }
   if (stabilize) {
-    // 이 맥의 ffmpeg 에 vidstab 이 없으면 «모름»으로 알린다 — 날것 오류(Filter not found)로 죽지 않게(2026-12-31 실측)
-    if (!/vidstabdetect/.test(run('ffmpeg', ['-hide_banner', '-filters']))) throw new Unavailable('ffmpeg 에 vidstab 필터가 없다 — 흔들림 보정을 못 한다(ffmpeg 를 libvidstab 포함 판으로 바꿔야 한다)');
+    // vidstab 필터는 기본 ffmpeg 에 없다 — 옆에 깔린 전체 판(brew ffmpeg-full · 경로에 안 잡힌다)을 찾아 쓰고, 그것도 없으면 «모름»(2026-12-31 실측)
+    const has = (bin) => { try { return /vidstabdetect/.test(run(bin, ['-hide_banner', '-filters'])); } catch { return false; } };
+    const ff = [process.env.FFMPEG_FULL, 'ffmpeg', '/opt/homebrew/opt/ffmpeg-full/bin/ffmpeg', '/usr/local/opt/ffmpeg-full/bin/ffmpeg'].find((x) => x && has(x));
+    if (!ff) throw new Unavailable('vidstab 필터가 든 ffmpeg 가 없다 — 흔들림 보정을 못 한다(brew install ffmpeg-full)');
     const trf = out.replace('.mp4', '.trf');
-    run('ffmpeg', ['-loglevel', 'error', '-y', '-i', cur, '-vf', `vidstabdetect=shakiness=6:result=${trf}`, '-f', 'null', '-']);
-    run('ffmpeg', ['-loglevel', 'error', '-y', '-i', cur, '-vf', `vidstabtransform=input=${trf}:smoothing=20:zoom=4,unsharp=5:5:0.6`, '-c:v', 'libx264', '-crf', '18', '-c:a', 'copy', out]);
+    run(ff, ['-loglevel', 'error', '-y', '-i', cur, '-vf', `vidstabdetect=shakiness=6:result=${trf}`, '-f', 'null', '-']);
+    run(ff, ['-loglevel', 'error', '-y', '-i', cur, '-vf', `vidstabtransform=input=${trf}:smoothing=20:zoom=4,unsharp=5:5:0.6`, '-c:v', 'libx264', '-crf', '18', '-c:a', 'copy', out]);
     rmSync(trf, { force: true });
   } else run('ffmpeg', ['-loglevel', 'error', '-y', '-i', cur, '-c', 'copy', out]);
   if (cur !== src) rmSync(cur, { force: true });
