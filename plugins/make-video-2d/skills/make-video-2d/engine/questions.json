@@ -494,12 +494,12 @@
     "AI 배경음(과금)",
     "음악 없음"
    ],
-   "maps": "배경음 — 쓴 곡은 ~/Music/make-video 에 남는다",
+   "maps": "배경음 — 쓴 곡은 ~/Music/make-video-2d 에 남는다",
    "check": "music",
    "recommend": "무료 곡(분위기에 맞춰 고름)",
    "hint": "예: 잔잔한 피아노 · 곡 이름",
    "help": {
-    "where": "배경음 · 음악 폴더(~/Music/make-video)",
+    "where": "배경음 · 음악 폴더(~/Music/make-video-2d)",
     "how": "무료 곡이면 분위기({{musicMood}})에 맞는 엔진 곡 · 내 음악은 라이선스가 있어야 쓴다 · 쓴 곡은 음악 폴더에 저절로 남는다.",
     "who": "도구가 자동으로",
     "check": "verify 「배경음 라이선스」·「음원 보관」·「음량 -16~-12 LUFS」 · ⑨ 「음악」",

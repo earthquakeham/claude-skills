@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """아바타 생성 관문(PreToolUse · make-video-avatar 스킬 머리말 훅) — 금액 승인 없이 ElevenLabs 영상 생성이 나가지 않게 한다.
 
-make-video-2d 엔진 `ai.mjs run <승인 코드>` 가 승인된 작업을 지시서(~/.cache/make-video/mcp-pending.json)에 적는다.
+make-video-2d 엔진 `ai.mjs run <승인 코드>` 가 승인된 작업을 지시서(~/.cache/make-video-2d/mcp-pending.json)에 적는다.
 영상 생성·흐름 실행은 24시간 안의 아바타 지시서가 있어야 통과한다. 지시서를 못 읽으면 모름 → 막는다(과금이라 통과 쪽에 두지 않는다).
 견적만 받는 호출(estimate_only)은 0원이라 통과한다.
 종료코드: 0 통과 · 2 막음
@@ -9,7 +9,7 @@ make-video-2d 엔진 `ai.mjs run <승인 코드>` 가 승인된 작업을 지시
 import json, os, sys
 from datetime import datetime, timedelta, timezone
 
-PEND = os.environ.get("MV_MCP_PENDING") or os.path.expanduser("~/.cache/make-video/mcp-pending.json")
+PEND = os.environ.get("MV_MCP_PENDING") or os.path.expanduser("~/.cache/make-video-2d/mcp-pending.json")
 PAID = ("creative_generate_video", "creative_run_flow_nodes", "creative_generate_in_flow")
 
 

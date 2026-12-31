@@ -89,7 +89,7 @@ AI 결과가 쓰인 장면에는 «AI로 생성» 고지가 저절로 붙는다.
 
 ## 쓴 곡 보관
 
-음악이 들어간 영상을 구우면 그 곡이 `~/Music/make-video/` 로 복사되고 `licenses.json` 에 출처·라이선스·`usedIn`(쓰인 영상)이 적힌다.
+음악이 들어간 영상을 구우면 그 곡이 `~/Music/make-video-2d/` 로 복사되고 `licenses.json` 에 출처·라이선스·`usedIn`(쓰인 영상)이 적힌다.
 다른 자리로 바꾸려면 환경변수 `MAKE_VIDEO_MUSIC`. 라이선스 없는 곡은 남기지 않는다(verify ⑥ 실패).
 
 ## 길이 계산

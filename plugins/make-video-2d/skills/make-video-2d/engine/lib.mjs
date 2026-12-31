@@ -12,10 +12,10 @@ import { focusOf, cutout, prepClip, focusPath, subtitles, Unavailable } from './
 export const ENGINE = dirname(fileURLToPath(import.meta.url));
 export const OPTIONS = JSON.parse(readFileSync(join(ENGINE, 'options.json'), 'utf8'));
 export const LICENSES = JSON.parse(readFileSync(join(ENGINE, 'audio/licenses.json'), 'utf8'));
-export const CACHE = join(homedir(), '.cache/make-video');
+export const CACHE = join(homedir(), '.cache/make-video-2d');
 /** 영상에 쓴 곡을 모아 두는 맥 음악 폴더(2026-10-17 사용자 지시) — 다음 영상의 곡 후보가 된다.
  *  ★ 곡마다 라이선스를 같은 폴더의 licenses.json 에 함께 적는다 — 파일만 있고 출처가 없으면 다시 쓸 수 없다. */
-export const MUSIC_HOME = process.env.MAKE_VIDEO_MUSIC ?? join(homedir(), 'Music/make-video');
+export const MUSIC_HOME = process.env.MAKE_VIDEO_MUSIC ?? join(homedir(), 'Music/make-video-2d');
 export const savedLicenses = () => { const f = join(MUSIC_HOME, 'licenses.json'); return existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : {}; };
 
 export const RATIOS = { '9:16': [1080, 1920], '1:1': [1080, 1080], '4:5': [1080, 1350], '16:9': [1920, 1080] };
@@ -127,7 +127,7 @@ export async function buildConfig(projectFile, { narrate, code, ratio } = {}) {
       const secs = +vstats.made.reduce((a, f) => a + (existsSync(f) ? duration(f) : 0), 0).toFixed(1), lf = join(dir, 'ai/ledger.json');
       const led = existsSync(lf) ? JSON.parse(readFileSync(lf, 'utf8')) : [], sig = `narration ${vstats.made.length}줄 생성 · ${vstats.hit}줄 재사용`;
       if (vstats.made.length || !led.some((x) => x.kind === 'voice')) {   // 재사용만인 다시 굽기는 한 줄만 남긴다
-        led.push({ at: new Date().toISOString(), code: approved?.code ?? null, where: sig, kind: 'voice', model: voiceModel, units: secs, unit: 'second', usd: +(secs * price).toFixed(4), krw: Math.round(secs * price * fx), out: '~/.cache/make-video/voice', reused: vstats.hit });
+        led.push({ at: new Date().toISOString(), code: approved?.code ?? null, where: sig, kind: 'voice', model: voiceModel, units: secs, unit: 'second', usd: +(secs * price).toFixed(4), krw: Math.round(secs * price * fx), out: '~/.cache/make-video-2d/voice', reused: vstats.hit });
         mkdirSync(join(dir, 'ai'), { recursive: true }); writeFileSync(lf, JSON.stringify(led, null, 2)); }
     }
   }

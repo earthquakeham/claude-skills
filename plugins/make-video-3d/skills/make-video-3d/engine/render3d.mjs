@@ -15,7 +15,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 
 // 1080x1920 한 프레임에 걸리는 초 — 2026-12-31 이 맥(M4)에서 상자 40개 장면으로 잰 값(정밀 굽기는 64샘플).
 // shortcut: 장면이 무거우면 더 걸린다, 예상이 실제와 2배 넘게 어긋나면 --still 로 다시 재서 고친다.
-export const SEC_PER_FRAME = { three: 0.28, eevee: 2.0, cycles: 36 };
+export const SEC_PER_FRAME = { three: 0.28, eevee: 2.0, cycles: 39 };   // cycles: 60프레임 2328초(2026-12-31 실측 · M4 · 1080x1920 · 64샘플)
 const QUALITY = { three: 1, eevee: 2, cycles: 3 };   // flat=1 · soft=2 · photoreal=3 을 채우는 가장 낮은 단계
 
 // 우선순위(2026-12-31 사용자): 적은 비용 > 높은 화질 > 빠른 시간.

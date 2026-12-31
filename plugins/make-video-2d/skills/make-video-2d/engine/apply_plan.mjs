@@ -98,7 +98,7 @@ const MOOD = { '밝고 경쾌': 'music-happy-times.m4a', '세련·도시적': 'm
 if (has('music', '음악 없음')) p.music = false;
 else if (has('music', '무료 곡')) p.music = { file: MOOD[a.musicMood] ?? 'music-happy-times.m4a', start: 0 };
 else if (has('music', 'AI 배경음')) p.music = { ai: { prompt: `${a.musicMood_text || a.musicMood || '밝고 경쾌'} 분위기의 가사 없는 배경음악, ${target ?? 30}초` } };
-else if (has('music', '음악 폴더')) notes.push('음악: 음악 폴더(~/Music/make-video/licenses.json)에서 분위기에 맞는 곡을 고른다');
+else if (has('music', '음악 폴더')) notes.push('음악: 음악 폴더(~/Music/make-video-2d/licenses.json)에서 분위기에 맞는 곡을 고른다');
 else if (has('music', '내 음악 파일')) notes.push('음악: 받는 폴더의 음악 파일 + 라이선스를 music.license 에 적는다(없으면 검사 실패)');
 
 // AI 등급

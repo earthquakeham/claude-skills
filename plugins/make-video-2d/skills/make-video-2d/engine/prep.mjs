@@ -5,7 +5,7 @@
 //   node prep.mjs cutout <그림> <출력.png>           배경 지우기(피사체 오려내기)
 //   node prep.mjs clip <영상> [--stabilize] [--cut-silence]   손질한 사본 경로를 찍는다
 //   node prep.mjs subs <영상> [--lang ko]           말소리 → 자막 조각(JSON)
-// ★ 결과는 전부 ~/.cache/make-video 에 해시 이름으로 둔다 — 같은 입력이면 다시 계산하지 않는다.
+// ★ 결과는 전부 ~/.cache/make-video-2d 에 해시 이름으로 둔다 — 같은 입력이면 다시 계산하지 않는다.
 // ★ 못 하는 환경이면(Vision 컴파일 실패·whisper 없음) 종료코드 3(모름)으로 알린다 — 조용히 건너뛰지 않는다.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -15,7 +15,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const CACHE = join(homedir(), '.cache/make-video');
+const CACHE = join(homedir(), '.cache/make-video-2d');
 const BIN = join(CACHE, 'bin/vision');
 export class Unavailable extends Error {}
 

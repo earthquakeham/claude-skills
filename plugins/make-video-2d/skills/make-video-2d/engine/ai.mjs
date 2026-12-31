@@ -413,7 +413,7 @@ export function report(dir) {
 // ── 자체 시험(2026-11-21 사용자: 엔진에 자체 시험도 붙여라) — 돈·키·네트워크를 쓰지 않는다 ──
 // ── MCP 생성(ElevenLabs 그림·영상) — 엔진은 부르지 못하므로 «승인된 지시서 → Claude 가 연결 도구로 만듦 → import 로 장부»
 // 관문: 프로젝트 훅(el_gen_gate.py)이 지시서에 없는 글로 ElevenLabs 생성 도구를 부르면 막는다(2026-12-03 사용자: 생성은 프로젝트 도구·기준으로만)
-export const pendingFile = () => process.env.MV_MCP_PENDING ?? join(process.env.HOME ?? tmpdir(), '.cache', 'make-video', 'mcp-pending.json');
+export const pendingFile = () => process.env.MV_MCP_PENDING ?? join(process.env.HOME ?? tmpdir(), '.cache', 'make-video-2d', 'mcp-pending.json');
 const readPending = () => (existsSync(pendingFile()) ? JSON.parse(readFileSync(pendingFile(), 'utf8')) : []);
 function writePending(add, drop = () => false) {
   const keep = readPending().filter((j) => !add.some((a) => a.project === j.project && a.where === j.where) && !drop(j));
