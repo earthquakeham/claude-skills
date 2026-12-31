@@ -197,6 +197,7 @@ python3 ${CLAUDE_SKILL_DIR}/shared/tools/automation_scan.py [--strict] <프로�
 | 커밋 (워크플로·배포설정·`CLAUDE.md` 변경 시) | `--strict` 로 차단 | `pre-commit` 훅 |
 | 수시 감사 | 대조·교정·**가드 설치** + 기계가 못 하는 ㈎실패대가·㈏합치기 안전성 판정 | `/pjt-check` |
 | 종료 판정 | **가드 생존**·잔여 부채의 정당성 | `/pjt-end` 2.11 |
+| 검사 배선을 고친 직후 · 출시 전 · 새 프로젝트의 가드를 다 심은 뒤 | 검사 «전체»를 14관점으로 — 아무 자동 단계도 안 부르는 검사·건너뛰고 통과로 세는 검사·없는 검사 · 조치는 검사 장부(`docs/reports/inspection-ledger.yaml`)에 남겨 다시 잰다 | `/optimize-inspection` 〔`skill_event_hint.py` 가 배선 변경 때 알린다 · `/app-release` 4·`/pjt-end` 2.7 이 재점검을 부른다〕 |
 
 ⚠️ 스캐너가 못 보는 것 둘 — **실패 대가**(무엇이 걸려 있는지 모른다)와 **합쳤을 때의 독립 처리 여부**. 이 둘은 `/pjt-check` 에서 사람이 본다.
 

@@ -1,0 +1,7 @@
+{
+  "name": "make-video-3d-engine",
+  "private": true,
+  "type": "module",
+  "description": "make-video-3d 스킬의 굽는 엔진 — three.js 또는 Blender 로 3D 장면을 프레임마다 구워 mp4 로 묶는다",
+  "dependencies": { "playwright-core": "1.62.0", "three": "0.188.0" }
+}

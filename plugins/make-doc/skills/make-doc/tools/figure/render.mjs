@@ -6,7 +6,7 @@ import { dirname, resolve } from 'path';
 const __here = dirname(fileURLToPath(import.meta.url));
 const pwRoot = process.env.PW_ROOT || process.cwd();
 const req = createRequire(resolve(pwRoot, 'package.json'));
-// playwright 가 없으면 playwright-core + 설치된 Chrome(2026-11-21: make-video 엔진은 core 만 둔다)
+// playwright 가 없으면 playwright-core + 설치된 Chrome(2026-11-21: make-video-2d 엔진은 core 만 둔다)
 const { chromium } = (() => { try { return req('playwright'); } catch { return req('playwright-core'); } })();
 import { readdirSync, existsSync, mkdirSync } from 'fs';
 import { basename, join } from 'path';

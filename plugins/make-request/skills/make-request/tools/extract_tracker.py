@@ -5,7 +5,7 @@
 import sys, os, re, json, warnings, datetime as dt
 warnings.filterwarnings('ignore')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from labels import labels
+from labels import labels, read_roles
 from openpyxl import load_workbook
 STAT=('live','ops','trial','data','answer','build','todo','check','no');TURNS=('owner','requester','both','none');KINDS=('feature','fix','dataop','doc','release','account')
 def s(v):
@@ -22,8 +22,11 @@ def main(src,out):
     if not m: print('파일 이름에 언어 표시(_Kor 등)가 없다'); sys.exit(1)
     lang=m.group(1);T=labels(lang)
     wb=load_workbook(src,data_only=True);fx=load_workbook(src)
+    hx=fx[T['s_home']];roles=read_roles(lang,hx['B10'].value,hx['G10'].value)
+    if roles: T=labels(lang,roles)
     rs={T[k]:k for k in STAT};rt={T[k]:k for k in TURNS};rk={T[k]:k for k in KINDS}
     D={'lang':lang,'as_of':'','requests':[],'applied':[],'releases':[],'rounds':[]}
+    if roles: D['roles']=roles
     h=wb[T['s_home']];D['as_of']=s(h['J2'].value or h['H2'].value);tt=h['B1'].value
     if tt and tt!=T['h_title']: D['title']=tt
     ws=wb[T['s_req']];F=fx[T['s_req']];H=[c.value for c in ws[5]]

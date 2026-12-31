@@ -2,7 +2,7 @@
 # ensure_temporary_ignored.sh — 저장소의 temporary/ 가 git 에서 무시되는지 확인하고, 아니면 등재한다.
 #
 # 쓰는 곳: temporary/ 에 파일을 쓰는 스킬·스크립트가 «쓰기 전에» 부른다(cap.sh · pjt-start ·
-#          make-video 등). 점검 스킬(optimize-space · pjt-end)은 --check 로 부른다.
+#          make-video-2d 등). 점검 스킬(optimize-space · pjt-end)은 --check 로 부른다.
 #
 # 왜 있나 — 규칙(「temporary/ 는 .gitignore 등재 필수」 · R_Project_Structure H2.3.4)은 있었는데
 #   만드는 쪽이 확인하지 않아 빠졌다. 2026-10-29 실측: <작업 폴더>/temporary/ 에 작업 임시물 133개

@@ -80,6 +80,9 @@ git log --oneline $(git describe --tags --abbrev=0 2>/dev/null || echo HEAD~20).
 스토어에 내는 판이면 등록정보(이름·부제·설명·검색어·사진)도 여기서 본다. 기준은 `${CLAUDE_SKILL_DIR}/aso.md`,
 검사는 `${CLAUDE_SKILL_DIR}/shared/scripts/app-release/aso_check.py <aso.json>` 이고 **종료코드 0** 만 통과다(1 위반 · 3 검사하지 못함).
 
+저장소에 웹이 있으면 검색(SEO)·AI 답변(AEO)도 본다. 기준은 `${CLAUDE_SKILL_DIR}/seo.md`,
+검사는 `${CLAUDE_SKILL_DIR}/shared/scripts/app-release/seo_check.py <seo.json>` 이고 **종료코드 0** 만 통과다. 웹을 배포한 뒤에는 `--live` 로 다시 재고 `--submit` 으로 네이버·Bing 에 알린다.
+
 ## 3. 코드 버전 갱신
 
 0단계에서 확보한 **목록의 파일을 전부 함께** 올린다. 하나만 올리면 화면에 보이는 버전과
@@ -93,6 +96,7 @@ git log --oneline $(git describe --tags --abbrev=0 2>/dev/null || echo HEAD~20).
 - 스크린샷이 지금 화면인가
 - 스토어에 그 버전이 만들어져 있는가
 - 유료 앱이면 가격·국가·세금 설정이 저장되는가
+- 검사가 살아 있는가: 검사 장부(`docs/reports/inspection-ledger.yaml`)가 있으면 `python3 ~/.claude/skills/optimize-inspection/tools/inspection.py recheck docs/reports/inspection-ledger.yaml` 를 돌린다. 풀림(종료코드 1)이 있으면 빌드로 넘어가지 않고 `/optimize-inspection` 으로 고친다. 모름(3)은 출시 보고에 그대로 적는다. 장부가 없으면 «검사 장부 없음»이라 적고 넘어간다(막지 않는다)
 
 ## 5. 릴리스 빌드
 
@@ -141,6 +145,7 @@ git log --oneline $(git describe --tags --abbrev=0 2>/dev/null || echo HEAD~20).
 - 배포 전 점검에 미확인 항목이 있다
 - 스크린샷이 지금 화면이 아니다
 - 스토어에 내는 판인데 `aso_check.py` 가 0 이 아니다
+- 저장소에 웹이 있는데 `seo_check.py` 가 0 이 아니다
 - 서명 키·인증서를 확인할 수 없다
 - 같은 작업을 2회 연속 실패했다
 

@@ -20,7 +20,7 @@
 
 | 앞말 | 뜻 | 스킬 |
 |---|---|---|
-| `make-` | 새 산출물을 만든다 | make-doc · make-video · make-request · make-tester-guide · make-threads |
+| `make-` | 새 산출물을 만든다 | make-doc · make-video-2d · make-video-3d · make-video-avatar · make-video-edit · make-request · make-tester-guide · make-threads |
 | `optimize-` | 이미 있는 것을 점검하고 정리한다 | optimize-db · optimize-mac · optimize-space · optimize-sns · optimize-skill |
 | `add-` | 장부·목록·일정에 하나를 더한다 | add-service · add-plan · add-contents |
 | `pjt-` | 프로젝트 생애 단계 | pjt-start · pjt-check · pjt-end |

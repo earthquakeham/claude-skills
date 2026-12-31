@@ -4,6 +4,7 @@
   aso_check.py <aso.json>                 검사. 0 통과 · 1 위반 · 3 모름(검사 못 함 = 통과 아님)
   aso_check.py <aso.json> --looked "본 것"  첫 화면(이름·첫 문장·첫 사진 3장)을 사람이 본 뒤 도장
   aso_check.py <aso.json> --rank          앱스토어 검색 순위를 재서 aso.json 에 쌓는다
+  aso_check.py <aso.json> --live          App Store Connect 의 편집 중 판이 원고와 같은가(0 같음 · 1 다름 · 3 못 봄)
   aso_check.py --selftest
 
 aso.json 형식은 aso.md '앱 프로필'. 경로는 aso.json 이 있는 폴더 기준이다.
@@ -51,13 +52,24 @@ def field(text, key, section=None):
     return m[1].strip() if m else None
 
 
+def app_version(cfg):
+    """지금 낼 판의 이름 — version: {"file": 버전 파일, "pattern": 괄호 하나짜리 정규식}."""
+    v = cfg.get("version") or {}
+    try:
+        return re.search(v["pattern"], (cfg["_root"] / v["file"]).read_text("utf-8"), re.M)[1]
+    except (KeyError, OSError, TypeError, re.error):
+        return None
+
+
 def words(s):
     return [w for w in re.split(r"[\s,·・、|/\-–—:()&.]+", s.casefold()) if w]
 
 
 def load(cfg_path):
     cfg = json.loads(Path(cfg_path).read_text("utf-8"))
-    root = Path(cfg_path).resolve().parent
+    if cfg.get("internal"):
+        return cfg
+    root = cfg["_root"] = Path(cfg_path).resolve().parent
     for item in cfg["listings"]:
         item["_f"] = {}
         for key in LIMIT[item["store"]]:
@@ -141,6 +153,12 @@ def check(cfg, today=None):
     if types & {"결과형", "안전형"} and not cfg.get("limits"):
         unk("한계", "결과형·안전형은 limits(과장을 막는 문장)가 있어야 한다")
 
+    if not cfg.get("listings"):
+        unk("등록정보", "listings 가 비었다 — 검사한 글이 하나도 없다")
+    now = app_version(cfg)
+    if not now:
+        unk("판", "version(file·pattern)으로 지금 낼 버전을 읽지 못했다 — 사진이 이 판의 화면인지 알 수 없다")
+
     for it in cfg["listings"]:
         store, loc, f = it["store"], it["locale"], it["_f"]
         where = f"{store}/{loc}"
@@ -222,6 +240,8 @@ def check(cfg, today=None):
         check_shots(it, bad, unk, tip)
         if cfg.get("looked", {}).get(where, {}).get("stamp") != first_look(it):
             unk("눈으로", "첫 화면을 사람이 본 도장이 없거나, 그 뒤에 글·사진이 바뀌었다(--looked)")
+        elif now and cfg["looked"][where].get("version") != now:
+            unk("눈으로", f"사진을 본 판은 {cfg['looked'][where].get('version')}, 지금 낼 판은 {now} — 지금 화면과 같은지 다시 본다(--looked)")
 
     if cfg.get("apple_id"):
         last = max((r["date"] for r in cfg.get("ranks", [])), default=None)
@@ -239,7 +259,47 @@ def search_rank(term, country, lang, apple_id):
             "top": [h["trackName"] for h in hits[:3]]}
 
 
+def live(cfg):
+    """App Store Connect 의 편집 중 판 ↔ 원고. asc: {"env": 발급자 ID 가 든 파일, "key_id": 열쇠 이름}"""
+    import jwt
+    a = cfg["asc"]
+    env = Path(a["env"]).expanduser().read_text("utf-8")
+    iss = re.search(r"ASC_ISSUER_ID=[\"']?([^\"'\s]+)", env)[1]
+    key = Path(f"~/.appstoreconnect/private_keys/AuthKey_{a['key_id']}.p8").expanduser().read_text()
+    n = int(time.time())
+    tok = jwt.encode({"iss": iss, "iat": n, "exp": n + 600, "aud": "appstoreconnect-v1"}, key,
+                     algorithm="ES256", headers={"kid": a["key_id"]})
+
+    def get(path):
+        q = urllib.request.Request("https://api.appstoreconnect.apple.com/v1/" + path, headers={"Authorization": "Bearer " + tok})
+        with urllib.request.urlopen(q, timeout=30) as r:
+            return json.load(r)["data"]
+
+    app = f"apps/{cfg['apple_id']}"
+    ver = next((v for v in get(f"{app}/appStoreVersions?limit=5")
+                if v["attributes"]["appStoreState"] in ("PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED")), None)
+    if not ver:
+        print("모름 — 편집 중인 판이 없다")
+        return 3
+    info = next(i for i in get(f"{app}/appInfos") if i["attributes"]["appStoreState"] != "READY_FOR_SALE")
+    vl = {x["attributes"]["locale"]: x["attributes"] for x in get(f"appStoreVersions/{ver['id']}/appStoreVersionLocalizations")}
+    il = {x["attributes"]["locale"]: x["attributes"] for x in get(f"appInfos/{info['id']}/appInfoLocalizations")}
+    off, now = [], app_version(cfg)
+    if ver["attributes"]["versionString"] != now:
+        off.append(f"버전 — 스토어 {ver['attributes']['versionString']} ≠ 앱 {now}")
+    for it in (i for i in cfg["listings"] if i["store"] == "apple"):
+        loc = it["locale"]
+        got = {**{k: (il.get(loc) or {}).get(k) for k in ("name", "subtitle")},
+               "keywords": (vl.get(loc) or {}).get("keywords"), "promo": (vl.get(loc) or {}).get("promotionalText"),
+               "desc": (vl.get(loc) or {}).get("description")}
+        off += [f"[{loc}] {k} — 스토어 «{(got[k] or '빈칸')[:30]}» ≠ 원고 «{(it['_f'].get(k) or '빈칸')[:30]}»"
+                for k in got if (got[k] or "").strip() != (it["_f"].get(k) or "").strip()]
+    print("\n".join("다름 " + o for o in off) or f"스토어와 원고가 같다 — {now}")
+    return 1 if off else 0
+
+
 def save(path, cfg):
+    cfg.pop("_root", None)
     for it in cfg["listings"]:
         it.pop("_f", None), it.pop("_shots", None)
     Path(path).write_text(json.dumps(cfg, ensure_ascii=False, indent=1) + "\n", "utf-8")
@@ -252,20 +312,25 @@ def selftest():
         Image.new("RGB", (1290, 2796)).save(d / "a.png")
         good = ("## 이름 (30자)\n\n본보기 - 눈썹 시뮬레이션\n\n## 부제 (30자)\n\n반영구 샵 고객 차트\n\n"
                 "## 설명 (4000자)\n\n시술 전에 보여 주세요.\n실제와 다를 수 있습니다\n\n## 키워드 (100자)\n\n예약,네일,아이브로우\n")
-        cfg = {"type": ["결과형", "업무용"], "value": "v", "competitors": ["남의앱"], "audience": {"ko": ["샵"]},
+        (d / "v.txt").write_text("version 1.2.0\n", "utf-8")
+        cfg = {"version": {"file": "v.txt", "pattern": r"^version (\S+)"}, "type": ["결과형", "업무용"], "value": "v", "competitors": ["남의앱"], "audience": {"ko": ["샵"]},
                "limits": {"ko": "실제와 다를 수 있습니다"}, "terms": {"ko": ["눈썹 시뮬레이션", "네일"]},
                "listings": [{"store": "apple", "locale": "ko", "file": "l.md", "shots": {"iphone": ["a.png"] * 3}}]}
 
-        def run(text=good, stamp=True, **over):
+        def run(text=good, stamp=True, seen="1.2.0", **over):
             (d / "l.md").write_text(text, "utf-8")
             (d / "c.json").write_text(json.dumps({**cfg, **over}), "utf-8")
             c = load(d / "c.json")
             if stamp:
-                c["looked"] = {"apple/ko": {"stamp": first_look(c["listings"][0])}}
+                c["looked"] = {"apple/ko": {"stamp": first_look(c["listings"][0]), "version": seen}}
             return {(lv, rule) for lv, _, rule, _ in check(c) if lv != "권고"}
 
         assert run() == set(), run()
         assert run(stamp=False) == {("모름", "눈으로")}
+        assert run(seen="1.1.0") == {("모름", "눈으로")}, "옛 판에서 본 도장이 통과한다"
+        (d / "c.json").write_text(json.dumps({**cfg, "listings": []}), "utf-8")
+        assert ("모름", "등록정보") in {(lv, r) for lv, _, r, _ in check(load(d / "c.json"))}, "빈 등록정보가 통과한다"
+        assert run(version=None) == {("모름", "판")}
         for text, rule in [
             (good.replace("예약,", "반영구,"), "검색어중복"), (good.replace("예약,", "예약,예약,"), "검색어중복"),
             (good.replace("예약,", "예약, "), "쉼표"), (good.replace("예약", "남의앱"), "경쟁앱이름"),
@@ -290,6 +355,7 @@ def main():
     ap.add_argument("config", nargs="?")
     ap.add_argument("--looked")
     ap.add_argument("--rank", action="store_true")
+    ap.add_argument("--live", action="store_true")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
@@ -302,9 +368,18 @@ def main():
     except (json.JSONDecodeError, KeyError) as e:
         print(f"모름 — aso.json 을 읽지 못했다: {e!r}")
         return 3
+    if cfg.get("internal"):
+        print(f"모름 — 스토어에 내지 않는 앱이다({cfg['internal']}). 내기로 하면 internal 을 지우고 프로필을 채운다")
+        return 3
+    if a.live:
+        try:
+            return live(cfg)
+        except Exception as e:  # 열쇠 없음·통신 실패는 전부 «못 봄»
+            print(f"모름 — App Store Connect 를 읽지 못했다: {e!r}")
+            return 3
     today = datetime.date.today().isoformat()
     if a.looked:
-        cfg["looked"] = {f"{i['store']}/{i['locale']}": {"stamp": first_look(i), "date": today, "note": a.looked}
+        cfg["looked"] = {f"{i['store']}/{i['locale']}": {"stamp": first_look(i), "date": today, "version": app_version(cfg), "note": a.looked}
                          for i in cfg["listings"]}
         save(a.config, cfg)
         print("도장을 찍었다")

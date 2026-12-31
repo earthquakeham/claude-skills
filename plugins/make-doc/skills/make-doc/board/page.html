@@ -624,8 +624,8 @@ const tlPicOf=(cat,v)=>cat=='color'?COLPIC(v):(PIC[cat]&&PIC[cat][v]!==undefined
 const DOCP=/*DOCP*/null;
 const B=Object.keys(BVIS).map(b=>[b]);
 const TOOLS=[{id:'make-doc',g:'문서',name:'문서 만들기'}];
-const VSTYLE={'기본':['make-video','실사·자료·자막 중심 쇼츠·릴스·카드뉴스'],'카툰 숏':['cartoon-3d-short','캐릭터가 나오는 이야기 55~70초']};
-const tlSkill=(id,w)=>id=='make-video'?((VSTYLE[w.style]||[])[0]||'make-video'):id;
+const VSTYLE={'기본':['make-video-2d','실사·자료·자막 중심 쇼츠·릴스·카드뉴스'],'카툰 숏':['cartoon-3d-short','캐릭터가 나오는 이야기 55~70초']};
+const tlSkill=(id,w)=>id=='make-video-2d'?((VSTYLE[w.style]||[])[0]||'make-video-2d'):id;
 let TLQ={}, TLW={}, TLP={}, TLPU={};   // TLP: 경로 고르기 요청(Claude 가 맥에서 고르기 창을 띄움)   // TLQ: db 에 있는 요청 · TLW: 고르는 중인 값(다시 그려도 남게)
 const tlMetaDef=()=>({author:(DOCP.meta||{}).author||'',date:new Date(Date.now()+9*36e5).toISOString().slice(0,10),version:(DOCP.meta||{}).version||'v1.0',status:((DOCP.meta||{}).status||[])[0]||'초안'});   // 문서 기본 정보(2026-11-21 사용자: 작성자 기본 작성자)
 const TLDEF={'make-doc':{title:'ExampleB의 스마트폰 센서 감지 개념과 활용 분야 분석',   // 기본 예시(2026-11-21 사용자: 정리해 기본값으로 두고 참고하게)
@@ -788,8 +788,8 @@ function toolMain(){ const x=TOOLS.find(t=>t.id==view.tl)||TOOLS[0], id=x.id, w=
       +tlRow(id,'color','색·글꼴',Object.fromEntries([['기본','흰 바탕 · 짙은 글자 · 파란 강조색 하나'],['흑백 인쇄','회색조 — 흑백 프린터에서도 구분'],...B.map(([b])=>[b,`이 브랜드의 색·글꼴${(BVIS[b]||{}).f?' ('+(BVIS[b]||{}).f+')':''}`])]),false,null,'어떤 옷을 입힐까 — 문서 전체의 색 묶음(위 띠: 바탕·글자·강조)과 글꼴(아래 견본 글). 브랜드를 고르면 그 브랜드 기획의 «브랜드 시각 기준»을 그대로 씀'))
 ;
     f=(i==1?(x=>x?sec(`«${esc(w.doc_type)}»의 기본 흐름`,x):'')(tlStdBox(w)):'')+sec(`${i+1} ${S[i]||''}${via&&i==0?` <span class="tag">→ /${via}</span>`:''}`,f+`<div class="hbtns">${i?`<button data-tlstep="${i-1}">이전</button>`:''}${i<S.length-1?`<button class="f" data-tlstep="${i+1}"${tlDone(w,i)?'':' disabled data-why="고르세요"'}>다음</button>`:`${pend?busy(pend[1]):''}<button class="f" data-tlx="${id}"${ok?'':' disabled data-why="빈 단계를 채우세요"'} title="다운로드 폴더에 문서를 만듭니다">문서 생성</button>`}</div>`);
-  } else { ok=!!String(w.text||'').trim()&&(id!='make-video'||!!w.style);
-    f=sec('요청',(id=='make-video'?tlRow(id,'style','화풍',Object.fromEntries(Object.entries(VSTYLE).map(([k,v])=>[k,v[1]]))):'')+tlTxt(id,'text','무엇을 만들까요')+tlRefs(id)); }
+  } else { ok=!!String(w.text||'').trim()&&(id!='make-video-2d'||!!w.style);
+    f=sec('요청',(id=='make-video-2d'?tlRow(id,'style','화풍',Object.fromEntries(Object.entries(VSTYLE).map(([k,v])=>[k,v[1]]))):'')+tlTxt(id,'text','무엇을 만들까요')+tlRefs(id)); }
   const send=(pend?busy(pend[1]):'')+`<button class="f" data-tlx="${id}"${ok?'':' disabled data-why="빈 단계를 채우세요"'}>${id=='make-doc'?'문서 생성':'Claude 에게 보내기'}</button>`;
   return head({crumb:`Tool › ${esc(x.g)}`,title:esc(x.name),right:id=='make-doc'?'':send,steps})+f
     +(past.length?sec('지난 요청',cards(past.map(([k,r])=>card('tl:'+k,`<b>${esc(String(r.title||r.text||'').split('\n')[0].slice(0,60))}</b>`,tm(r.at),'',r.done?'<span class="st d">✓ 끝남</span>':'<span class="st w">반영 중</span>',`<p>${esc(r.result||'아직 결과 없음')}</p>`,false)).join(''))):'');
@@ -818,7 +818,7 @@ document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closes
   draw(); });
 document.addEventListener('input',e=>{ const t=e.target; if(!(t.tagName=='TEXTAREA'||t.dataset.tlr!==undefined)||!t.dataset.tli) return; const id=t.dataset.tli, w=tlW(id);
   if(t.dataset.tlvf!==undefined) w.visuals[+t.dataset.tlvf].message=t.value; else if(t.dataset.tlr!==undefined) w.refs[+t.dataset.tlr].v=t.value; else if(t.dataset.tll){ const [k,n]=t.dataset.tll.split('|'); tlSet(w,k,+n,t.value); } else if(t.dataset.tlf) w[t.dataset.tlf]=t.value; else return;
-  const S=DOCP.steps||[], ok=id=='make-doc'?S.every((_,j)=>tlDone(w,j)):!!String(w.text||'').trim()&&(id!='make-video'||!!w.style);
+  const S=DOCP.steps||[], ok=id=='make-doc'?S.every((_,j)=>tlDone(w,j)):!!String(w.text||'').trim()&&(id!='make-video-2d'||!!w.style);
   document.querySelectorAll(`[data-tlx="${Q(id)}"]`).forEach(b=>b.disabled=!ok); const nx=document.querySelector('button.f[data-tlstep]'); if(nx&&id=='make-doc') nx.disabled=!tlDone(w,w.step||0); });
 let FO={}; const ATTN=s=>/class="st w|확인 필요|❓|답할|초안|빈칸|앞 칸|반영 중|늦어짐|보내지 못함/.test(String(s||''));
 const fxBox=()=>'';

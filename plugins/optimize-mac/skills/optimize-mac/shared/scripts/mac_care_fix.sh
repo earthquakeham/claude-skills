@@ -18,9 +18,9 @@
 #   mac_care_fix.sh restore <차수> [<id>]                   manifest 대로 되돌림
 #   mac_care_fix.sh purge   <차수> --yes                    보관소 차수 삭제
 #   mac_care_fix.sh decide  <경로> <답>                     상세 분석 B 후보에 사용자가 「둔다·나중에」라고 한 것을 오늘 기록에 남긴다
-#   mac_care_fix.sh followup <drill.tsv>                    상세 분석 B 후보 중 처리도 답도 없는 것 — PENDING 줄 · 있으면 종료코드 1
+#   mac_care_fix.sh followup <drill.tsv>                    상세 분석 B 후보와 코드 폴더의 5GB 넘는 임시 저장물 중 처리도 답도 없는 것 — PENDING 줄 · 있으면 종료코드 1
 #   (B 특수) icloud_evict <경로…> — iCloud 파일의 맥 사본만 비운다(brctl evict · 클라우드에 올라간 파일만 · 되돌리기 = 열면 다시 받음)
-#   (B 특수) pnpm_prune           — pnpm store prune(안 쓰는 부품만 · 되돌리기 = 다음 설치 때 다시 받음)
+#   (B 특수) pnpm_prune           — pnpm store prune(프로젝트가 복사본을 쓰면 거의 다 비워진다 · 되돌리기 = 다음 설치 때 다시 받음)
 # 종료코드  0 성공 · 64 인자 오류 · 65 금지구역 · 66 A 목록 밖 · 67 지문 변경 · 68 --yes 없음 · 69 대상 없음
 # 환경변수  MAC_CARE_ROOT(기본 ~/.mac-care) · MAC_CARE_ROUND(차수 이름 고정; 테스트용) · MAC_CARE_FP_AFTER(후지문 강제; 테스트용)
 #           MAC_CARE_APPS_ROOT(기본 /Applications; 테스트용) · MAC_CARE_ADMIN_MV·MAC_CARE_ADMIN_RM(암호 창 대신 쓸 명령; 테스트용)
@@ -358,16 +358,31 @@ cmd_plan() {
   done
 }
 
+round_contents() {  # 보관소 차수에 «실제로 든 것»을 쉬운 말로 — 비우기 전에 알린다(2026-12-27: 앱 배포 기록을 밝히지 않고 물었다)
+  local m="$1/manifest.tsv" n id k out=""
+  [ -f "$m" ] || { echo "비어 있음"; return; }
+  while read -r n id; do
+    case "$id" in
+      xcode_arch) k="옛 앱 배포 기록(지우면 그 버전의 오류 분석이 어려움)" ;;
+      dup_content|dup_suffix) k="중복 파일" ;; unused_apps) k="안 쓰는 앱" ;; app_leftovers|app_support) k="앱이 남긴 설정·기록" ;;
+      trash) k="휴지통에 있던 것" ;; downloads_old) k="오래된 설치 파일" ;; ios_backup) k="옛 iPhone 백업" ;;
+      android_avd) k="안드로이드 가상 폰" ;; *) k="$id" ;;
+    esac
+    out="$out${out:+, }$k ${n}개"
+  done < <(awk -F'\t' '$2 ~ /^\// {c[$5]++} END{for(i in c) print c[i], i}' "$m" | sort -rn)
+  echo "${out:-기록만(지울 파일 없음)}"
+}
+
 cmd_status() {
   local r kb n days total=0
   [ -d "$TRASH" ] || { echo "보관소 없음($TRASH)"; echo "TOTAL_KB=0"; return; }
-  printf '차수\t용량\t경과일\t항목\n'
+  printf '차수\t용량\t경과일\t항목\t내용\n'
   for r in "$TRASH"/*/; do
     [ -d "$r" ] || continue
     r=${r%/}; kb=$(size_kb "$r"); kb=${kb:-0}; total=$((total+kb))
     n=$( [ -f "$r/manifest.tsv" ] && grep -c . "$r/manifest.tsv" || echo 0)
     days=$(( ( $(date +%s) - $(date -j -f %Y-%m-%d_%H%M "$(basename "$r")" +%s 2>/dev/null || echo $(date +%s)) ) / 86400 ))
-    printf '%s\t%s\t%s\t%s\n' "$(basename "$r")" "$(human "$kb")" "$days" "$n"
+    printf '%s\t%s\t%s\t%s\t%s\n' "$(basename "$r")" "$(human "$kb")" "$days" "$n" "$(round_contents "$r")"
   done
   echo "TOTAL_KB=$total"
 }
@@ -434,7 +449,8 @@ cmd_followup() {  # 상세 분석의 B 후보가 오늘 처리(manifest)되거�
   local drill="$1" cat item kb grade path note p n=0 done_
   [ -f "$drill" ] || die $E_NOTARGET "없음: $drill"
   while IFS=$'\t' read -r cat item kb grade path note; do
-    [ "$grade" = B ] || continue; [ -n "$path" ] && [ "$path" != - ] || continue
+    case "$grade:$item" in B:*) ;; "C:코드 폴더 임시 저장물: "*) [ "${kb:-0}" -ge 5000000 ] || continue ;; *) continue ;; esac
+    [ -n "$path" ] && [ "$path" != - ] || continue
     p=$(nfc "${path/#\~/$HOME_C}"); done_=0   # 기록은 실제 경로(canon)로 적힌다 — 같은 기준으로 비교
     if [ -f "$DECIDE" ] && awk -F'\t' -v p="$p" '$1==p{f=1} END{exit !f}' "$DECIDE"; then done_=1; fi
     if [ $done_ = 0 ]; then

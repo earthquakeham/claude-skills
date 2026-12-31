@@ -1,0 +1,8 @@
+{
+  "name": "make-video-avatar",
+  "description": "사진 한 장과 대사로 말하는 사람 영상을 만들되, 금액 승인 없이는 생성이 막힙니다.",
+  "author": {
+    "name": "earthquakeham"
+  },
+  "license": "MIT"
+}

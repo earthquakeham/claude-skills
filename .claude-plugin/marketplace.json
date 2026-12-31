@@ -30,9 +30,27 @@
       "category": "content"
     },
     {
-      "name": "make-video",
-      "source": "./plugins/make-video",
+      "name": "make-video-2d",
+      "source": "./plugins/make-video-2d",
       "description": "객관식 질문으로 좁혀 가며 쇼츠와 카드뉴스를 굽고 검증합니다.",
+      "category": "content"
+    },
+    {
+      "name": "make-video-3d",
+      "source": "./plugins/make-video-3d",
+      "description": "장면을 코드로 짓고, 필요한 화질을 채우는 가장 빠른 도구를 골라 3D 영상을 굽습니다.",
+      "category": "content"
+    },
+    {
+      "name": "make-video-avatar",
+      "source": "./plugins/make-video-avatar",
+      "description": "사진 한 장과 대사로 말하는 사람 영상을 만들되, 금액 승인 없이는 생성이 막힙니다.",
+      "category": "content"
+    },
+    {
+      "name": "make-video-edit",
+      "source": "./plugins/make-video-edit",
+      "description": "찍은 영상을 자르고, 말 없는 구간을 덜고, 이어 붙이고, 음악을 깔아 한 편으로 냅니다.",
       "category": "content"
     },
     {
@@ -111,6 +129,12 @@
       "name": "optimize-db",
       "source": "./plugins/optimize-db",
       "description": "가장 몰리는 날을 숫자로 정하고, 그날 DB 가 버티는지 점검합니다.",
+      "category": "ops"
+    },
+    {
+      "name": "optimize-inspection",
+      "source": "./plugins/optimize-inspection",
+      "description": "프로젝트에 걸린 모든 검사를 찾아 14가지 관점으로 판정하고, 고치고, 다시 검사합니다.",
       "category": "ops"
     },
     {

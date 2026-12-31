@@ -61,9 +61,10 @@
  ],
  "question": "설치해 둔 Claude 스킬, 몇 개쯤 되세요? 10개 미만 / 10~30개 / 30개 넘음",
  "files": [
-  "SKILL.md: 다섯 모드와 진행 순서, 공용 규칙",
+  "SKILL.md: 여섯 모드와 진행 순서, 공용 규칙",
   "tools/inventory.py: 스킬 현황과 문제(P1~P8) 뽑기",
   "tools/route_test.py: 이름을 말하지 않아도 맞는 스킬이 불리는지 시험",
+  "tools/purpose_check.py: 모드 6 완벽 기준표 검사(반드시 줄 · 실패·모름이 남으면 끝내지 않음)",
   "tools/rename_skill.py: 이름 바꾸기와 부르는 자리 함께 고치기",
   "naming.md: 스킬 이름 규칙과 묶음 사전",
   "shared/hooks/skill_install_hint.py: 설치 직후 점검 알림 훅"

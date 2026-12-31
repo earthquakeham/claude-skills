@@ -32,7 +32,7 @@ CATEGORY = {"business": "업무", "content": "콘텐츠", "design": "웹·앱 �
 RISKY = {  # 지우거나 밖으로 내보내거나 돈이 드는 스킬 — 모두 실행 전에 사용자 승인을 받도록 적혀 있다(2026-12-05 본문 확인)
     "지우기": ["optimize-mac", "optimize-space", "session-summary", "simulation"],
     "밖으로 보내기": ["app-release", "git-push", "make-threads", "optimize-sns"],
-    "돈이 드는 AI 호출": ["make-video"],
+    "돈이 드는 AI 호출": ["make-video-2d", "make-video-avatar"],
 }
 STATUS_NOTE = {"설치해 씀": "설치하면 바로 쓸 수 있습니다.",
                "참고용": "제 작업 환경(노트 앱·개인 폴더)에 기대는 부분이 있어, 구조를 참고해 고쳐 쓰는 용도입니다."}

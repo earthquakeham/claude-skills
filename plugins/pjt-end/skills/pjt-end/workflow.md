@@ -76,6 +76,7 @@ description: "프로젝트 완료 및 품질 점검 (기준 문서 기반 최종
 - **②디자인** → `/design check`(2.3) · **⑥보안** → `/security-check`(OWASP/STRIDE/시크릿/가드 생존).
 - **③DB** → db_guard 생존 + 무결성(테넌트 격리·백업·PII) · **④아키텍처** → arch_guard 생존(경계·순환) · **⑤API** → api_guard 생존(계약) · **⑦테스트** → test_guard 생존(커버리지).
 - **①IA·UX** → 흐름 도달성·미연결 라우트(light). 가드 미작동·`off`였으나 중요해진 축은 `종료 불가`/`⚠️ 수준 과소`로 보고.
+- **검사 전체(축을 가로지른다)** → `/optimize-inspection` 재점검: `python3 ~/.claude/skills/optimize-inspection/tools/inspection.py recheck docs/reports/inspection-ledger.yaml`. 풀림이 있으면 `종료 불가`, 모름은 `미판정`으로 적는다. 장부가 없으면 `/optimize-inspection` 을 «점검만»으로 한 번 돌려 14관점 기준표를 종료 보고에 붙인다(가드마다 따로 보는 위 항목은 «아무 자동 단계도 안 부르는 검사»와 «없는 검사»를 못 본다).
 
 ---
 

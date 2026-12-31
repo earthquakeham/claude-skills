@@ -92,7 +92,7 @@ def validate(D):
 
 def build(D,out):
     validate(D)
-    lang=D['lang'];T=labels(lang);FN=FONT[lang];sfx=count_suffix(lang)
+    lang=D['lang'];T=labels(lang,D.get('roles'));FN=FONT[lang];sfx=count_suffix(lang)
     def f(**k): k.setdefault('name',FN);k.setdefault('size',10);k.setdefault('color',INK);return Font(**k)
     def fl(c): return PatternFill('solid',start_color=c,end_color=c)
     soft=Side(style='thin',color=SOFT);thick=Side(style='medium',color=MUTE);btm=Border(bottom=soft)

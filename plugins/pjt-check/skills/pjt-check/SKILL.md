@@ -120,7 +120,7 @@ bash ${CLAUDE_SKILL_DIR}/shared/tools/ensure_temporary_ignored.sh "<프로젝트
 ```
 - `0` 통과 · `1` **finding**(교정: `--check` 를 빼고 다시 돌린 뒤 `.gitignore` 커밋) · `3` 검사 못 함(git 저장소 아님 — 미검사로 적는다).
 - 이미 추적 중인 `temporary/` 파일이 있으면(`git ls-files temporary | grep -v '^temporary/README.md$'`) 그것도 finding 이다 — 규칙만으로는 빠지지 않는다. `temporary/README.md` 는 `.gitignore` 에 예외로 적힌 정상 파일이라 뺀다.
-- 〔감시자: 이 검사 + 쓰는 스킬의 확인(`cap.sh`·`/make-video`·`/pjt-start`) + `/optimize-space` S6·`/pjt-end` ⑸〕
+- 〔감시자: 이 검사 + 쓰는 스킬의 확인(`cap.sh`·`/make-video-2d`·`/pjt-start`) + `/optimize-space` S6·`/pjt-end` ⑸〕
 
 ### docs 파일명 틀 대조 (H1.6.5 v3.10 · 2026-10-16 신설 — 규칙은 `/pjt-start` 가 심는데 어겼는지 보는 자리가 없었다)
 

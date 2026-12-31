@@ -9,7 +9,7 @@ description: "디자인 체크리스트 본체 — §0-1 11그룹 항목 중 1)~
 - **Applies to**: Antigravity (`/design check`·`/pjt-end`)
 - **Parent Rule**: [A_Design_Quality.md](A_Design_Quality.md)
 - **Referenced by Workflow**: `/design check`(4단계 전수 점검), `/pjt-end`
-- **Status**: L2 감사 — 체크리스트 항목 정본 (v1.6 — 쌓인 제안 반영: `5-8`·`5-9`·`7-8`·`11-19`·`11-20` 신설 · `6-8`·`11-1` 보강)
+- **Status**: L2 감사 — 체크리스트 항목 정본 (v1.7 — 신설 `5-10` 단계 화면(G5.5) · 쌓인 제안 반영: `5-8`·`5-9`·`7-8`·`11-19`·`11-20` 신설 · `6-8`·`11-1` 보강)
 - **계기 기록**: 항목마다의 «★ 계기»(생긴 사고·실측)는 `A_Design_History.md` 에 ID 로 있다(2026-11-21 분리). 규칙·판정의 정본은 이 문서다.
 ---
 

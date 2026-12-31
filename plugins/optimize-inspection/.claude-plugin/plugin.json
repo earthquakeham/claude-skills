@@ -1,0 +1,8 @@
+{
+  "name": "optimize-inspection",
+  "description": "프로젝트에 걸린 모든 검사를 찾아 14가지 관점으로 판정하고, 고치고, 다시 검사합니다.",
+  "author": {
+    "name": "earthquakeham"
+  },
+  "license": "MIT"
+}

@@ -11,6 +11,9 @@
       ① 정책(create/alter policy) 안의 auth.uid()·auth.jwt()·auth.role() 를 (select …) 로 감싸지 않았다
       ② create function 에 set search_path 가 없다
       ③ security definer 트리거 함수인데 같은 파일에 revoke execute … from anon/public 이 없다
+      ④ 정책 안 함수(is_admin(…) 등)를 (select …) 밖에서 부른다 — 줄마다 다시 계산(2026-12-14 MyCompany).
+         Supabase 점검(auth_rls_initplan)은 auth.*() 만 보므로 live 로는 안 잡힌다 — 이미 있는 규칙은
+         optimize-db 의 pg_inspect.py(rls_per_row)로 본다.
       면제: 그 문장 안에 `-- advisor-ok: <사유>` 주석.
   live [루트]     적용 뒤 — `supabase db advisors --remote` 를 돌려 기준선(docs/pjt-start/ADVISOR_BASELINE.txt)에
       없는 새 경고만 실패로 낸다. 일부러 남기는 것은 기준선에 사유와 함께 둔다. --seed 는 지금 상태를 기준선으로 적는다.
@@ -35,6 +38,47 @@ def _cli_dir(root: str) -> str:
 BASELINE = "docs/pjt-start/ADVISOR_BASELINE.txt"
 
 
+# ── 규칙 안 함수가 줄마다 도는가 (2026-12-14 MyCompany 실측) ───────────────────────────
+# Supabase 점검(auth_rls_initplan)은 auth.uid() 만 본다. 그 바깥의 is_admin(…)·mall.can_use(…) 를
+# (select …) 로 감싸지 않으면 줄마다 다시 부른다(security definer 라 펼쳐 넣지도 못한다) — 주문 4만 5천 건
+# 읽기 20.7초 → 감싸고 0.18초. 73곳이 이 검사기를 통과했다. 같은 판정이 세 곳에 있다(함께 고친다):
+#   이 파일 · ${CLAUDE_SKILL_DIR}/shared/tools/templates/db_advisor_guard.py · optimize-db/tools/pg_inspect.py
+_CALL = re.compile(r"([a-z_][\w$]*(?:\.[a-z_][\w$]*)?)\s*\(")
+_NOT_FN = {"select", "exists", "in", "any", "all", "some", "array", "and", "or", "not", "case", "when", "then",
+           "else", "values", "row", "cast", "coalesce", "nullif", "greatest", "least", "lower", "upper", "now",
+           "current_setting", "using", "check", "with", "on", "to", "for", "where", "from", "as", "is", "like",
+           "ilike", "similar", "between", "over", "filter", "within", "auth.uid", "auth.jwt", "auth.role"}
+
+
+def per_row_calls(expr: str) -> list:
+    """규칙 식에서 (select …) 밖에서 부르는 함수 — 줄마다 다시 계산된다. auth.*() 는 위 ① 이 따로 본다."""
+    s = (expr or "").lower()
+    out, stack, i, n = [], [], 0, len(s)
+    while i < n:
+        c = s[i]
+        if c == "'":
+            j = s.find("'", i + 1)
+            i = n if j < 0 else j + 1
+            continue
+        if c == "(":
+            stack.append(bool(re.match(r"\(\s*select\b", s[i:])))
+        elif c == ")":
+            if stack:
+                stack.pop()
+        elif (c.isalpha() or c == "_") and (i == 0 or not (s[i - 1].isalnum() or s[i - 1] in "_.$")):
+            m = _CALL.match(s, i)
+            if m:
+                if m.group(1) not in _NOT_FN and not any(stack):
+                    out.append(m.group(1))
+                i = m.end() - 1
+                continue
+            while i < n and (s[i].isalnum() or s[i] in "_.$"):
+                i += 1
+            continue
+        i += 1
+    return out
+
+
 def _strip_comments(sql: str) -> str:
     return re.sub(r"--[^\n]*", "", sql)
 
@@ -55,6 +99,11 @@ def static_findings(name: str, sql: str) -> list:
             if bare:
                 pol = re.search(r"policy\s+(\"[^\"]+\"|\S+)", s, re.I)
                 out.append(f"{name}: 정책 {pol.group(1) if pol else '?'} — auth.{bare[0].group(1)}() 를 (select auth.{bare[0].group(1)}()) 로 감싼다(행마다 재계산)")
+        if re.match(r"\s*(create|alter)\s+policy\b", low):
+            fns = per_row_calls(low)
+            if fns:
+                pol = re.search(r"policy\s+(\"[^\"]+\"|\S+)", s, re.I)
+                out.append(f"{name}: 정책 {pol.group(1) if pol else '?'} — {fns[0]}(…) 를 (select {fns[0]}(…)) 로 감싼다(줄마다 다시 부른다)")
         if re.search(r"\bcreate\s+(or\s+replace\s+)?function\b", low):
             fn = re.search(r"function\s+([\w.\"]+)", s, re.I)
             fname = fn.group(1) if fn else "?"
@@ -127,6 +176,11 @@ def selftest() -> int:
         "create policy p on t using ((select auth.uid()) = user_id);": 0,
         "alter policy \"own\" on t with check (auth.uid() is not null);": 1,
         "create policy p on t using (auth.uid() = u); -- advisor-ok: 테스트": 0,
+        "create policy p on mall.t using (mall.can_use((select auth.uid())));": 1,
+        "create policy p on mall.t using ((select mall.can_use((select auth.uid()))));": 0,
+        "alter policy p on t using (is_admin((select auth.uid()))) with check (is_admin((select auth.uid())));": 1,
+        "create policy p on t using (coalesce(owner, 'f(x)') = (select auth.uid())::text);": 0,
+        "create policy p on t using (exists (select 1 from m where m.f(m.id)));": 0,
         "create function f() returns int language sql as $$ select 1 $$;": 1,
         "create function f() returns int language sql set search_path = '' as $$ select 1 $$;": 0,
         ("create or replace function public.h() returns trigger language plpgsql security definer "

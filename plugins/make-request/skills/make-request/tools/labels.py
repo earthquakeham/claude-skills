@@ -1,3 +1,4 @@
+import re
 # 화면 문구. 언어별로 한 곳에서 관리한다. 값(요청 내용 등)은 데이터 파일이 언어별로 따로 갖는다.
 LANGS = ('Kor', 'Jpn', 'Eng', 'Chn')
 FONT = {'Kor': 'Malgun Gothic', 'Jpn': 'Yu Gothic', 'Eng': 'Arial', 'Chn': 'Microsoft YaHei'}
@@ -165,9 +166,29 @@ _T = {
  'g_scope': ('자료 범위', '資料の範囲', 'Sources', '资料范围'),
  'g_diff': ('자료끼리 다른 곳', '資料間の相違', 'Conflicts between sources', '资料差异'),
 }
-def labels(lang):
+def labels(lang, roles=None):
+    """roles = {'owner': '개발자', 'requester': 'EE 담당자'} 처럼 주면 두 역할 이름을 모든 문구에서 바꾼다.
+    프로젝트마다 「누가 담당자인가」가 헷갈릴 때 쓴다(2026-12-30 Web_Example)."""
     i = LANGS.index(lang)
-    return {k: v[i] for k, v in _T.items()}
+    T = {k: v[i] for k, v in _T.items()}
+    if not roles: return T
+    ow, rq = T['owner'], T['requester']
+    def sub(v):
+        # 바꾼 이름이 다른 쪽 낱말을 품을 수 있어(EE 담당자) 자리표를 거친다
+        return v.replace(rq, '\x00R').replace(ow, '\x00O').replace('\x00O', roles.get('owner', ow)).replace('\x00R', roles.get('requester', rq))
+    return {k: sub(v) for k, v in T.items()}
+def read_roles(lang, owner_head, req_head):
+    """한눈에 시트의 두 차례 머리글(수식 글자)에서 역할 이름을 되읽는다. 기본값이면 None."""
+    T = labels(lang); out = {}
+    for key, tkey, head in (('owner', 'turn_owner', owner_head), ('requester', 'turn_req', req_head)):
+        m = re.match(r'^="(.*?)  "&', str(head or ''))
+        if not m: continue
+        pre, post = T[tkey].split(T[key])
+        txt = m.group(1)
+        if txt.startswith(pre) and txt.endswith(post):
+            name = txt[len(pre):len(txt) - len(post)] if post else txt[len(pre):]
+            if name and name != T[key]: out[key] = name
+    return out or None
 def count_fmt(lang, n):
     return {'Kor': f'{n}건', 'Jpn': f'{n}件', 'Eng': f'{n}', 'Chn': f'{n}项'}[lang]
 def count_suffix(lang):

@@ -1,0 +1,8 @@
+{
+  "name": "make-video-3d",
+  "description": "장면을 코드로 짓고, 필요한 화질을 채우는 가장 빠른 도구를 골라 3D 영상을 굽습니다.",
+  "author": {
+    "name": "earthquakeham"
+  },
+  "license": "MIT"
+}

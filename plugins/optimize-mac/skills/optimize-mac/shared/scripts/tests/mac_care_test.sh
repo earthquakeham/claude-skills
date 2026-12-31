@@ -413,6 +413,32 @@ mkdir -p "$TMP/stale"; echo a > "$TMP/stale/old.bin"; touch -t 202001010000 "$TM
 t_true ".DS_Store 만 새로우면 오래된 폴더로 본다" 'python3 -I -c "import sys,importlib.util as u;sp=u.spec_from_file_location(\"d\",sys.argv[1]);m=u.module_from_spec(sp);sp.loader.exec_module(m);sys.exit(0 if m.last_change_days(sys.argv[2])>=180 else 1)" "$DRILL" "$TMP/stale"'
 unset MAC_CARE_EVICT MAC_CARE_PNPM MAC_CARE_TODAY
 
+echo "# T30 코드 폴더 안의 큰 임시 저장물을 따로 보인다 · 지우지 않는다 · 두 번 세지 않는다 (2026-12-27)"
+mkdir -p "$H/coding/web/.next/dev" "$H/coding/web/src"
+dd if=/dev/zero of="$H/coding/web/.next/dev/c.bin" bs=1024 count=20480 2>/dev/null; dd if=/dev/zero of="$H/coding/web/src/s.bin" bs=1024 count=20480 2>/dev/null
+python3 -I -c "import sys,importlib.util as u;sp=u.spec_from_file_location('d',sys.argv[1]);m=u.module_from_spec(sp);sp.loader.exec_module(m);m.CODE_MIN_KB=10240;m.drill_documents(50);[print(*r,sep='\t') for r in m.ROWS]" "$DRILL" > "$TMP/drill30.tsv"
+t_true "임시 저장물이 C 로 따로 나옴" 'grep -q "^documents	코드 폴더 임시 저장물: <작업 폴더>/web/.next	.*	C	" "$TMP/drill30.tsv"'
+t_true "소스 폴더는 후보가 아님" '! grep -q "coding/web/src" "$TMP/drill30.tsv"'
+t_true "<작업 폴더> 은 여전히 X · 임시분을 뺀 크기" 'awk -F"\t" "\$2==\"<작업 폴더>\" && \$4==\"X\" && \$3>=20480 && \$3<30720{f=1} END{exit !f}" "$TMP/drill30.tsv"'
+t_rc "교정기는 그 폴더를 거부 → 65" 65 "$FIX" apply --grade B dot_cache "$H/coding/web/.next"
+printf 'documents\t코드 폴더 임시 저장물: <작업 폴더>/web/.next\t20000000\tC\t<작업 폴더>/web/.next\tx\n' > "$TMP/drill30b.tsv"
+t_true "5GB 넘으면 「지금 할 일」에 오름" 'python3 -I "$REPORT" --round x --before "$TMP/scan_out.tsv" --after "$TMP/scan_out.tsv" --storage-after "$TMP/storage.tsv" --drill "$TMP/drill30b.tsv" --out "$TMP/r30.html" | grep -q "^ACTION.*코드 폴더 임시 저장물.*제가 합니다"'
+
+echo "# T31 큰 임시 저장물은 묻기 감시 · 보관소 내용 표시 · 클라우드 상태 (2026-12-27)"
+printf 'documents\t코드 폴더 임시 저장물: <작업 폴더>/small\t1000000\tC\t<작업 폴더>/small\tx\ndocuments\t~/Movies\t90000000\tC\t~/Movies\tx\n' >> "$TMP/drill30b.tsv"
+"$FIX" followup "$TMP/drill30b.tsv" > "$OUT"; rc=$?
+t_true "5GB 넘는 임시 저장물만 PENDING (rc=$rc)" '[ "$rc" = 1 ] && grep -q "^PENDING.*web/.next" "$OUT" && grep -q "^PENDING_N=1" "$OUT"'
+"$FIX" decide "<작업 폴더>/web/.next" 삭제 >/dev/null; t_rc "답을 기록하면 0" 0 "$FIX" followup "$TMP/drill30b.tsv"
+R31="$MAC_CARE_ROOT/trash/2026-03-31_0000"; mkdir -p "$R31"
+printf '/a\t/x/a\t1\tB\txcode_arch\tt\n/b\tevict\t1\tB\ticloud_evict\tt\n' > "$R31/manifest.tsv"
+t_true "보관소 내용을 쉬운 말로 · 실제 든 것만" '"$FIX" status | grep "^2026-03-31_0000" | grep -q "앱 배포 기록.* 1개$"'
+mkdir -p "$H/Library/CloudStorage/Dropbox-t"; dd if=/dev/zero of="$H/Library/CloudStorage/Dropbox-t/a.bin" bs=1024 count=20480 2>/dev/null
+cloud31() { python3 -I -c "import sys,importlib.util as u;sp=u.spec_from_file_location('d',sys.argv[1]);m=u.module_from_spec(sp);sp.loader.exec_module(m);m.is_dataless=(lambda p:True) if sys.argv[2]=='1' else m.is_dataless;m.drill_system(5);[print(*r,sep='\t') for r in m.ROWS]" "$DRILL" "$1"; }
+t_true "클라우드 전용 파일이 있으면 「맥 사본」" 'cloud31 1 | grep -q "클라우드 맥 사본: Dropbox-t.*이미 스트리밍"'
+t_true "없으면 단정하지 않음" 'cloud31 0 | grep -q "클라우드 동기화: Dropbox-t.*확인하지 못했다"'
+D31="$(cd "$HERE/../.." && pwd)/skills/ops/optimize-mac/command.md"
+t_true "스킬 문서에 네 절차가 있음" 'grep -q "5GB 이상은 폴더마다 반드시 묻는다" "$D31" && grep -q "무엇이 들었고 지우면 무엇을 잃는지" "$D31" && grep -q "창고가 거의 다 비워진다" "$D31" && grep -q "이미 스트리밍이다" "$D31"'
+
 echo
 echo "PASS=$PASS FAIL=$FAIL (임시 폴더: $TMP)"
 [ $FAIL -eq 0 ] && rm -rf "$TMP"

@@ -7,6 +7,7 @@
   GRADE: A 자동 · B 승인(mac_care_fix.sh 의 B 항목ID 를 NOTE 앞에 [id] 로 적는다) · C 안내 · R 보고만 · X 금지(~/Documents/[1.개인]·조사관련·<작업 폴더>)
 마지막 줄들: SUMMARY  <CAT>  improvable_kb=<A+B+C>  blocked_kb=<R+X>  total_kb=<합>
 원칙: 아무것도 바꾸지 않는다. 조사 관련 폴더·<작업 폴더> 은 크기만 재고 X 로 둔다(2026-10-17 사용자 지시).
+  <작업 폴더> 안의 1GB 이상 임시 저장물은 C 로 따로 보인다 — 지우는 것은 사용자가 그 폴더를 허락했을 때만(2026-12-27).
 """
 import os, sys, subprocess, re, glob, time, plistlib, unicodedata
 def nfc(t): return unicodedata.normalize("NFC", t or "")  # macOS 파일 이름은 NFD — 비교 전에 맞춘다(2026-10-18)
@@ -140,6 +141,7 @@ def drill_developer(top):
 
 CLOUDDOCS = HOME + "/Library/Mobile Documents/com~apple~CloudDocs"
 GB = 1000000  # KB
+CODE_TEMP_LABEL = "코드 폴더 임시 저장물: "
 
 def icloud_synced(p):
     """iCloud 가 관리하는 자리인가 — iCloud Drive 안이거나, 「데스크탑 및 문서」 동기화로 iCloud 가 맡은 폴더."""
@@ -184,6 +186,15 @@ def icloud_rows(cat, base, top, skip=()):
             stale = " · 6개월 넘게 안 바뀜 — 아예 지울지도 사용자에게 묻는다" if days is None or days >= 180 else ""
             row(cat, "iCloud 맥 사본: " + short(p), p, "B", f"[icloud_evict] iCloud 에 있는 파일의 맥 사본 · {when}{stale} — 비우면 클라우드에만 남고 열면 다시 받는다", kb=kb)
 
+def is_dataless(p):
+    """클라우드에만 있고 맥에는 이름만 있는 파일인가(SF_DATALESS)."""
+    try: return bool(getattr(os.lstat(p), "st_flags", 0) & 0x40000000)
+    except OSError: return False
+
+def is_streaming(base):
+    """클라우드에만 있는 파일이 하나라도 있으면 이미 스트리밍이다. 없으면 «모름»이다."""
+    return any(is_dataless(os.path.join(d, f)) for d, _, fs in os.walk(base) for f in fs)
+
 def drill_system(top):
     md = HOME + "/Library/Mobile Documents"
     if os.path.exists(md):
@@ -196,8 +207,12 @@ def drill_system(top):
     if os.path.isdir(CLOUDDOCS): icloud_rows("system", CLOUDDOCS, top, skip=("Documents", "Desktop"))
     cs = HOME + "/Library/CloudStorage"
     for p in children(cs):
-        row("system", "클라우드 동기화: " + os.path.basename(p), p, "C",
-            "Google Drive·OneDrive 등의 로컬 사본. 해당 앱 설정에서 「스트리밍/온라인 전용」으로 바꾸면 줄어든다. 직접 지우면 클라우드에서도 지워진다")
+        if is_streaming(p):
+            row("system", "클라우드 맥 사본: " + os.path.basename(p), p, "C",
+                "이미 스트리밍으로 쓰는 중 — 내려온 사본만 비우면 된다(Finder 에서 폴더 오른쪽 클릭 > 다운로드 항목 제거). 업로드가 끝난 것만. 직접 지우면 클라우드에서도 지워진다")
+        else:
+            row("system", "클라우드 동기화: " + os.path.basename(p), p, "C",
+                "Google Drive·OneDrive 등의 로컬 사본. 스트리밍인지 확인하지 못했다 — 앱 설정을 먼저 본다. 직접 지우면 클라우드에서도 지워진다")
     asup = HOME + "/Library/Application Support"
     inst = installed_app_names()
     for kb, p in sorted(((du(p), p) for p in children(asup)), reverse=True)[:top]:
@@ -211,7 +226,7 @@ def drill_system(top):
     for n, g, note in (("Containers", "R", "샌드박스 앱 데이터 — 앱 안에서 정리"), ("Group Containers", "R", "앱 그룹 공유 데이터"),
                        ("Caches", "B", "[user_caches] 앱 캐시 — 하위별 승인"), ("Mail", "C", "메일 앱 > 설정 > 계정 > 첨부 파일 다운로드: 「최근」 또는 「없음」"),
                        ("Messages", "C", "시스템 설정 > Apple 계정 > iCloud > 메시지 켜기, 메시지 앱 > 설정 > 메시지 보관: 1년"), ("Metadata", "R", "Spotlight 색인 등"),
-                       ("pnpm", "B", "[pnpm_prune] pnpm 전역 저장소 — 어느 프로젝트도 안 쓰는 부품만 지운다(pnpm store prune · 다시 필요하면 받는다)")):
+                       ("pnpm", "B", "[pnpm_prune] pnpm 전역 저장소 — 설치용 부품 창고. 프로젝트가 복사본을 쓰면 거의 다 비워진다 — 설치된 부품은 그대로, 다음 설치 때 다시 받는다(pnpm store prune)")):
         p = HOME + "/Library/" + n
         if os.path.exists(p): row("system", "~/Library/" + n, p, g, note)
     for p in ("/opt/homebrew", "/usr/local"):
@@ -220,6 +235,24 @@ def drill_system(top):
         n = subprocess.run(["tmutil", "listlocalsnapshots", "/"], capture_output=True, text=True, timeout=20).stdout.count("com.apple")
         row("system", f"Time Machine 로컬 스냅샷 {n}개", "", "R", "크기는 관리자 권한 없이 못 잰다 — 공간이 모자라면 macOS 가 자동으로 지운다", kb=0)
     except Exception: pass
+
+# 도구가 다시 만드는 폴더 이름. temporary 는 원본 자료가 섞일 수 있어 안내 문구를 달리한다.
+CODE_TEMP = {".next", ".turbo", "node_modules", "build", "DerivedData", ".gradle", "dist", ".venv", "venv", "target", "Pods", ".cxx", ".dart_tool", "temporary"}
+CODE_MIN_KB = GB
+
+def code_temp_rows(base):
+    """코드 폴더 안의 1GB 이상 임시 저장물을 따로 보인다 — 지우지 않고 C(안내)로만. 돌려주는 값은 그 합(KB).
+    2026-12-27 실측: 합계 244GB 만 보여, 그 안의 개발 캐시 185GB 를 놓쳤다."""
+    total = 0
+    for d, subs, _ in os.walk(base):
+        for n in [n for n in subs if n in CODE_TEMP]:
+            p = os.path.join(d, n); kb = du(p)
+            if kb < CODE_MIN_KB or "조사관련" in nfc(p): continue
+            note = ("프로젝트 임시 폴더 — 원본 자료가 섞였는지 확인한 뒤 사용자에게 묻는다" if n == "temporary"
+                    else "빌드·설치 때 다시 만들어지는 폴더 — 쓰는 중인지 확인하고 사용자에게 묻는다")
+            ROWS.append(("documents", CODE_TEMP_LABEL + short(p), kb, "C", short(p), note + ". 교정기는 코드 폴더를 거부한다(종료코드 65)")); total += kb
+        subs[:] = [n for n in subs if n not in CODE_TEMP and n != ".git"]
+    return total
 
 def drill_documents(top):
     for kb, p in sorted(((du(p), p) for p in children(HOME) if os.path.basename(p) not in ("Library", "Pictures", "Applications", ".mac-care", ".Trash") and not os.path.basename(p).startswith(".")), reverse=True)[:top]:
@@ -234,6 +267,7 @@ def drill_documents(top):
             for kb2, p2 in sorted(((du(q), q) for q in items), reverse=True)[:top]:
                 row("documents", short(p2), p2, "R", "내 자료 폴더 — 통째로 정리하지 않는다. 안의 중복 파일만 /optimize-mac 가 따로 찾아 하나씩 묻는다", kb=kb2)
             if icloud_synced(p): icloud_rows("documents", p, top)
+        elif b == "coding": row("documents", "<작업 폴더>", p, "X", "", kb=kb - code_temp_rows(p))  # 따로 보인 만큼 빼서 두 번 세지 않는다
         elif b == "Movies": row("documents", "~/Movies", p, "C", "큰 영상 — 외장 디스크로 옮기면 줄어든다(직접 옮긴 뒤 원본을 지운다)", kb=kb)
         elif b == "Downloads": row("documents", "~/Downloads", p, "B", "[downloads_old] 90일 넘은 설치 파일만", kb=kb)
         else: row("documents", short(p), p, "R", "사용자·도구 폴더 — 내용 확인 전에는 보고만", kb=kb)

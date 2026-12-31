@@ -58,6 +58,44 @@ fs = pg_inspect.judge({'repeat_writes': [{'tbl': 'public.notification', 'title':
 assert any(f['level'] == 'mid' and '본문 33종' in f['what'] for f in fs), fs
 assert not any('본문' in f['what'] for f in pg_inspect.judge({})), '결과 없음에 지적이 나왔다'
 
+# 규칙 안 함수가 줄마다 도는 꼴(2026-12-14 MyCompany) — 감싼 것·auth.uid 만 쓴 것은 지적하지 않는다
+pr = pg_inspect.per_row_calls
+assert pr("mall.can_use(( SELECT auth.uid() AS uid))") == ['mall.can_use']
+assert pr("( SELECT mall.can_use(( SELECT auth.uid() AS uid)) AS can_use)") == []
+assert pr("is_admin(( SELECT auth.uid() AS uid))") == ['is_admin']
+assert pr("(user_id = ( SELECT auth.uid() AS uid))") == []
+assert pr("(owner = coalesce(x, 'f(y)'))") == []
+fs = pg_inspect.judge({'rls_policies': [
+    {'tbl': 'mall.orders', 'pol': 'p', 'expr': 'mall.can_use(( SELECT auth.uid() AS uid)) ', 'rows': 45000},
+    {'tbl': 'mall.lists', 'pol': 'q', 'expr': '( SELECT mall.can_use(( SELECT auth.uid() AS uid)) AS c) ', 'rows': 45000}]})
+mine = [f for f in fs if '줄마다' in f['what']]
+assert [f['level'] for f in mine] == ['high'] and 'mall.orders' in mine[0]['what'], fs
+fs = pg_inspect.judge({'rls_timing': [{'tbl': 'mall.orders', 'owner_ms': 180, 'role_ms': 20700},
+                                      {'tbl': 'mall.x', 'owner_ms': 100, 'role_ms': 150}]})
+assert [f['what'].split()[0] for f in fs if '앱 사용자로' in f['what']] == ['mall.orders'], fs
+
+
+# 보안 — RLS 꺼짐은 앱 역할에 권한이 있을 때만 high · 평문 원격 연결 · 규칙 건너뛰는 로그인 계정
+fs = [f for f in pg_inspect.judge({'rls_off': [{'tbl': 'public.a', 'open': True}, {'tbl': 'public.files', 'open': False}],
+                                   'ssl_off': [{'usr': 'app', 'addr': '8.8.8.8', 'n': 3}],
+                                   'strong_roles': [{'rolname': 'app', 'rolsuper': False, 'rolbypassrls': True}]}) if f.get('axis') == 'security']
+assert [(f['level'], f['what'].split()[0]) for f in fs] == [('high', 'public.a'), ('low', 'public.files'), ('mid', '암호화'), ('mid', '로그인')], fs
+# 헛경보 막기 — 사설망 평문은 low · 관리자 연결의 시간 상한은 «못 잼»
+fs = [f for f in pg_inspect.judge({'ssl_off': [{'usr': 'app', 'addr': a, 'n': 1} for a in ('100.124.5.33', '10.1.2.3', '192.168.0.9')]}) if f.get('axis') == 'security']
+assert [f['level'] for f in fs] == ['low', 'low', 'low'], fs
+assert pg_inspect.private_addr('100.124.5.33') and not pg_inspect.private_addr('8.8.8.8')
+fs = pg_inspect.judge({'settings': [{'name': 'statement_timeout', 'setting': '0', 'unit': 'ms'}], 'whoami': [{'usr': 'postgres', 'strong': True}]})
+assert [f['level'] for f in fs if 'statement_timeout' in f['what']] == ['low'], fs
+fs = pg_inspect.judge({'settings': [{'name': 'statement_timeout', 'setting': '0', 'unit': 'ms'}], 'whoami': [{'usr': 'app', 'strong': False}]})
+assert [f['level'] for f in fs if 'statement_timeout' in f['what']] == ['mid'], fs
+# 비용 — 안 쓴 색인·기록 표 몫은 DB 크기 대비로만, 작은 DB 는 조용히
+big = {'db_bytes': 2_000_000_000, 'unused_idx_bytes': 300_000_000, 'log_bytes': 1_400_000_000}
+fs = [f for f in pg_inspect.judge({'size': [big]}) if f.get('axis') == 'cost']
+assert [f['level'] for f in fs] == ['low', 'mid'], fs
+small = {'db_bytes': 30_000_000, 'unused_idx_bytes': 10_000_000, 'log_bytes': 25_000_000}
+assert not [f for f in pg_inspect.judge({'size': [small]}) if f.get('axis') == 'cost']
+
+
 # 장부 재점검 — 유지·풀림·모름을 가르고, 못 잰 것을 유지로 섞지 않는다
 import recheck  # noqa: E402
 def fake_sql(q):

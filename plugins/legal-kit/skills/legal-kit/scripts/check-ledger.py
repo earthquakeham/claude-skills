@@ -9,7 +9,11 @@ import re
 import sys
 from pathlib import Path
 
-import yaml
+try:
+    import yaml
+except ImportError:  # 그냥 죽으면 종료코드 1(어긋남)로 읽힌다
+    print(f'모름: 이 파이썬에 PyYAML 이 없다 — {sys.executable} -m pip install pyyaml')
+    sys.exit(3)
 
 KIT = Path(__file__).resolve().parent.parent
 STATES = {'있음', '없음', '모름'}

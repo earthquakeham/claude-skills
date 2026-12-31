@@ -1,0 +1,8 @@
+{
+  "name": "make-video-edit",
+  "description": "찍은 영상을 자르고, 말 없는 구간을 덜고, 이어 붙이고, 음악을 깔아 한 편으로 냅니다.",
+  "author": {
+    "name": "earthquakeham"
+  },
+  "license": "MIT"
+}

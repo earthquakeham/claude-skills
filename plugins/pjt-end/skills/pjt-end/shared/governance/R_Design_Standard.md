@@ -10,7 +10,7 @@ description: "프리미엄 UI/UX 디자인 표준 11그룹(G1~G11 · 2026-09-14 
 - **Parent Rule**: governance_principles.md
 - **Referenced by Workflow**: `/design check`, `/pjt-start`, `/pjt-end`
 - **Audit Sheet**: [A_Design_Quality.md](A_Design_Quality.md)
-- **Status**: L2 정책 — 디자인 표준 (v3.1 — G1.6·G4.6·G9.6·G11.10~11 증설 · 소비 스킬 ID 부여 완료)
+- **Status**: L2 정책 — 디자인 표준 (v3.2 — G5.5 단계 화면 신설 · G1.6·G4.6·G9.6·G11.10~11 증설 · 소비 스킬 ID 부여 완료)
 ---
 
 본 표준은 프로젝트의 시각적 무결성과 프리미엄 사용자 경험을 보장한다. 모든 UI/UX 작업은 본 표준을 lazy 참조한다 — L1 글로벌 룰에 인라인하지 않는다 (원칙 #1, #6).

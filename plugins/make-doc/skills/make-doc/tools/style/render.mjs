@@ -1,5 +1,5 @@
 // 그림체 굽기: node render.mjs <출력 폴더> [--only 이름] [--image 파일] [--sheet] · node render.mjs --selftest
-// playwright 는 PW_ROOT(없으면 make-video 엔진)에서 찾고, 설치된 Chrome 으로 굽는다.
+// playwright 는 PW_ROOT(없으면 make-video-2d 엔진)에서 찾고, 설치된 Chrome 으로 굽는다.
 import { createRequire } from 'module';
 import { fileURLToPath } from 'url';
 import { dirname, join, resolve } from 'path';
@@ -7,7 +7,7 @@ import { mkdirSync, writeFileSync, readFileSync, statSync, mkdtempSync } from 'f
 import { tmpdir } from 'os';
 import { STYLES, NEEDS_IMAGE, W, H } from './styles.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
-const req = createRequire(resolve(process.env.PW_ROOT || join(here, '../../../make-video/engine'), 'package.json'));
+const req = createRequire(resolve(process.env.PW_ROOT || join(here, '../../../make-video-2d/engine'), 'package.json'));
 const { chromium } = (() => { try { return req('playwright'); } catch { return req('playwright-core'); } })();
 
 const PIXEL = `<script>(async()=>{const s=document.querySelector('template').innerHTML;const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);await im.decode();

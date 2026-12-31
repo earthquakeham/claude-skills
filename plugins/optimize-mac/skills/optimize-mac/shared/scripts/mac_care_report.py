@@ -178,7 +178,8 @@ def main():
                "unused_apps": "안 쓰는 앱 정리", "ios_backup": "옛 iPhone 백업 정리", "dup_content": "중복 파일 정리",
                "downloads_old": "오래된 설치 파일 정리", "npm_cache": "npm 캐시 정리", "xcode_dd": "Xcode 빌드 찌꺼기 정리", "xcode_devsup": "옛 기기 지원 파일 정리"}
     SHORT_C = [("iCloud Drive", "iCloud Drive 「Mac 저장 공간 최적화」가 켜져 있는지 확인", "시스템 설정 > Apple 계정 > iCloud > Drive"),
-               ("클라우드 동기화: GoogleDrive", "구글 드라이브를 「스트리밍」 모드로", "Google Drive 앱 > 설정 > Google Drive > 파일 스트리밍"),
+               ("클라우드 맥 사본", "클라우드에서 내려온 사본 비우기", "Finder 에서 폴더 오른쪽 클릭 > 다운로드 항목 제거(업로드가 끝난 것만)"),
+               ("클라우드 동기화: GoogleDrive", "구글 드라이브가 「스트리밍」인지 확인", "Google Drive 앱 > 설정 > Google Drive — 아니면 파일 스트리밍으로"),
                ("클라우드 동기화: OneDrive", "OneDrive 「파일 온디맨드」 켜기", "OneDrive 앱 > 설정"),
                ("Android SDK", "Android SDK 의 안 쓰는 판 정리", "Android Studio > Settings > SDK Manager"),
                (".espressif", "ESP-IDF 의 안 쓰는 툴체인 정리", "터미널: idf_tools.py uninstall"),
@@ -212,12 +213,12 @@ def main():
         cgroups = {}
         for r in drows:
             if r[3] != "C": continue
-            hit = next((x for x in SHORT_C if r[1].startswith(x[0]) or x[0] in r[1]), None)
+            hit = None if r[1].startswith("코드 폴더 임시 저장물") else next((x for x in SHORT_C if r[1].startswith(x[0]) or x[0] in r[1]), None)
             key = hit[1] if hit else r[1]
             e = cgroups.setdefault(key, {"kb": 0, "how": hit[2] if hit else r[5].split(".")[0][:60]}); e["kb"] += int(r[2] or 0)
         for k, e in cgroups.items():
             if e["kb"] >= 5 * 1024 * 1024:
-                acts.append((1, -e["kb"], k, WHO_C.get(k, "직접 — 설정 한 곳"), f"최대 {fgb(e['kb'])}", e["how"]))
+                acts.append((1, -e["kb"], k, "제가 합니다 — 그 폴더만 허락하시면" if k.startswith("코드 폴더 임시 저장물") else WHO_C.get(k, "직접 — 설정 한 곳"), f"최대 {fgb(e['kb'])}", e["how"]))
     order_f = list(SHORT_F)
     for i, r in scan_a.items():
         if r[0] == "FAIL" and i in SHORT_F:

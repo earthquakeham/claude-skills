@@ -15,8 +15,10 @@
 """
 import argparse
 import json
+import re
 import subprocess
 import sys
+import time
 
 Q = {}
 
@@ -89,9 +91,46 @@ select count(*)::bigint n, pg_total_relation_size('cron.job_run_details')::bigin
 """
 
 Q['rls_off'] = """
-select n.nspname||'.'||c.relname tbl from pg_class c join pg_namespace n on n.oid=c.relnamespace
+select n.nspname||'.'||c.relname tbl,
+  (exists (select 1 from aclexplode(coalesce(c.relacl, acldefault('r', c.relowner))) a where a.grantee = 0)
+   or exists (select 1 from pg_roles r where r.rolname in ('anon','authenticated')
+              and has_table_privilege(r.oid, c.oid, 'select,insert,update,delete'))) open
+from pg_class c join pg_namespace n on n.oid=c.relnamespace
 where c.relkind='r' and n.nspname='public' and not c.relrowsecurity
   and not exists (select 1 from pg_depend d where d.objid=c.oid and d.deptype='e')
+"""
+
+# 점검 연결 계정 — 관리자로 재면 앱 계정의 시간 상한·규칙이 안 보인다
+Q['whoami'] = """
+select current_user::text usr, (select rolsuper or rolbypassrls from pg_roles where rolname = current_user) strong
+"""
+
+# 보안 — 서버 밖에서 암호화 없이 붙은 연결 · 규칙을 건너뛰는 로그인 계정
+Q['ssl_off'] = """
+select coalesce(a.usename::text,'') usr, host(a.client_addr) addr, count(*)::int n
+from pg_stat_activity a join pg_stat_ssl s using (pid)
+where a.backend_type='client backend' and a.client_addr is not null
+  and host(a.client_addr) not in ('127.0.0.1','::1') and not s.ssl
+group by 1,2 order by 3 desc
+"""
+
+Q['strong_roles'] = """
+select rolname, rolsuper, rolbypassrls from pg_roles
+where rolcanlogin and (rolsuper or rolbypassrls)
+  and has_database_privilege(oid, current_database(), 'connect')
+  and rolname not in ('postgres','supabase_admin','supabase_auth_admin','supabase_storage_admin',
+    'supabase_replication_admin','supabase_read_only_user','rdsadmin','cloudsqladmin','azure_superuser','azure_pg_admin')
+"""
+
+# 비용 — DB 크기 · 되찾을 수 있는 공간(안 쓴 색인 전부) · 기록 표가 차지하는 몫
+Q['size'] = """
+select pg_database_size(current_database())::bigint db_bytes,
+  coalesce((select sum(pg_relation_size(s.indexrelid)) from pg_stat_all_indexes s join pg_index i on i.indexrelid=s.indexrelid
+    where s.idx_scan=0 and not i.indisprimary and not i.indisunique
+      and s.schemaname not in ('pg_catalog','information_schema','pg_toast')),0)::bigint unused_idx_bytes,
+  coalesce((select sum(pg_total_relation_size(c.oid)) from pg_class c join pg_namespace n on n.oid=c.relnamespace
+    where c.relkind='r' and n.nspname not in ('pg_catalog','information_schema','pg_toast')
+      and c.relname ~ '(log|logs|run|runs|event|events|history|snapshot|audit|job_log|activity)$'),0)::bigint log_bytes
 """
 
 Q['definer_no_path'] = """
@@ -131,6 +170,56 @@ from t, unnest(xpath('/table/row', query_to_xml(format(
    group by title having count(*) >= 30 and count(distinct body) >= 10 order by 2 desc limit 5', t.tbl), false, false, ''))) r
 """
 
+# 규칙(RLS) 안 함수가 줄마다 도는가 — (select …) 밖에서 부른 함수는 표의 줄 수만큼 다시 계산된다.
+#   2026-12-14 MyCompany: is_admin(…)·mall.can_use(…) 73곳, 주문 4만 5천 건 읽기 20.7초 → 감싸고 0.18초.
+#   Supabase 점검(auth_rls_initplan)은 auth.*() 만 봐서 못 잡았다. 판정은 per_row_calls(아래) —
+#   같은 판정이 ${CLAUDE_SKILL_DIR}/shared/tools/templates/db_advisor_guard.py 에도 있다(함께 고친다).
+Q['rls_policies'] = """
+select p.schemaname||'.'||p.tablename tbl, p.policyname pol,
+  coalesce(p.qual,'')||' '||coalesce(p.with_check,'') expr, coalesce(c.reltuples,0)::bigint rows
+from pg_policies p
+left join pg_namespace n on n.nspname=p.schemaname
+left join pg_class c on c.relname=p.tablename and c.relnamespace=n.oid
+where p.schemaname not in ('pg_catalog','information_schema','auth','storage','realtime','extensions','cron','vault',
+  'graphql','graphql_public','net','pgsodium','supabase_functions','supabase_migrations','_realtime','pgbouncer')
+"""
+
+_CALL = re.compile(r"([a-z_][\w$]*(?:\.[a-z_][\w$]*)?)\s*\(")
+_NOT_FN = {"select", "exists", "in", "any", "all", "some", "array", "and", "or", "not", "case", "when", "then",
+           "else", "values", "row", "cast", "coalesce", "nullif", "greatest", "least", "lower", "upper", "now",
+           "current_setting", "using", "check", "with", "on", "to", "for", "where", "from", "as", "is", "like",
+           "ilike", "similar", "between", "over", "filter", "within", "auth.uid", "auth.jwt", "auth.role"}
+
+
+def per_row_calls(expr: str) -> list:
+    """규칙 식에서 (select …) 밖에서 부르는 함수 — 줄마다 다시 계산된다. auth.*() 는 위 ① 이 따로 본다."""
+    s = (expr or "").lower()
+    out, stack, i, n = [], [], 0, len(s)
+    while i < n:
+        c = s[i]
+        if c == "'":
+            j = s.find("'", i + 1)
+            i = n if j < 0 else j + 1
+            continue
+        if c == "(":
+            stack.append(bool(re.match(r"\(\s*select\b", s[i:])))
+        elif c == ")":
+            if stack:
+                stack.pop()
+        elif (c.isalpha() or c == "_") and (i == 0 or not (s[i - 1].isalnum() or s[i - 1] in "_.$")):
+            m = _CALL.match(s, i)
+            if m:
+                if m.group(1) not in _NOT_FN and not any(stack):
+                    out.append(m.group(1))
+                i = m.end() - 1
+                continue
+            while i < n and (s[i].isalnum() or s[i] in "_.$"):
+                i += 1
+            continue
+        i += 1
+    return out
+
+
 CORE = {'settings', 'connections', 'tables'}
 
 
@@ -150,17 +239,31 @@ def run(via, dsn, sql):
     return json.loads(p.stdout.strip() or '[]')
 
 
+def private_addr(addr: str) -> bool:
+    """사설망 주소인가 — RFC1918 · Tailscale 등 CGNAT(100.64/10) · IPv6 사설(fc00::/7)."""
+    import ipaddress
+    try:
+        a = ipaddress.ip_address(addr)
+    except ValueError:
+        return False
+    return a.is_private or a in ipaddress.ip_network('100.64.0.0/10')
+
+
 def judge(r):
     """결과 → 지적 목록. 기준은 references/checklist.md 의 «통과 기준»과 같다."""
     f = []
-    add = lambda lvl, what, why: f.append({'level': lvl, 'what': what, 'why': why})
+    add = lambda lvl, what, why, axis=None: f.append({'level': lvl, 'what': what, 'why': why, **({'axis': axis} if axis else {})})
     st = {x['name']: x['setting'] for x in r.get('settings') or []}
     maxc = int(st.get('max_connections', 0) or 0)
     used = sum(x['n'] for x in r.get('connections') or [])
     if maxc and used > 0.7 * maxc:
         add('high', f'연결 {used}/{maxc}', '연결의 70% 넘게 쓰고 있다 — 몰리면 연결 대기로 멈춘다')
+    me = (r.get('whoami') or [{}])[0]
     if st.get('statement_timeout') in ('0', None):
-        add('mid', 'statement_timeout=0', '쿼리 시간 제한이 없다 — 막힌 쿼리가 연결을 무한정 붙잡는다(역할별로라도 건다)')
+        if me.get('strong'):
+            add('low', f"statement_timeout 못 잼({me.get('usr')} 은 관리자 계정)", '앱이 붙는 계정으로 다시 잰다 — 관리자 연결의 값은 앱과 다르다')
+        else:
+            add('mid', f"statement_timeout=0({me.get('usr') or '점검 계정'})", '쿼리 시간 제한이 없다 — 막힌 쿼리가 연결을 무한정 붙잡는다(역할별로라도 건다)')
     for x in r.get('connections') or []:
         if x['state'] == 'active' and x['longest_s'] > 60 and x['app'] not in ('pg_cron',):
             add('mid', f"{x['app'] or '(이름 없음)'} 활성 {x['longest_s']}초", '1분 넘게 도는 쿼리가 있다')
@@ -193,7 +296,29 @@ def judge(r):
     if h.get('n', 0) > 100000:
         add('mid', f"cron 실행 기록 {h['n']}행", '보관 기간을 줄이고 (jobid,start_time) 색인 — 감시 질의가 훑는다')
     for x in r.get('rls_off') or []:
-        add('high', f"{x['tbl']} RLS 꺼짐", '공개 스키마 표에 행 권한이 없다 — 누구나 읽고 쓸 수 있는지 확인')
+        if x.get('open', True):
+            add('high', f"{x['tbl']} RLS 꺼짐 · 앱 역할·PUBLIC 에 권한 있음", '규칙 없이 열려 있다 — 켜고 규칙을 둔다(기능 유지: 그 표를 읽는 화면·API 를 먼저 찾는다)', 'security')
+        else:
+            add('low', f"{x['tbl']} RLS 꺼짐(앱 역할 권한 없음)", '지금은 권한으로 막혀 있다 — 켜 두면 나중에 권한을 실수로 줘도 0행', 'security')
+    for x in r.get('ssl_off') or []:
+        if private_addr(x.get('addr', '')):
+            add('low', f"암호화 없는 연결 {x['n']}개({x['usr']}@{x['addr']} · 사설망)",
+                '사설망(VPN·Tailscale·같은 망) 안이면 그대로 두고 사유를 장부에 적는다', 'security')
+        else:
+            add('mid', f"암호화 없는 연결 {x['n']}개({x['usr']}@{x['addr']})",
+                '공개 주소에서 평문으로 붙는다 — sslmode=require', 'security')
+    for x in r.get('strong_roles') or []:
+        kind = '최고 권한' if x.get('rolsuper') else '규칙 건너뛰기'
+        add('mid', f"로그인 계정 {x['rolname']} {kind}", '앱이 이 계정으로 붙으면 규칙이 통째로 빠진다 — 앱 계정은 최소 권한으로', 'security')
+    sz = (r.get('size') or [{}])[0]
+    db = sz.get('db_bytes') or 0
+    if db:
+        if (sz.get('unused_idx_bytes') or 0) > 0.05 * db and sz['unused_idx_bytes'] > 50_000_000:
+            add('low', f"안 쓴 색인 {sz['unused_idx_bytes']//1_000_000}MB(DB 의 {100*sz['unused_idx_bytes']//db}%)",
+                '저장·백업 용량과 쓰기 비용만 늘린다 — 통계 초기화 시점을 확인하고, 쓰는 쿼리가 없을 때 지운다', 'cost')
+        if (sz.get('log_bytes') or 0) > 0.5 * db and sz['log_bytes'] > 100_000_000:
+            add('mid', f"기록 표가 DB 의 {100*sz['log_bytes']//db}%({sz['log_bytes']//1_000_000}MB)",
+                '실행·이벤트 기록이 용량을 차지한다 — 보관 기한을 정한다(기능 유지: 기록을 읽는 화면·감사·법정 보관 기한 먼저)', 'cost')
     for x in r.get('definer_no_path') or []:
         add('mid', f"{x['fn']} SECURITY DEFINER search_path 없음", '권한 상승 함수가 경로를 고정하지 않았다')
 
@@ -211,10 +336,52 @@ def judge(r):
     for x in r.get('repeat_writes') or []:
         add('mid', f"{x['tbl']} 「{x['title'][:40]}」 30일 {x['n']}건 · 본문 {x['bodies']}종",
             '같은 제목이 본문만 바뀌며 되풀이 쓰였다 — references/checklist.md 「되풀이 쓰기」 절 순서로 쓰는 곳·비교 칸·근본 원인까지 따라간다')
+    per_tbl = {}
+    for x in r.get('rls_policies') or []:
+        fns = per_row_calls(x.get('expr', ''))
+        if fns:
+            t = per_tbl.setdefault(x['tbl'], {'rows': x.get('rows', 0), 'pols': 0, 'fns': set()})
+            t['pols'] += 1
+            t['fns'].update(fns)
+    for tbl, t in sorted(per_tbl.items(), key=lambda kv: -kv[1]['rows']):
+        lvl = 'high' if t['rows'] >= 10000 else 'mid' if t['rows'] >= 1000 else 'low'
+        add(lvl, f"{tbl} 규칙 {t['pols']}개가 {','.join(sorted(t['fns']))}(…) 를 줄마다 부른다(약 {t['rows']}줄)",
+            '(select 함수(…)) 로 감싸면 조회마다 한 번 — 뜻은 같다. 로그인 사용자로 읽을 때만 드러난다(--as-role 로 잰다)')
+    for x in r.get('rls_timing') or []:
+        if (x.get('role_ms') or 0) > 200 and x['role_ms'] > 5 * max(x.get('owner_ms') or 0, 1):
+            add('high', f"{x['tbl']} 앱 사용자로 {x['role_ms']}ms · 소유자로 {x['owner_ms']}ms",
+                '규칙(RLS) 계산이 읽기 시간을 차지한다 — 규칙 안 함수·하위 조회를 본다(rls_per_row)')
     same = (r.get('cron_same_minute') or [{}])[0].get('n', 0)
     if same > 8:
         add('high', f'같은 분에 함께 도는 cron {same}개', 'Supabase 권장은 동시 8개 이하 — 묶거나 시각을 흩는다')
     return f
+
+
+def rls_timing(dsn, role, sets, tables, top=8):
+    """규칙 있는 큰 표를 소유자와 앱 역할로 각각 EXPLAIN ANALYZE — 전송 시간 없이 DB 안 시간만 본다. 읽기 전용(rollback)."""
+    out = []
+    big = [t['tbl'] for t in tables if t.get('rows', 0) >= 1000][:top]
+    for tbl in big:
+        rls = run('psql', dsn, f"select c.relrowsecurity r, has_table_privilege('{role}', c.oid, 'select') g "
+                               f"from pg_class c where c.oid='{tbl}'::regclass")
+        if not rls or not rls[0].get('r'):
+            continue
+        if not rls[0].get('g'):  # 앱 역할이 못 읽는 표 — 서버가 관리자 연결로 읽는다(규칙 비용 없음)
+            out.append({'tbl': tbl, 'owner_ms': None, 'role_ms': None, 'note': f'{role} 읽기 권한 없음'})
+            continue
+        ms = {}
+        for who in ('owner', 'role'):
+            pre = '' if who == 'owner' else f"set local role {role}; " + ''.join(
+                f"select set_config('{k}', '{v}', true); " for k, v in (x.split('=', 1) for x in sets))
+            sql = f"begin; set local jit = off; {pre}explain (analyze, format json) select * from {tbl}; rollback;"
+            p = subprocess.run(['psql', dsn, '-X', '-A', '-t', '-q', '-v', 'ON_ERROR_STOP=1'],
+                               input=sql, capture_output=True, text=True, timeout=300)
+            if p.returncode != 0:
+                raise RuntimeError(p.stderr[-200:])
+            js = p.stdout[p.stdout.index('['):p.stdout.rindex(']') + 1]
+            ms[who] = round(json.loads(js)[0]['Execution Time'])
+        out.append({'tbl': tbl, 'owner_ms': ms['owner'], 'role_ms': ms['role']})
+    return out
 
 
 def main():
@@ -222,6 +389,8 @@ def main():
     ap.add_argument('--via', choices=['supabase', 'psql'], required=True)
     ap.add_argument('--dsn', default='')
     ap.add_argument('--out', default='')
+    ap.add_argument('--as-role', default='', help='앱 사용자 역할(예: authenticated) — 큰 표를 그 역할로 다시 재 규칙 비용을 본다')
+    ap.add_argument('--set', action='append', help='그 역할로 잴 때 넣을 설정 key=value(예: app.user_id=<관리자 id>)')
     a = ap.parse_args()
     if a.via == 'psql' and not a.dsn:
         print('--via psql 에는 --dsn 이 필요하다', file=sys.stderr)
@@ -235,6 +404,16 @@ def main():
             if k in CORE:
                 print(f'모름 — 핵심 질의 {k} 실패: {skipped[k]}', file=sys.stderr)
                 return 3
+    if a.as_role:
+        if a.via != 'psql':
+            skipped['rls_timing'] = '--as-role 은 --via psql 에서만 잰다'
+        else:
+            try:
+                res['rls_timing'] = rls_timing(a.dsn, a.as_role, a.set or [], res.get('tables') or [])
+            except Exception as e:
+                skipped['rls_timing'] = str(e)[:200]
+    elif any(x.get('rows', 0) >= 10000 for x in res.get('rls_policies') or []):
+        skipped['rls_timing'] = '규칙 있는 큰 표가 있는데 --as-role 없이 쟀다 — 소유자 연결은 규칙을 안 거친다(모름)'
     findings = judge(res)
     out = {'results': res, 'skipped': skipped, 'findings': findings}
     if a.out:

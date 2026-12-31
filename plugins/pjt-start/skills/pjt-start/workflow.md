@@ -180,6 +180,7 @@ python3 ${CLAUDE_SKILL_DIR}/shared/tools/parse_analysis_xlsx.py "<경로>/docs/p
   - ⑥보안(standard+): `/security-apply`(데이터 분류·STRIDE 위협모델 + full시 `security_guard` SCA·시크릿 스캔).
   - ③DB(full): `db_guard`(마이그레이션·테넌트 격리) · ④아키텍처(full): `arch_guard`(경계·순환) · ⑤API(full): `api_guard`(계약) · ⑦테스트(full): `test_guard`(커버리지).
   - ①IA·UX: 산출만(강제 가드 없음). full 축 가드는 build/CI 연결+작동 1회 검증, 연결 지점을 RIGOR.yaml에 기록.
+  - **가드를 다 심은 뒤 `/optimize-inspection` 을 한 번 돌린다** — 검사 목록(언제·어디서·실패하면)과 검사 장부(`docs/reports/inspection-ledger.yaml`)의 첫 줄들을 만들고, `inspection.py find` 에서 «부르는 곳 없는 검사»가 0 인지 본다(축마다 «연결했다»고 적은 것과 배포·훅이 실제로 부르는 것은 다르다). 〔`skill_event_hint.py` — 이후 훅·CI·배포 설정·검사 스크립트를 고치면 재점검을 알린다〕
 - **3-3 ❰게이트3❱ DB 스키마 확정 (③데이터 standard+ — 구조 동결, "설계↔구현의 빠진 고리")**: 게이트2(UI)가 못 닫는 DB·아키·API를 닫음. 통과해야 G0.5 진입(비-DB ③`off` 생략).
   - 점검 6: ①추적성(테이블↔시나리오/요구사항 역추적) ②USP 완결(핵심 데이터 누락0) ③압축결정(완성형↔v1 구현 서브셋 — 병합≠점진, 구조는 완성형 동결) ④enum 경계(범주값=enum/튜닝값=설정 데이터) ⑤보안·PII(RLS·테넌트격리·soft delete; RLS 미정의면 §3-2/G2 플래그) ⑥동결·승인. **③④ 승인 요청은 DB 용어로 하지 않는다**(질문 표준 ①④): ✗"enum으로 뺄까요?" → ✓"이 값들(대기/진행/완료)이 나중에 늘어날 수 있나요?" · 동결 승인엔 되돌리기 비용 명시("이후 구조 변경은 데이터 이사가 필요합니다").
   - **★ `TRACE.yaml` 산출(게이트3 필수 — `/pjt-check` 입력)**: 스키마·DB종류·코드위치가 여기서 확정되므로 `docs/pjt-start/TRACE.yaml`(`schema_files`·`live_db`·`code_globs`)을 생성한다. 빼면 check가 매번 추론으로 검사한다. `live_db` 접속정보는 G0.7 후 갱신.
